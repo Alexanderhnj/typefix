@@ -87,7 +87,20 @@ final class CheckerTests: XCTestCase {
         let found = try XCTUnwrap(finding("red,green", in: "I like the colours red,green and blue. "))
         XCTAssertEqual(found.title, "Missing space")
         XCTAssertEqual(found.suggestions, ["red, green"])
-        XCTAssertFalse(found.autoFixable)
+        XCTAssertTrue(found.autoFixable)
+        // the second word is still being typed
+        XCTAssertEqual(finding("red,green", in: "I like the colours red,green")?.autoFixable, false)
+    }
+
+    func testStopsAndCapitalsTypedInAHurry() throws {
+        func fixes(_ text: String) -> [String] {
+            check(text).sorted { $0.range.location < $1.range.location }
+                .map { "\($0.word)>\($0.suggestions.first ?? "")\($0.autoFixable && $0.ranked ? "!" : "")" }
+        }
+        XCTAssertEqual(fixes("thanks for the help.see you tomorrow "), ["thanks>Thanks!", "help.see>help. See!"])
+        XCTAssertEqual(fixes("hello,how are you doing today?i am fine "), ["hello,how>Hello, how!", "today?i>today? I!"])
+        XCTAssertEqual(fixes("Yes ,i can do that today "), ["Yes ,>Yes, !", "i>I!"])
+        XCTAssertEqual(fixes("Hi Tom,\nthanks for the mail\nsee you on Friday "), ["thanks>Thanks!", "see>See!"])
     }
 
     func testANewerInputReplacesAnOlderOne() {

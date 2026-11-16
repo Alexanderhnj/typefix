@@ -461,12 +461,15 @@ public final class Checker: @unchecked Sendable {
         for (t, sentence) in work {
             guard isLatest(snap.generation) else { return [] }
             let window = context.window(of: t, in: snap.text, sentence: sentence)
-            let key = window.left + "\u{1}" + t.text + "\u{1}" + window.right
+            // a sentence start typed without its capital is read with it (whether or not capitals are fixed)
+            let capitalised = t.text.first?.isLowercase == true
+                && context.engine.startsSentence(t.range.location, ns, snap.offset == 0)
+            let key = window.left + "\u{1}" + t.text + "\u{1}" + window.right + (capitalised ? "\u{1}^" : "")
             let issue: ContextIssue?
             if let cached = withCaches({ contextCache[key] }) {
                 issue = cached?.shifted(by: t.range.location)
             } else {
-                issue = context.decide(context.score(t, in: snap.text, sentence: sentence))
+                issue = context.decide(context.score(t, in: snap.text, sentence: sentence, capitalised: capitalised))
                 withCaches {
                     guard job.epoch == cacheEpoch else { return }
                     if contextCache.count > 4000 { contextCache.removeAll() }

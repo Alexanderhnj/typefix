@@ -28,7 +28,11 @@ final class Coordinator {
     private var lastInsert = Date.distantPast
     private var lastEdit = Date.distantPast
     private var autoQueue: [String: Date] = [:]   // finding id -> when it became due
-    private var autoTried: Set<String> = []       // "word@location" handled once already
+    /// "word@location" -> how often a fix was tried there and when last. A fix that did not go in (the caret was
+    /// in the way, the app was busy) is tried again a little later, a few times; a word Typefix or the user
+    /// settled is left alone for good.
+    private var autoTried: [String: (count: Int, last: Date)] = [:]
+    private static let autoAttempts = 3, autoRetryAfter: TimeInterval = 1.5
     private var autoTimer: Timer?
     private var autoBusy = false
     private var lastTyped = Date.distantPast       // last key that typed text
@@ -151,6 +155,15 @@ final class Coordinator {
         guard model.enabled else { return }
         var list = placed
         if !final {
+            // a word the model has ranked keeps that ranking while it reads the sentence again with the words
+            // typed since: the first result back is the dictionary's own guess, which is less sure
+            list = list.map { f in
+                guard !f.ranked, let old = findings.first(where: { $0.id == f.id && $0.ranked && $0.word == f.word && $0.range == f.range })
+                else { return f }
+                var kept = old
+                kept.rect = f.rect
+                return kept
+            }
             // suspicious words wait for the LM; keep the ones already shown until its result arrives,
             // as long as the word is still there
             let ids = Set(list.map(\.id))
@@ -450,7 +463,7 @@ extension Coordinator {
         for f in list where f.autoFixable && f.ranked && (f.flag != .suspicious || f.context) && !f.suggestions.isEmpty {
             let end = f.range.location + f.range.length
             guard end < caret, caret - end <= 160 else { continue }
-            guard !model.dictionary.neverAuto.contains(f.word.lowercased()), !autoTried.contains("\(f.word)@\(f.range.location)") else { continue }
+            guard !model.dictionary.neverAuto.contains(f.word.lowercased()), mayTry(f) else { continue }
             // never undo our own fix: a word Typefix just changed stays as it is
             guard !marks.contains(where: { NSIntersectionRange($0.range, f.range).length > 0 }) else { continue }
             if autoQueue[f.id] == nil { autoQueue[f.id] = Date() }
@@ -471,9 +484,12 @@ extension Coordinator {
             return
         }
         guard !autoBusy, typingOn, Self.keyboardIdle >= Self.autoIdle, NSEvent.pressedMouseButtons == 0 else { return }
-        let due = findings.filter { autoQueue[$0.id] != nil && !$0.suggestions.isEmpty }
+        // only what is sure right now: a word waiting for the model again (the sentence grew) is not fixed on
+        // the dictionary's guess, and stays queued until the model has answered
+        let queued = findings.filter { autoQueue[$0.id] != nil && !$0.suggestions.isEmpty }
+        let due = queued.filter { $0.autoFixable && $0.ranked }
         guard !due.isEmpty else {
-            autoQueue.removeAll()
+            if queued.isEmpty { autoQueue.removeAll() }
             return
         }
         due.forEach { autoQueue.removeValue(forKey: $0.id) }
@@ -486,6 +502,19 @@ extension Coordinator {
         autoFix(batch)
     }
 
+    private func triedKey(_ word: String, _ location: Int) -> String { "\(word)@\(location)" }
+
+    /// A fix that failed is tried again after a moment, up to a few times.
+    private func mayTry(_ f: Finding) -> Bool {
+        guard let tried = autoTried[triedKey(f.word, f.range.location)] else { return true }
+        return tried.count < Self.autoAttempts && Date().timeIntervalSince(tried.last) >= Self.autoRetryAfter
+    }
+
+    /// The word at this place is settled: never changed on its own again.
+    private func settle(_ word: String, at location: Int) {
+        autoTried[triedKey(word, location)] = (Self.autoAttempts, Date())
+    }
+
     /// True when the user's last key press changed the watched field, so keys typed now land there too.
     private func lastKeyReachedField() -> Bool {
         let lastKey = Date().addingTimeInterval(-Self.keyboardIdle)
@@ -496,7 +525,10 @@ extension Coordinator {
     private func autoFix(_ list: [Finding]) {
         guard let snap = snapshot, !list.isEmpty else { return }
         autoBusy = true
-        for f in list { autoTried.insert("\(f.word)@\(f.range.location)") }
+        for f in list {
+            let key = triedKey(f.word, f.range.location)
+            autoTried[key] = ((autoTried[key]?.count ?? 0) + 1, Date())
+        }
         if let shown = panel.finding, list.contains(where: { $0.id == shown.id }) { panel.hide() }
         let element = snap.element
         let monitor = self.monitor
@@ -530,11 +562,19 @@ extension Coordinator {
             let ms = Int(Date().timeIntervalSince(started) * 1000)
             DispatchQueue.main.async {
                 self.autoBusy = false
-                for f in list where !attempted.contains(f.id) { self.autoTried.remove("\(f.word)@\(f.range.location)") }
+                for f in list where !attempted.contains(f.id) {
+                    let key = self.triedKey(f.word, f.range.location)
+                    guard let tried = self.autoTried[key] else { continue }
+                    if tried.count > 1 { self.autoTried[key] = (tried.count - 1, tried.last) } else { self.autoTried[key] = nil }
+                }
                 Log.debug("auto \(list.map { "\($0.word) -> \($0.suggestions.first ?? "")" }.joined(separator: ", ")): \(done.count)/\(list.count) \(ms) ms")
                 guard !placed.isEmpty else { self.monitor.refresh(after: 0.1); return }
                 self.lastEdit = Date()  // our own keys reached the field
                 for ((f, fix, range), rect) in zip(placed, rects) {
+                    // the typo is gone, so the same typo typed here again (the next message in a chat field) is
+                    // fixed again; the fix itself is not changed a second time
+                    self.autoTried[self.triedKey(f.word, f.range.location)] = nil
+                    self.settle(fix, at: range.location)
                     self.findings.removeAll { $0.id == f.id }
                     self.learner.corrected(f.word)
                     let mark = AutoMark(id: UUID().uuidString, range: range, original: f.word, fixed: fix,
@@ -682,7 +722,7 @@ extension Coordinator {
                 Log.debug("undo from history \(r.fixed) -> \(r.original): \(ok)")
                 if ok, let range {
                     self.lastEdit = Date()
-                    self.autoTried.insert("\(r.original)@\(range.location)")  // a manual pick is not fixed again here
+                    self.settle(r.original, at: range.location)  // a manual pick is not fixed again here
                     self.setHistoryState(.undone, of: id)
                 } else {
                     NSSound.beep()

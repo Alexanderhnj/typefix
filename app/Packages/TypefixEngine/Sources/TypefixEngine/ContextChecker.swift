@@ -209,11 +209,15 @@ public final class ContextChecker: @unchecked Sendable {
 
     /// LM gains for every alternative of one word. The rows share the text left of the word, and carry the
     /// word as typed, so gains are comparable.
-    public func score(_ t: Token, in text: String, sentence: NSRange) -> WordScores {
+    /// `capitalised`: the word starts a sentence without its capital. Every row is read with the capital it will
+    /// get, so the model compares words and not letter cases: a sentence that starts in lower case reads so
+    /// oddly to it that almost any capitalised word looked better ("it works" -> "Bit works").
+    public func score(_ t: Token, in text: String, sentence: NSRange, capitalised: Bool = false) -> WordScores {
         let list = engine.alternatives(for: t.text, limit: tuning.maxAlternatives)
         guard !list.isEmpty else { return WordScores(token: t, alternatives: [], ownFreq: engine.ownFrequency(t.text)) }
         let (left, right) = window(of: t, in: text, sentence: sentence)
-        let rows = [left + t.text + right] + list.map { left + ($0.word == "i" ? "I" : matchCase(t.text, $0.word)) + right }
+        let typed = capitalised ? t.text.prefix(1).uppercased() + t.text.dropFirst() : t.text
+        let rows = [left + typed + right] + list.map { left + ($0.word == "i" ? "I" : matchCase(typed, $0.word)) + right }
         let scores = scorer.score(rows)
         return WordScores(token: t, alternatives: zip(list, scores.dropFirst()).map { ($0, $1 - scores[0]) },
                           ownFreq: engine.ownFrequency(t.text))

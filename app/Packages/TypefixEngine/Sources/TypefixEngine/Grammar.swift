@@ -235,9 +235,12 @@ extension SpellEngine {
                isEnglish(t.range, skipping: t.text, loose: true) {
                 out.append(GrammarIssue(range: t.range, word: t.text, fixed: fix, kind: .apostrophe, autoFixable: true))
             }
-            if i + 1 < tokens.count, let fix = missingSpace(t, tokens[i + 1], ns) {
+            if i + 1 < tokens.count, let (fix, sure) = missingSpace(t, tokens[i + 1], ns) {
                 let r = NSRange(location: t.range.location, length: NSMaxRange(tokens[i + 1].range) - t.range.location)
-                out.append(GrammarIssue(range: r, word: ns.substring(with: r), fixed: fix, kind: .spacing, autoFixable: false))
+                out.append(GrammarIssue(range: r, word: ns.substring(with: r), fixed: fix, kind: .spacing, autoFixable: sure))
+            }
+            if t.kind == .word, let (fix, sure) = sentencesRunTogether(t, ns) {
+                out.append(GrammarIssue(range: t.range, word: t.text, fixed: fix, kind: .spacing, autoFixable: sure))
             }
             if t.kind == .word, let p = punctuationSlip(t, next: i + 1 < tokens.count ? tokens[i + 1] : nil, ns) {
                 out.append(p)
@@ -354,9 +357,20 @@ extension SpellEngine {
         }
         if i < ns.length, let mark = Unicode.Scalar(ns.character(at: i)), ",;:!?.".unicodeScalars.contains(mark) {
             let doubled = i + 1 < ns.length && ns.character(at: i + 1) == ns.character(at: i)
-            // "word ," / "word ." : the space goes
-            if !code, spaces >= 1, spaces <= 2, !doubled, isSpaceOrEnd(i + 1), i + 1 < ns.length {
-                return issue(to: i + 1, a.text + String(Character(mark)), auto: mark == ",")
+            let ends = mark == "." || mark == "!" || mark == "?"
+            if !code, spaces >= 1, spaces <= 2, !doubled {
+                // "word ," / "word ." : the space goes
+                if isSpaceOrEnd(i + 1), i + 1 < ns.length {
+                    return issue(to: i + 1, a.text + String(Character(mark)),
+                                 auto: mark == "," || (ends && endsProse(a, ns, after: i + 1)))
+                }
+                // "word ,next" / "sure .maybe": the space belongs after the stop. The next word is left as it
+                // is: a missing capital or a typo in it is found once the stop is in place.
+                if let b, b.kind == .word, b.range.location == i + 1, mark == "," || ends,
+                   stopBelongsToWordBefore(mark, a, b, ns) {
+                    return issue(to: i + 1, a.text + String(Character(mark)) + " ", auto: true)
+                }
+                return nil
             }
             // "yes,, but": one comma or semicolon too many
             if spaces == 0, doubled, mark == "," || mark == ";", isSpaceOrEnd(i + 2) {
@@ -382,9 +396,76 @@ extension SpellEngine {
         return validEN(form) ? matchCase(w, form) : nil
     }
 
+    /// Words that open a sentence far more often than they are the second half of a name with a period in it
+    /// ("user.name", "notion.so"): what tells "help.see you tomorrow" from a file, an address or code. Short
+    /// words are left out, since most of them end addresses ("google.it", "about.me").
+    static let sentenceOpeners: Set<String> = [
+        "the", "this", "that", "these", "those", "its", "it's", "they", "there", "then", "and", "but", "not", "yes",
+        "also", "maybe", "however", "because", "when", "what", "why", "how", "who", "where", "which", "are", "was",
+        "does", "did", "could", "would", "should", "have", "please", "thanks", "thank", "see", "you", "she", "our",
+        "your", "his", "her", "their", "sorry", "hello", "hey", "okay", "anyway", "i'm", "i'll", "i've", "i'd",
+    ]
+    /// The short ones, which only count before a capital ("yesterday.It was nice").
+    static let shortOpeners: Set<String> = [
+        "it", "is", "we", "he", "if", "so", "in", "on", "at", "to", "my", "no", "do", "as", "or", "an", "by", "ok",
+    ]
+    /// Programs whose lines end in a lone period on purpose ("git add .", "cp file .").
+    static let shellCommands: Set<String> = commands.union([
+        "cp", "mv", "rm", "cat", "open", "code", "python", "python3", "node", "swift", "make", "cargo", "go", "touch",
+        "echo", "find", "du", "ln", "tar", "rsync", "scp", "zip", "ruff", "eslint", "prettier", "pytest", "xcodebuild",
+    ])
+
+    /// "bread ." in a sentence, where the space is a slip: after a plain word, on a line that is not a command,
+    /// with nothing but the end of the line or more words after it.
+    func endsProse(_ a: Token, _ ns: NSString, after: Int) -> Bool {
+        guard isValid(a.text, pDa: 0) != nil, a.text.allSatisfy({ $0.isLetter || $0 == "'" }) else { return false }
+        let line = ns.substring(with: ns.lineRange(for: a.range))
+        let words = line.split(whereSeparator: { $0 == " " || $0 == "\t" || $0 == "\n" }).map { $0.lowercased() }
+        if words.contains(where: { Self.shellCommands.contains($0) || $0.hasPrefix("$") || $0.hasPrefix("--") }) { return false }
+        var i = after
+        while i < ns.length, ns.character(at: i) == 0x20 { i += 1 }
+        guard i < ns.length, let next = Unicode.Scalar(ns.character(at: i)) else { return true }
+        return CharacterSet.newlines.contains(next) || CharacterSet.letters.contains(next) || "\"'(".unicodeScalars.contains(next)
+    }
+
+    /// "store ,and" / "sure .maybe" / "what ?is": the stop was typed after the space instead of before it.
+    /// A period only counts before a word that opens sentences, since " .env" and " .gitignore" are names.
+    func stopBelongsToWordBefore(_ mark: Unicode.Scalar, _ a: Token, _ b: Token, _ ns: NSString) -> Bool {
+        guard a.text.allSatisfy({ $0.isLetter || $0 == "'" }), b.text.allSatisfy({ $0.isLetter || $0 == "'" }),
+              isValid(a.text, pDa: 0) != nil, !isPersonal(a.text), !isPersonal(b.text) else { return false }
+        let end = NSMaxRange(b.range)
+        if end < ns.length, Self.codeAfterWord.contains(ns.character(at: end)) { return false }
+        let lb = b.text.lowercased()
+        switch mark {
+        case ",": return true
+        case ".": return Self.sentenceOpeners.contains(lb)
+        default: return lb != "important" && isValid(b.text, pDa: 0) != nil  // "color: red !important"
+        }
+    }
+
+    private static let codeAfterWord = Set("/\\@=<>`_(.:".utf16)
+
+    /// Two sentences with no space between them and no capital to tell: "help.see you", "fine.then she left".
+    /// Returns the fix and whether it is sure enough to make unasked (once a space follows the word).
+    func sentencesRunTogether(_ t: Token, _ ns: NSString) -> (String, Bool)? {
+        let parts = t.text.split(separator: ".", omittingEmptySubsequences: false).map(String.init)
+        guard parts.count == 2, parts[0].count >= 2, parts[1].count >= 3,
+              parts[0].allSatisfy(\.isLetter), parts[1].allSatisfy({ $0.isLetter || $0 == "'" }),
+              parts[1] == parts[1].lowercased(), Self.sentenceOpeners.contains(parts[1]),
+              parts[0].dropFirst() == parts[0].dropFirst().lowercased(),
+              !Self.abbreviations.contains(parts[0].lowercased()), !Self.danishAbbreviations.contains(parts[0].lowercased()),
+              !Self.abbreviations.contains(t.text.lowercased()),
+              isValid(parts[0], pDa: 0) != nil, !isPersonal(parts[0]), !isPersonal(t.text), !Self.inCode(t.range, ns) else { return nil }
+        let end = NSMaxRange(t.range)
+        let spaceFollows = end < ns.length && ns.character(at: end) == 0x20
+        return ("\(parts[0]). \(parts[1].prefix(1).uppercased() + parts[1].dropFirst())", spaceFollows)
+    }
+
     /// Two words with only a stop between them, the whole chunk holding no other: "test,without", "red.And".
-    /// A list ("red,green,blue") is left alone: it is more likely data than a slip.
-    func missingSpace(_ a: Token, _ b: Token, _ ns: NSString) -> String? {
+    /// A list ("red,green,blue") is left alone: it is more likely data than a slip. Returns the fix and whether
+    /// it is sure enough to make unasked: the second word is finished (a space follows) and it reads as prose,
+    /// not as two values ("Red,Green") or a name with a period in it ("user.Name").
+    func missingSpace(_ a: Token, _ b: Token, _ ns: NSString) -> (String, Bool)? {
         let stop = NSMaxRange(a.range)
         guard a.kind == .word, b.kind == .word, b.range.location == stop + 1,
               let word = Optional(ns.substring(with: NSRange(location: stop, length: 1))), ",;.!?".contains(word),
@@ -395,7 +476,24 @@ extension SpellEngine {
                              && !CharacterSet.whitespacesAndNewlines.contains(Unicode.Scalar(ns.character(at: NSMaxRange(after))) ?? " ")) {
             return nil
         }
-        return "\(a.text)\(word) \(b.text)"
+        let lb = b.text.lowercased()
+        let endsSentence = word == "." || word == "!" || word == "?"
+        // a new sentence starts with a capital, and "i" is "I" wherever it stands
+        var second = b.text
+        if lb == "i" { second = "I" } else if endsSentence, !Self.abbreviations.contains(a.text.lowercased()) {
+            second = b.text.prefix(1).uppercased() + b.text.dropFirst()
+        }
+        let spaceFollows = NSMaxRange(b.range) < ns.length && ns.character(at: NSMaxRange(b.range)) == 0x20
+        let plain = a.text.allSatisfy(\.isLetter) && b.text.allSatisfy({ $0.isLetter || $0 == "'" })
+        var sure = spaceFollows && plain
+        switch word {
+        case ",": sure = sure && (b.text == lb || b.text == "I")
+        // only before a capital here ("yesterday.It was"), which says more than the word does
+        case ".": sure = sure && (Self.sentenceOpeners.contains(lb) || Self.shortOpeners.contains(lb))
+        case "!", "?": break
+        default: sure = false
+        }
+        return ("\(a.text)\(word) \(second)", sure)
     }
 
     /// The article the next word wants, when it is not the one typed; nil when typed right or unsure.

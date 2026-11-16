@@ -311,25 +311,57 @@ final class RulesTests: XCTestCase {
             Self.engine.grammarIssues(in: text).filter { $0.kind == .punctuation }.map { "\($0.word)>\($0.fixed)\($0.autoFixable ? "!" : "")" }
         }
         XCTAssertEqual(slips("I like it , but not much."), ["it ,>it,!"])
-        XCTAssertEqual(slips("Is that so ? Yes ."), ["so ?>so?"])
+        XCTAssertEqual(slips("Is that so ? Yes ."), ["so ?>so?!"])
+        XCTAssertEqual(slips("We bought milk and bread . Then we left."), ["bread .>bread.!"])
+        // the stop typed after the space instead of before it
+        XCTAssertEqual(slips("We went to the store ,and bought milk."), ["store ,>store, !"])
+        XCTAssertEqual(slips("I am not sure .maybe it is."), ["sure .>sure. !"])
+        XCTAssertEqual(slips("What do you think ?is it good"), ["think ?>think? !"])
         XCTAssertEqual(slips("Yes,, but later."), ["Yes,,>Yes,!"])
         XCTAssertEqual(slips("Put the  cat out."), ["the  cat>the cat"])
         XCTAssertEqual(slips("Jeg kommer , men senere."), ["kommer ,>kommer,!"])
         // style, smileys, ellipses, code and words typed twice are left alone
         for text in ["It ended.  Then more.", "Great :) see you", "Well ... maybe", "Wait... what?", "x = a ,b;",
-                     "the  the end", "Done ."] {
+                     "the  the end", "Done .", "open the .env file", "it lives in .gitignore now",
+                     "make it red !important please"] {
             XCTAssertEqual(slips(text), [], text)
+        }
+        // a lone period ends a command too: found, never fixed unasked
+        XCTAssertEqual(slips("git add . and then commit"), ["add .>add."])
+        XCTAssertEqual(slips("then run cp file . again"), ["file .>file."])
+    }
+
+    func testMissingSpaceAfterAStop() {
+        func fixes(_ text: String) -> [String] {
+            Self.engine.grammarIssues(in: text).filter { $0.kind == .spacing }.map { "\($0.word)>\($0.fixed)\($0.autoFixable ? "!" : "")" }
+        }
+        // fixed unasked once the second word is finished and it reads as prose
+        XCTAssertEqual(fixes("I saw it,and it was good."), ["it,and>it, and!"])
+        XCTAssertEqual(fixes("What do you think?is it good"), ["think?is>think? Is!"])
+        XCTAssertEqual(fixes("How are you today?i am fine"), ["today?i>today? I!"])
+        XCTAssertEqual(fixes("I was there yesterday.It was nice."), ["yesterday.It>yesterday. It!"])
+        XCTAssertEqual(fixes("This is a sentence.And so is this."), ["sentence.And>sentence. And!"])
+        XCTAssertEqual(fixes("Thanks for the help.see you tomorrow"), ["help.see>help. See!"])
+        XCTAssertEqual(fixes("She said it was fine.then she left"), ["fine.then>fine. Then!"])
+        XCTAssertEqual(fixes("It works well.not all the time"), ["well.not>well. Not!"])
+        // still being typed, or values rather than prose: suggested only
+        XCTAssertEqual(fixes("I like red,green"), ["red,green>red, green"])
+        XCTAssertEqual(fixes("Pick Red,Green here."), ["Red,Green>Red, Green"])
+        XCTAssertEqual(fixes("thanks for the help.see"), ["help.see>help. See"])
+        for text in ["red,green,blue here", "See e.g. this and node.js too.", "It costs 3,50 today.", "let a,b = pair;",
+                     "Set user.name and user.email first.", "Go to notion.so or about.me today.",
+                     "Call promise.then(done) here.", "Check data.all and list.some first.", "etc.and so on"] {
+            XCTAssertEqual(fixes(text), [], text)
         }
     }
 
-    func testMissingSpaceAfterAStopIsSuggested() {
-        let g = Self.engine.grammarIssues(in: "I like red,green here.")
-        XCTAssertEqual(g.first?.fixed, "red, green")
-        XCTAssertEqual(g.first?.autoFixable, false)
-        XCTAssertEqual(Self.engine.grammarIssues(in: "This is a sentence.And so is this.").first?.fixed, "sentence. And")
-        for text in ["red,green,blue here", "See e.g. this and node.js too.", "It costs 3,50 today.", "let a,b = pair;"] {
-            XCTAssertEqual(Self.engine.grammarIssues(in: text).filter { $0.kind == .spacing }.map(\.word), [], text)
-        }
+    func testANewLineStartsASentence() {
+        XCTAssertEqual(capitals("Hi Tom,\nthanks for the mail today.\nsee you on Friday"), ["thanks>Thanks", "see>See"])
+        // a list of single words, a command and a line of code are not sentences
+        XCTAssertEqual(capitals("Shopping:\nmilk\neggs\nbrown bread\nnpm install react now\nlet x = 5;"), [])
+        // a typo that starts a line that reads as a sentence gets its capital with the fix
+        let starts = Self.engine.sentenceStarts(in: "Hi Tom,\nthakns for the mail\nmilk", atTextStart: true)
+        XCTAssertEqual(starts.sorted(), [0, 8])
     }
 
     func testContractionTypedWithTheWrongKey() {

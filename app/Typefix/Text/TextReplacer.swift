@@ -15,13 +15,18 @@ enum TextReplacer {
                         canType: () -> Bool = { true }) -> Bool {
         let t0 = Date()
         guard stillThere(element, range, expected) else { return false }
-        let saved = AX.selection(element)
+        let (saved, count) = caretAndCount(element)
         if caretAfterWord {
             guard let saved, saved.length == 0, saved.location >= range.location + range.length else { return false }
         }
         let delta = (replacement as NSString).length - range.length
 
-        guard AX.setSelection(element, range) else { return false }
+        guard select(element, range) else {
+            // the app did not take the selection: nothing is written, since it would land at the caret
+            if let saved { AX.setSelection(element, saved) }
+            Log.debug("replace: the word could not be selected")
+            return false
+        }
         var ok = false
         var typed = false
         let pid = AX.pid(element)
@@ -37,8 +42,8 @@ enum TextReplacer {
         }
         // e.g. some web and Electron editors ignore the AX write: select the word and type the fix,
         // but only if the original word is untouched (never type twice) and the keys will reach this window
-        if !ok, stillThere(element, range, expected), holdsKeyboard(element, keysReachField), canType() {
-            AX.setSelection(element, range)
+        if !ok, stillThere(element, range, expected), holdsKeyboard(element, keysReachField), canType(),
+           select(element, range) {
             type(replacement)
             typed = true
             ok = waitFor(element, at: range.location, replacement)
@@ -46,30 +51,84 @@ enum TextReplacer {
         }
         if let saved {
             var caret = saved
-            if ok, saved.location >= range.location + range.length { caret.location += delta }
-            restore(element, caret, patient: typed)
+            let after = saved.location >= range.location + range.length
+            if ok, after { caret.location += delta }
+            // counted from the end of the text, the caret's place does not depend on what the app had taken in
+            // when it was read
+            let fromEnd = ok && after ? count.map { $0 - NSMaxRange(saved) } : nil
+            let fixEnd = range.location + (replacement as NSString).length
+            restore(element, caret, fromEnd: fromEnd, notBefore: fixEnd, patient: typed)
         }
         Log.debug("replace \(typed ? "typed" : "ax") ok=\(ok) \(Int(Date().timeIntervalSince(t0) * 1000)) ms")
         return ok
     }
 
-    /// Puts the caret back. After typed keys some apps (Word, Chromium) move the caret a moment later, so
-    /// keep checking until it has stayed put twice in a row.
-    private static func restore(_ element: AXUIElement, _ caret: NSRange, patient: Bool) {
-        AX.setSelection(element, caret)
-        guard patient else { return }
+    /// The caret and the length of the text, read so that both describe the same text: an app that is still
+    /// taking in a key answers the two questions differently, and the caret's place from the end would be off.
+    private static func caretAndCount(_ element: AXUIElement) -> (NSRange?, Int?) {
+        var before = AX.characterCount(element)
+        for _ in 0..<3 {
+            let caret = AX.selection(element)
+            let after = AX.characterCount(element)
+            if before == after { return (caret, after) }
+            before = after
+        }
+        return (AX.selection(element), nil)
+    }
+
+    /// Selects the word and waits until the app says it is selected. Chromium and Electron apps take a selection
+    /// in a moment later; a fix written or typed before that lands at the caret instead of over the word, which
+    /// leaves the typo and puts the fixed word next to what the user was typing. A field that does not report
+    /// its selection is trusted, as before.
+    private static func select(_ element: AXUIElement, _ range: NSRange) -> Bool {
+        guard AX.setSelection(element, range) else { return false }
+        var seen: NSRange?
+        for attempt in 0..<24 {
+            guard let now = AX.selection(element) else { return true }
+            if now == range { return true }
+            seen = now
+            if attempt % 8 == 7 { AX.setSelection(element, range) }
+            usleep(10_000)
+        }
+        // some editors report a selection a little differently (a trailing space): close enough. A caret, or a
+        // selection somewhere else, is not.
+        guard let seen, seen.length > 0 else { return false }
+        return NSIntersectionRange(seen, range).length == range.length && seen.length <= range.length + 2
+    }
+
+    /// How many keys the app may still have been taking in when the caret was read.
+    private static let lateKeys = 12
+
+    /// Where the caret belongs now. `caret` is where it was, moved by the fix. `fromEnd` is how far it was
+    /// from the end of the text: a key the app had not shown yet when the caret was read (a letter, or a
+    /// delete) has arrived since, and the caret belongs after it. Never before `notBefore`, the end of the fix.
+    private static func place(_ element: AXUIElement, _ caret: NSRange, fromEnd: Int?, notBefore: Int) -> NSRange {
+        guard let fromEnd, fromEnd >= 0, let count = AX.characterCount(element) else { return caret }
+        let location = count - fromEnd - caret.length
+        guard location != caret.location, abs(location - caret.location) <= lateKeys, location >= notBefore else { return caret }
+        return NSRange(location: location, length: caret.length)
+    }
+
+    /// Puts the caret back and checks that it stays there. After typed keys some apps (Word, Chromium) move the
+    /// caret a moment later, so there it must have stayed put three times in a row.
+    private static func restore(_ element: AXUIElement, _ caret: NSRange, fromEnd: Int?, notBefore: Int, patient: Bool) {
+        var target = place(element, caret, fromEnd: fromEnd, notBefore: notBefore)
+        AX.setSelection(element, target)
         var steady = 0
-        for _ in 0..<25 {
-            usleep(15_000)
-            if AX.selection(element) == caret {
+        for i in 0..<(patient ? 25 : 4) {
+            if patient || i > 0 { usleep(15_000) }
+            let wanted = place(element, caret, fromEnd: fromEnd, notBefore: notBefore)
+            guard let now = AX.selection(element) else { return }
+            if wanted == target, now == target {
                 steady += 1
-                if steady >= 3 { return }
+                if steady >= (patient ? 3 : 1) { return }
             } else {
                 steady = 0
-                AX.setSelection(element, caret)
+                target = wanted
+                AX.setSelection(element, target)
             }
         }
-        Log.debug("caret did not settle at \(caret.location)")
+        Log.debug("caret did not settle at \(target.location)")
     }
 
     /// Typed keys arrive asynchronously in some apps: wait up to about half a second for them to show.
