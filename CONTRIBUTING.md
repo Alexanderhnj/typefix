@@ -37,6 +37,10 @@ supported as far as they allow.
 - **Tune on dev, report on test.** Thresholds are chosen with `typefix-bench tune` (dev rows only). Never tune on
   `near_user_en`, `en_user`, `correct_en` or a `*_holdout` set, or the numbers stop meaning anything.
 - **The app is tested by hand.** Nothing that needs Accessibility runs in CI, so say which apps you tried.
+  For a bug that only shows in everyday use (the caret ending up in the wrong place, a fix that is not made), turn
+  the trace on with `defaults write dk.typefix.app debugLog -bool YES`, restart Typefix and read
+  `~/Library/Logs/Typefix/debug.log`. It holds the words you typed, so it stays on your Mac, starts over at every
+  launch, and should be switched off again (`defaults delete dk.typefix.app debugLog`).
 
 ### Code style
 

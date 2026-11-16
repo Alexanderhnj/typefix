@@ -571,9 +571,8 @@ extension Coordinator {
                 guard !placed.isEmpty else { self.monitor.refresh(after: 0.1); return }
                 self.lastEdit = Date()  // our own keys reached the field
                 for ((f, fix, range), rect) in zip(placed, rects) {
-                    // the typo is gone, so the same typo typed here again (the next message in a chat field) is
-                    // fixed again; the fix itself is not changed a second time
-                    self.autoTried[self.triedKey(f.word, f.range.location)] = nil
+                    // neither the typo (should the user bring it back with Undo) nor the fix is changed again here
+                    self.settle(f.word, at: f.range.location)
                     self.settle(fix, at: range.location)
                     self.findings.removeAll { $0.id == f.id }
                     self.learner.corrected(f.word)
