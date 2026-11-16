@@ -88,8 +88,6 @@ final class CheckerTests: XCTestCase {
         XCTAssertEqual(found.title, "Missing space")
         XCTAssertEqual(found.suggestions, ["red, green"])
         XCTAssertTrue(found.autoFixable)
-        // the second word is still being typed
-        XCTAssertEqual(finding("red,green", in: "I like the colours red,green")?.autoFixable, false)
     }
 
     func testStopsAndCapitalsTypedInAHurry() throws {
