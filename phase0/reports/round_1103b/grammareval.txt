@@ -1,0 +1,11 @@
+engine loaded in 1310 ms
+model loaded in 309 ms
+  tatoeba: a -> an [article] in: He is hidden behind a olive tree.
+correct_da: 8127 words
+correct_da_holdout: 12037 words
+correct_en: 8557 words
+correct_en_holdout: 12902 words
+correct_mixed: 362 words
+tatoeba: 152959 words
+  tatoeba article auto: 1
+grammar_en: 55/55 fixed exactly

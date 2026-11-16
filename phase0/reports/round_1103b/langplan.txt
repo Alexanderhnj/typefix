@@ -1,0 +1,16 @@
+engine loaded in 1324 ms
+model loaded in 188 ms
+en_user: en 42
+mine: da 5, en 22
+mixed_typo: da 35, en 7
+da_common: da 50, en 7
+synth_en_holdout: da 1, en 510
+synth_da_holdout: da 456, en 53
+wiki_en: en 3666
+synth_en: da 1, en 409
+synth_da: da 368, en 49
+correct_en_holdout: en 1542
+correct_da_holdout: da 1462, en 83
+correct_mixed: da 35, en 11
+correct_en: en 1023
+correct_da: da 951, en 94

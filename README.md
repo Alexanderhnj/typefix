@@ -1,0 +1,184 @@
+<p align="center"><img src="website/public/icon-256.png" width="96" height="96" alt="Typefix icon"></p>
+
+<h1 align="center">Typefix</h1>
+
+<p align="center"><b>Typos fix themselves.</b><br>
+A spell fixer for macOS that works in every app, runs entirely on your Mac, and is free and open source.</p>
+
+<p align="center">
+<a href="https://github.com/Alexanderhnj/typefix/releases/latest">Download</a> ·
+<a href="https://alexanderhnj.github.io/typefix/">Website</a> ·
+<a href="#how-it-works">How it works</a> ·
+<a href="CONTRIBUTING.md">Contribute</a>
+</p>
+
+---
+
+Typefix sits in the menu bar and watches the text field you are typing in. When you finish a word, it checks it.
+A typo it is sure about is fixed on the spot, with a short blue line under the fix so you can take it back.
+A typo it is less sure about gets a red underline, and hovering it shows the best fixes.
+Real words in the wrong place ("their" for "there") get amber dots, and small grammar slips get a yellow line.
+
+It reads English and Danish, and sentences that mix the two. A small language model (Qwen3 0.6B, 4-bit, about
+335 MB) runs on your Mac to pick the right fix from the sentence around the word. Nothing you type leaves your
+Mac: no account, no server, no analytics.
+
+## Install
+
+1. Download `Typefix.zip` from the [latest release](https://github.com/Alexanderhnj/typefix/releases/latest),
+   unzip it and move **Typefix** to Applications.
+2. The builds are not signed with an Apple Developer ID yet, so the first time, **right-click Typefix and choose
+   Open**, then confirm. (Or run `xattr -dr com.apple.quarantine /Applications/Typefix.app`.)
+3. Typefix asks for **Accessibility** access, which is how it reads and fixes the text in other apps.
+   It opens the right pane in System Settings for you.
+4. For the best fixes, download the AI model in Settings (about 335 MB, from Hugging Face:
+   [`mlx-community/Qwen3-0.6B-Base-4bit`](https://huggingface.co/mlx-community/Qwen3-0.6B-Base-4bit), pinned to
+   one revision and checked file by file). Without it, Typefix works with its dictionaries alone.
+
+Requires macOS 14 Sonoma or later on Apple silicon.
+
+## How it works
+
+```
+ keystroke ─► TextMonitor ─► Checker ─────────────────────────────────────────► Coordinator ─► the field
+ (any app)    reads the      1. tokenize, skip code, links, handles               draws the underlines,
+              field over     2. dictionary check (Hunspell en_US, en_GB, da_DK)    makes the sure fixes
+              Accessibility  3. candidates: SymSpell + sound-alikes + keyboard      after a short quiet
+                             4. rank without the model ─► partial result (~3 ms)    moment, keeps the undo
+                             5. rank with the model    ─► final result (~40 ms)     history
+```
+
+**Reading the text.** `TextMonitor` follows the focused field through the macOS Accessibility API (`AXUIElement`).
+A space, a stop or Return triggers a read 30 ms later, so a word is checked as soon as it is finished, not when you
+stop typing. Apps that do not expose their text (some Electron and web views) are read as far as they allow.
+
+**Finding typos.** The engine (`app/Packages/TypefixEngine`) splits the text into words and leaves alone anything
+that is not prose: URLs, email addresses, `@handles`, `#tags`, file names, numbers, camelCase, snake_case, code in
+backticks, and lines that read as code. Every other word goes through Hunspell with the US, UK and Danish
+dictionaries, plus a list of tech words and the user's own dictionary. Each sentence's language is judged from its
+other words, so a Danish word in an English sentence is not called a typo, and the other way round.
+
+**Finding fixes.** For an unknown word the engine collects candidates from
+[SymSpell](https://github.com/wolfgarbe/SymSpell) (up to two edits), from words that sound alike (Metaphone),
+from missing apostrophes ("dont"), missing spaces ("wantto"), a table of common misspellings, and words the
+document itself uses more than once. Every candidate gets a **keyboard-aware edit cost**: hitting a neighbouring key,
+swapping two letters or dropping a doubled letter is cheap, and an unrelated letter is expensive.
+
+**Ranking.** Candidates are scored by edit cost, word frequency and sound. When the dictionary's best fix is far
+ahead (about a third of typos), that is the answer. Otherwise the top 4 candidates go to the model: Qwen3 0.6B reads
+up to 400 characters to the left and 3 words to the right, and scores how well each candidate fits, all in one batch
+that shares the sentence's KV cache. If the model's top two are close, it reads 8 candidates instead.
+
+**Fixing on its own, or asking.** A fix is made automatically only with a clear lead over the next best word and
+over leaving the word as typed. Short words need a bigger lead, names and words the document uses twice are never
+changed, and nothing inside a Danish sentence is changed without the model. Everything else is underlined.
+
+**Learning.** A fix you pick is shown first next time, and after two picks it is made on its own. A fix you take
+back is never made automatically again. A word you leave as typed in three different messages is added to your
+dictionary, unless it looks like a typo. Only the words are kept, never the text around them.
+
+**Grammar.** Fixed rules, not the model, handle repeated words ("the the"), "a" or "an", missing apostrophes,
+pronoun and verb agreement ("I has"), missing capitals, spaces before stops and missing spaces after them.
+
+### Accuracy
+
+Measured with `typefix-bench` on held-out test sets that were never used for tuning:
+
+| | Without the model | With the model |
+|---|---|---|
+| Near-miss typos, right fix first (`near_en` test, 1,541 typos) | 83% | 97% |
+| Fixed automatically, and how often that fix is right | 30% at 99.8% | 88.5% at 99.0% |
+| Danish near-miss typos, right fix first (`near_da` test, 1,497 typos) | | 65% |
+| Words changed in 1,500 correct English sentences | 0 | 0 |
+| Model time per word (p50 / p95, M-series Mac) | | 39 / 55 ms |
+
+## Build from source
+
+You need Xcode 26 and an Apple silicon Mac.
+
+```bash
+git clone https://github.com/Alexanderhnj/typefix.git
+cd typefix/app
+xcodebuild -project Typefix.xcodeproj -scheme Typefix -configuration Release \
+  -derivedDataPath ~/Developer/typefix-build/app -skipPackagePluginValidation \
+  CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= build
+open ~/Developer/typefix-build/app/Build/Products/Release/Typefix.app
+```
+
+The overrides on the last line sign the app locally (ad hoc) instead of with the maintainer's team. An ad-hoc
+build needs its own Accessibility grant, and a new one after every rebuild, so remove the old Typefix entry in
+System Settings if it stops working. Keep build folders out of `~/Desktop` and `~/Documents`: iCloud and
+file-provider syncing slow builds down and can break them, and out of `~/Library/Caches`, which macOS empties when
+disk space runs low.
+
+The Xcode project is generated from `app/project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+(`cd app && xcodegen`). Edit `project.yml`, not the project file.
+
+### Tests
+
+```bash
+swift test --package-path app/Packages/TypefixEngine
+```
+
+The tests run the same `Checker` pipeline as the app, including accuracy floors on the test sets in
+`phase0/testsets`. CI runs them on every pull request. Set `TYPEFIX_MODEL_TESTS=1` to include the test that needs
+the installed model. The app target and anything that needs Accessibility are not covered, so test those by hand.
+
+### Benchmarks
+
+`typefix-bench` measures the app's pipeline. Build it in Release, because debug timings mean nothing.
+
+```bash
+cd app/Packages/TypefixEngine && xcodebuild -scheme typefix-bench -configuration Release \
+  -destination 'platform=macOS,arch=arm64' -derivedDataPath ~/Developer/typefix-build/bench \
+  -skipPackagePluginValidation build
+~/Developer/typefix-build/bench/Build/Products/Release/typefix-bench appeval --lm --sample 400
+```
+
+| Command | What it reports |
+|---|---|
+| `appeval [--lm] [--sample N]` | Accuracy on every test set, and automatic changes to correct text |
+| `near [--lm] [--split dev\|test\|all] [--lang en\|da]` | Near-miss typos (`near_en`, `near_user_en`, or the Danish `near_da`, `near_user_da`) by kind of slip and word length |
+| `tune [--lm] [--shortlists 4,6] [--widen 0,1.0] [--far 4,8]` | Auto-fix thresholds, how many words the model reads, and the short-word lead, on the dev sets only |
+| `sure [--split dev\|test]` | Which fixes are safe to make without the model |
+| `candidates [--split dev\|test]` | How often the right word is among the candidates, and among those the model reads |
+| `grammar [--sets a,b]` | Grammar alarms on correct text (each one is a false alarm) |
+| `missingspace` | Missing spaces between words |
+| `scenarios [--lm] [file]` | What happens to the sentences in `phase0/testsets/scenarios.txt` |
+| `speed [--lm]` | Time per check while typing |
+| `load` | Start-up time and memory, without the model |
+| `memory` | Memory with the model, including under memory pressure |
+
+`--testsets` and `--model` point it at other folders. Tune only on `dev` rows: `near_user_en`, `en_user`,
+`correct_en` and every `*_holdout` set are held out to keep the numbers honest.
+
+## Repository layout
+
+| Folder | What |
+|---|---|
+| `app/Typefix/` | The macOS app (SwiftUI + AppKit): text monitoring, overlay, menu bar, settings |
+| `app/Packages/TypefixEngine/` | The engine as a Swift package: dictionaries, candidates, ranking, model, grammar, learning |
+| `app/Packages/TypefixEngine/Sources/typefix-bench/` | The benchmark tool |
+| `phase0/` | The Python harness that chose the approach and the model, and builds the test sets. See `phase0/README.md` |
+| `phase0/testsets/` | Test sets (JSONL), with dev and test splits |
+| `website/` | The website (Astro), deployed to GitHub Pages |
+
+## Contributing
+
+Bug reports, typos Typefix gets wrong, new languages and apps it does not work in are all welcome.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a missed typo, run the tests and benchmarks, and open a
+pull request.
+
+## Credits and licenses
+
+Typefix is [MIT licensed](LICENSE). It builds on:
+
+- [Hunspell](https://hunspell.github.io) 1.7.2 (MPL 1.1), compiled in unmodified.
+- English dictionaries from [SCOWL](http://wordlist.aspell.net) (en_US) and the
+  [LibreOffice British English dictionary](https://github.com/marcoagpinto/aoo-mozilla-en-dict) (en_GB),
+  and the Danish dictionary from [Stavekontrolden](https://www.stavekontrolden.dk) (GPL 2.0 / LGPL 2.1 / MPL 1.1).
+  Each keeps its license, next to it in `Resources/Dictionaries`.
+- English word frequencies from [SymSpell](https://github.com/wolfgarbe/SymSpell)'s frequency dictionary (MIT).
+- [MLX Swift](https://github.com/ml-explore/mlx-swift) and [swift-transformers](https://github.com/huggingface/swift-transformers) (MIT, Apache 2.0).
+- The [Qwen3](https://huggingface.co/Qwen/Qwen3-0.6B-Base) 0.6B base model (Apache 2.0), in MLX's 4-bit version.
+  It is downloaded at runtime and is not part of this repository.

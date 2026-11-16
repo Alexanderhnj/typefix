@@ -1,0 +1,759 @@
+import ApplicationServices
+import Cocoa
+import Combine
+import SwiftUI
+import TypefixEngine
+
+/// Wires text reading, checking, underlines and the fix card together.
+@MainActor
+final class Coordinator {
+    let model: AppModel
+    private let monitor = TextMonitor()
+    private let checker = Checker()
+    private let overlay = OverlayController()
+    private let panel = SuggestionPanelController()
+    private var snapshot: TextSnapshot?
+    private var findings: [Finding] = []
+    private let ignored = LockedSet()
+    private var seenWords: Set<String> = []
+    private var seenFindings: Set<String> = []
+    private var monitors: [Any] = []
+    private var hoverCandidate: (id: String, since: Date)?
+    private var hoverTimer: Timer?
+    private var scrollWork: DispatchWorkItem?
+    private var started = false
+
+    // auto mode
+    private var marks: [AutoMark] = []
+    private var lastInsert = Date.distantPast
+    private var lastEdit = Date.distantPast
+    private var autoQueue: [String: Date] = [:]   // finding id -> when it became due
+    private var autoTried: Set<String> = []       // "word@location" handled once already
+    private var autoTimer: Timer?
+    private var autoBusy = false
+    private var lastTyped = Date.distantPast       // last key that typed text
+    private var lastCorrection = Date.distantPast  // last delete, arrow, shortcut or click: the user is editing
+    private lazy var learner = WordLearner(dictionary: model.dictionary)
+    private var history = FixHistory<AXUIElement>()
+    /// Hands the fixes the user picked to the engine whenever they change (here or in Settings).
+    private var fixesWatch: AnyCancellable?
+    private let hotKeys = HotKeys()
+
+    init(model: AppModel) {
+        self.model = model
+    }
+
+    func boot() {
+        let report: @Sendable (EngineState) -> Void = { [weak self] state in
+            Log.debug("engine \(state)")
+            DispatchQueue.main.async {
+                self?.model.engine = state
+                if state == .dictionaryReady || state == .ready { self?.monitor.refresh() }
+            }
+        }
+        checker.load(modelURL: model.models.installedURL, personal: model.dictionary.set, state: report)
+        fixesWatch = model.dictionary.$learnedFixes.removeDuplicates().sink { [weak self] in self?.checker.setLearnedFixes($0) }
+        model.models.onChange = { [weak self] url in self?.checker.setModel(url, state: report) }
+        model.onChange = { [weak self] in self?.applySettings() }
+        model.onTrusted = { [weak self] in self?.start() }
+        // from the menu, which has just closed: the keyboard needs a moment to get back to the field
+        model.onUndoFix = { [weak self] id in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { self?.undoFix(id) }
+        }
+        model.onClearFixes = { [weak self] in self?.clearHistory() }
+        hotKeys.onPress = { [weak self] action in
+            switch action {
+            case .fixNearest: self?.fixNearest()
+            case .undoLast: self?.undoLast()
+            case .fixSentence: self?.fixSentence()
+            }
+        }
+        if model.trusted { start() } else { model.watchTrust() }
+        trackFrontApp()
+    }
+
+    /// Starts reading text; needs the Accessibility permission.
+    func start() {
+        guard !started, AXIsProcessTrusted() else { return }
+        started = true
+        wireMonitor()
+        wirePanel()
+        installEventMonitors()
+        monitor.start()
+        applySettings()
+    }
+
+    private func applySettings() {
+        monitor.setEnabled(model.enabled, excluded: model.excluded)
+        let options = CheckOptions(capitals: model.capitals, grammar: model.grammar,
+                                   languages: LanguageChoice(main: model.mainLanguage, others: model.otherLanguages))
+        if checker.optionsOn != options {
+            checker.setOptions(options)
+            monitor.refresh()
+        }
+        if !model.enabled { overlay.clear(); panel.hide(); marks = [] }
+        if !model.autoFix { autoQueue.removeAll() }
+        model.shortcutTaken = !hotKeys.setEnabled(model.shortcuts && model.enabled)
+    }
+
+    private func trackFrontApp() {
+        let update: (NSRunningApplication?) -> Void = { [weak self] app in
+            guard let self, let app, let id = app.bundleIdentifier, app.processIdentifier != getpid() else { return }
+            self.model.frontApp = FrontApp(name: app.localizedName ?? id, bundleID: id, icon: app.icon)
+        }
+        update(NSWorkspace.shared.frontmostApplication)
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification,
+                                                          object: nil, queue: .main) { note in
+            let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+            MainActor.assumeIsolated { update(app) }
+        }
+    }
+
+    // MARK: text -> findings -> underlines
+
+    private func wireMonitor() {
+        monitor.onReset = { [weak self] in
+            guard let self else { return }
+            if self.model.learnWords, self.learner.finish() { self.checker.setPersonal(self.model.dictionary.set) }
+            self.snapshot = nil
+            self.findings = []
+            self.marks = []
+            self.autoQueue.removeAll()
+            self.autoTried.removeAll()  // keyed by position, so it only means something within one field
+            self.overlay.clear(animated: true)
+            self.panel.hide()
+        }
+        monitor.onGeometryChange = { [weak self] in self?.reposition() }
+        monitor.onEdit = { [weak self] caret, delta in self?.edited(caret: caret, delta: delta) }
+        let monitor = self.monitor, checker = self.checker, ignored = self.ignored
+        // Looks up where each finding is on screen (AX queue), then draws (main).
+        let place: @Sendable ([Finding], TextSnapshot, Bool) -> Void = { [weak self] found, snap, final in
+            monitor.queue.async {
+                guard monitor.isCurrent(snap) else { return }
+                let rects = monitor.rects(for: found.map(\.range), in: snap.element)
+                let placed = zip(found, rects).compactMap { f, r -> Finding? in
+                    guard let r else { return nil }
+                    var f = f
+                    f.rect = r
+                    return f
+                }
+                let clip = snap.frame?.flippedToCocoa
+                DispatchQueue.main.async { self?.show(placed, snap, clip: clip, final: final) }
+            }
+        }
+        monitor.onSnapshot = { snap in
+            checker.check(snap.input, ignored: ignored.values,
+                          partial: { place($0, snap, false) }, done: { place($0, snap, true) })
+        }
+    }
+
+    private func show(_ placed: [Finding], _ snap: TextSnapshot, clip: CGRect?, final: Bool) {
+        guard model.enabled else { return }
+        var list = placed
+        if !final {
+            // suspicious words wait for the LM; keep the ones already shown until its result arrives,
+            // as long as the word is still there
+            let ids = Set(list.map(\.id))
+            let text = snap.text as NSString
+            list += findings.filter { f in
+                let local = NSRange(location: f.range.location - snap.offset, length: f.range.length)
+                return f.flag == .suspicious && !ids.contains(f.id) && local.location >= 0
+                    && local.location + local.length <= text.length && text.substring(with: local) == f.word
+            }
+        }
+        // hints can be hidden; a context mix-up sure enough to fix automatically still is
+        if !model.showSuspicious { list.removeAll { $0.flag == .suspicious && !($0.context && $0.autoFixable) } }
+        snapshot = snap
+        findings = list
+        if final { model.recordCheck(ms: Date().timeIntervalSince(snap.taken) * 1000, readMs: snap.readMs) }
+        if model.learnWords, final, learner.saw(list, text: snap.text) { checker.setPersonal(model.dictionary.set) }
+        Log.debug("show final=\(final) \(list.map { "\($0.word)@\(Int($0.rect.minX)),\(Int($0.rect.minY))" })")
+        overlay.update(list, clip: clip)
+        if let open = panel.finding, let updated = list.first(where: { $0.id == open.id }) { panel.refresh(updated) }
+        else if panel.isVisible && final && panel.mark == nil { panel.hide() }
+        // ranked fixes (spelling after the AI's pick, capitals) go as soon as they are known; the slower
+        // real-word check does not hold them up
+        if model.autoFix { queueAutoFixes(list, snap) }
+
+        // counters
+        let words = Set(WordTokenizer.tokens(in: snap.text).filter { $0.kind == .word }
+            .map { "\(snap.offset + $0.range.location):\($0.text)" })
+        let newWords = words.subtracting(seenWords).count
+        seenWords = words
+        let newFinds = Set(list.map { "\($0.word)@\($0.range.location)" }).subtracting(seenFindings)
+        seenFindings.formUnion(newFinds)
+        if newWords > 0 || !newFinds.isEmpty { model.count(checked: newWords, caught: final ? newFinds.count : 0) }
+    }
+
+    /// Window moved, resized or scrolled: same words, new positions.
+    private func reposition(_ list: [Finding]? = nil, marks markList: [AutoMark]? = nil) {
+        guard let snap = snapshot else { return }
+        let current = list ?? findings
+        let currentMarks = markList ?? marks
+        guard !current.isEmpty || list != nil || !currentMarks.isEmpty else { return }
+        let monitor = self.monitor
+        monitor.queue.async {
+            let rects = monitor.rects(for: current.map(\.range) + currentMarks.map(\.range), in: snap.element)
+            let clip = AX.frame(snap.element)?.flippedToCocoa
+            DispatchQueue.main.async {
+                let moved = zip(current, rects).compactMap { f, r -> Finding? in
+                    guard let r else { return nil }
+                    var f = f
+                    f.rect = r
+                    return f
+                }
+                let movedMarks = zip(currentMarks, rects.dropFirst(current.count)).map { m, r -> AutoMark in
+                    var m = m
+                    m.rect = r ?? .zero
+                    return m
+                }
+                self.findings = moved
+                self.marks = movedMarks
+                self.overlay.update(moved, clip: clip, animated: false)
+                self.overlay.updateMarks(movedMarks)
+            }
+        }
+    }
+
+    /// Typing: words after the edit shift at once (no waiting for the next check), and a word that
+    /// was edited loses its underline.
+    private func edited(caret: Int, delta: Int) {
+        if delta > 0 { lastInsert = Date() }
+        lastEdit = Date()
+        if let element = snapshot?.element { history.textChanged(in: element, caret: caret, delta: delta) }
+        guard !findings.isEmpty || !marks.isEmpty, delta != 0 else { return }
+        let start = delta > 0 ? caret - delta : caret
+        let end = delta > 0 ? caret : caret - delta
+        // keeps a range before the edit, shifts one after it, drops one the edit touched
+        func shift(_ r: NSRange) -> NSRange? {
+            if r.location + r.length < start { return r }
+            if r.location > (delta > 0 ? start : end) { return NSRange(location: r.location + delta, length: r.length) }
+            return nil
+        }
+        let shifted = findings.compactMap { f -> Finding? in
+            guard let r = shift(f.range) else { return nil }
+            var f = f
+            f.range = r
+            return f
+        }
+        let shiftedMarks = marks.compactMap { m -> AutoMark? in
+            guard let r = shift(m.range) else { return nil }
+            var m = m
+            m.range = r
+            return m
+        }
+        if panel.finding.map({ open in !shifted.contains { $0.id == open.id } }) ?? false { panel.hide() }
+        if panel.mark.map({ open in !shiftedMarks.contains { $0.id == open.id } }) ?? false { panel.hide() }
+        reposition(shifted, marks: shiftedMarks)
+    }
+
+    // MARK: hover card
+
+    private func wirePanel() {
+        panel.onPick = { [weak self] f, s in self?.apply(s, to: f) }
+        panel.onAdd = { [weak self] f in
+            guard let self else { return }
+            self.model.dictionary.add(f.word)
+            self.checker.setPersonal(self.model.dictionary.set)
+            self.dismiss(word: f.word)
+        }
+        panel.onIgnore = { [weak self] f in
+            guard let self else { return }
+            self.ignored.insert(f.word.lowercased())
+            self.dismiss(word: f.word)
+        }
+        panel.onUndo = { [weak self] m in self?.undo(m, keep: false) }
+        panel.onKeepOriginal = { [weak self] m in self?.undo(m, keep: true) }
+    }
+
+    private func dismiss(word: String) {
+        panel.hide()
+        overlay.remove(word: word)
+        findings.removeAll { $0.word.lowercased() == word.lowercased() }
+        monitor.refresh(after: 0.1)
+    }
+
+    private func apply(_ suggestion: String, to f: Finding) {
+        guard let snap = snapshot else { return }
+        learner.corrected(f.word)
+        model.dictionary.allowAutoFix(f.word.lowercased())  // they want this one fixed after all
+        panel.hide()
+        overlay.markFixed(f.id)
+        findings.removeAll { $0.id == f.id }
+        let element = snap.element
+        let keysHere = lastKeyReachedField()
+        monitor.queue.async {
+            let ok = TextReplacer.replace(in: element, range: f.range, expected: f.word, with: suggestion,
+                                          keysReachField: keysHere)
+            DispatchQueue.main.async {
+                Log.debug("replace \(f.word) -> \(suggestion): \(ok)")
+                if ok {
+                    self.lastEdit = Date()  // our own keys reached the field
+                    self.model.count(fixed: 1)
+                    self.record(original: f.word, fixed: suggestion, automatic: false, element: element,
+                                location: f.range.location)
+                    // a spelling fix they chose is remembered for next time; a mix-up like "there"/"their"
+                    // depends on the sentence, so it is not
+                    if f.flag == .unknown, !f.context, !f.capital, f.title == nil { self.learnPick(f.word, suggestion) }
+                    self.keepTypo(f.word, gold: suggestion, at: f.range, in: snap, outcome: .picked)
+                } else {
+                    NSSound.beep()
+                }
+                self.monitor.refresh(after: 0.12)
+            }
+        }
+    }
+
+    // MARK: mouse and scroll
+
+    private func installEventMonitors() {
+        let moved: (NSEvent) -> Void = { [weak self] _ in MainActor.assumeIsolated { self?.mouseMoved() } }
+        let scrolled: (NSEvent) -> Void = { [weak self] _ in MainActor.assumeIsolated { self?.scrolled() } }
+        let clicked: (NSEvent) -> Void = { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, self.panel.isVisible, !self.panel.frame.contains(NSEvent.mouseLocation) else { return }
+                self.panel.hide()
+            }
+        }
+        if let m = NSEvent.addGlobalMonitorForEvents(matching: .mouseMoved, handler: moved) { monitors.append(m) }
+        if let m = NSEvent.addGlobalMonitorForEvents(matching: .scrollWheel, handler: scrolled) { monitors.append(m) }
+        let pressed: (NSEvent) -> Void = { [weak self] e in
+            // Typefix's own typed fixes are not the user typing
+            if e.type == .keyDown, e.cgEvent?.getIntegerValueField(.eventSourceUserData) == KeyHold.ownMarker { return }
+            if e.type == .keyDown { KeyClock.shared.pressed() }
+            // option alone still types (on a Danish keyboard, @ is option-2)
+            let editing = e.type != .keyDown || Self.editingKeys.contains(e.keyCode)
+                || !e.modifierFlags.intersection([.command, .control]).isEmpty
+            let finishesWord = e.type == .keyDown && !editing && Self.finishesWord(e)
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                if editing { self.lastCorrection = Date() } else { self.lastTyped = Date() }
+                if finishesWord, self.model.enabled { self.monitor.wordFinished() }
+            }
+            clicked(e)
+        }
+        if let m = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .keyDown], handler: pressed) {
+            monitors.append(m)
+        }
+        // our own windows (the onboarding demo field)
+        if let m = NSEvent.addLocalMonitorForEvents(matching: [.mouseMoved, .scrollWheel], handler: { e in
+            if e.type == .scrollWheel { scrolled(e) } else { moved(e) }
+            return e
+        }) { monitors.append(m) }
+    }
+
+    private func mouseMoved() {
+        let p = NSEvent.mouseLocation
+        if panel.isVisible && panel.frame.insetBy(dx: 12, dy: 12).contains(p) {
+            panel.cancelHide()
+            return
+        }
+        guard let f = overlay.finding(at: p) else {
+            if let m = overlay.mark(at: p) {
+                hoverCandidate = nil
+                hoverTimer?.invalidate()
+                overlay.setHover(nil)
+                overlay.setMarkHover(m.id)
+                if panel.isVisible && panel.mark?.id == m.id { panel.cancelHide(); return }
+                hoverTimer = Timer.scheduledTimer(withTimeInterval: panel.isVisible ? 0.08 : 0.22, repeats: false) { [weak self] _ in
+                    MainActor.assumeIsolated {
+                        guard let self, let now = self.overlay.mark(at: NSEvent.mouseLocation), now.id == m.id else { return }
+                        Log.debug("mark card \(now.original)->\(now.fixed)")
+                        self.panel.show(mark: now)
+                    }
+                }
+                return
+            }
+            overlay.setMarkHover(panel.mark?.id)
+            hoverCandidate = nil
+            hoverTimer?.invalidate()
+            overlay.setHover(panel.finding?.id)
+            if panel.isVisible { panel.scheduleHide() }
+            return
+        }
+        overlay.setMarkHover(nil)
+        overlay.setHover(f.id)
+        if panel.isVisible && panel.finding?.id == f.id { panel.cancelHide(); return }
+        if hoverCandidate?.id != f.id {
+            hoverCandidate = (f.id, Date())
+            hoverTimer?.invalidate()
+            hoverTimer = Timer.scheduledTimer(withTimeInterval: panel.isVisible ? 0.08 : 0.22, repeats: false) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    guard let self, let c = self.hoverCandidate,
+                          let current = self.overlay.finding(at: NSEvent.mouseLocation), current.id == c.id else { return }
+                    Log.debug("card \(current.word) \(current.suggestions)")
+                    self.panel.show(current)
+                }
+            }
+        }
+    }
+
+    private func scrolled() {
+        guard !findings.isEmpty else { return }
+        overlay.hideForScroll()
+        panel.hide()
+        scrollWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in self?.monitor.refresh(after: 0) }
+        scrollWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.14, execute: work)
+    }
+}
+
+/// A set shared between the main thread and the checking queue.
+final class LockedSet: @unchecked Sendable {
+    private var set: Set<String> = []
+    private let lock = NSLock()
+    var values: Set<String> { lock.lock(); defer { lock.unlock() }; return set }
+    func insert(_ s: String) { lock.lock(); set.insert(s); lock.unlock() }
+}
+
+// MARK: auto mode
+
+extension Coordinator {
+    /// Seconds since the user last pressed a key anywhere (Typefix's own typed fixes do not count).
+    nonisolated static var keyboardIdle: Double { KeyClock.shared.idle }
+
+    /// Delete, forward delete, arrows, Home, End, Page Up/Down, Tab, Escape: the user is editing, not typing on.
+    nonisolated static let editingKeys: Set<UInt16> = [51, 117, 123, 124, 125, 126, 115, 119, 116, 121, 48, 53]
+
+    /// What ends a word as it is typed: a space, a new line, or punctuation.
+    nonisolated static let wordEnds = CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: ".,;:!?)]}\"…"))
+
+    /// The key typed a character that ends a word. Return and Enter count too.
+    nonisolated static func finishesWord(_ e: NSEvent) -> Bool {
+        if e.keyCode == 36 || e.keyCode == 76 { return true }
+        guard let last = e.characters?.unicodeScalars.last else { return false }
+        return wordEnds.contains(last)
+    }
+
+    /// How long the keyboard must have been quiet before a fix goes in. Keys pressed while a fix is written are
+    /// held back and follow it (`KeyHold`), so this only has to cover a key the app has not taken in yet.
+    /// It follows the user's rhythm: a fast typist's short gaps are long enough, a slow typist gets more room.
+    nonisolated static var autoIdle: Double {
+        guard let gap = KeyClock.shared.typicalGap else { return 0.15 }
+        return min(max(gap * 0.9, 0.08), 0.2)
+    }
+
+    /// The user is typing forward: the last key typed text, and they have not deleted, moved the caret
+    /// or clicked for a moment. While they fix something themselves, auto mode waits.
+    private var typingOn: Bool {
+        lastTyped > lastCorrection && Date().timeIntervalSince(lastCorrection) >= 1.0
+    }
+
+    /// Auto mode only fixes words the user has just typed: finished (the caret is past them), close behind
+    /// the caret, and only while typing is going on. Old typos elsewhere in the text keep their underline.
+    fileprivate func queueAutoFixes(_ list: [Finding], _ snap: TextSnapshot) {
+        guard let caret = snap.selection?.location, snap.selection?.length == 0,
+              Date().timeIntervalSince(lastInsert) < 4 else { return }
+        // this app is set to underline only
+        if let app = snap.bundleID, model.underlineOnly.contains(app) { return }
+        for f in list where f.autoFixable && f.ranked && (f.flag != .suspicious || f.context) && !f.suggestions.isEmpty {
+            let end = f.range.location + f.range.length
+            guard end < caret, caret - end <= 160 else { continue }
+            guard !model.dictionary.neverAuto.contains(f.word.lowercased()), !autoTried.contains("\(f.word)@\(f.range.location)") else { continue }
+            // never undo our own fix: a word Typefix just changed stays as it is
+            guard !marks.contains(where: { NSIntersectionRange($0.range, f.range).length > 0 }) else { continue }
+            if autoQueue[f.id] == nil { autoQueue[f.id] = Date() }
+        }
+        guard !autoQueue.isEmpty, autoTimer == nil else { return }
+        autoTimer = Timer.scheduledTimer(withTimeInterval: 0.04, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.autoTick() }
+        }
+    }
+
+    /// Fixes the queued words as soon as the keyboard has been quiet for a moment, so a fix never lands
+    /// in the middle of a keystroke. All words that are due go in one pass.
+    private func autoTick() {
+        autoQueue = autoQueue.filter { Date().timeIntervalSince($0.value) < 12 }
+        guard !autoQueue.isEmpty, model.autoFix, model.enabled else {
+            autoTimer?.invalidate()
+            autoTimer = nil
+            return
+        }
+        guard !autoBusy, typingOn, Self.keyboardIdle >= Self.autoIdle, NSEvent.pressedMouseButtons == 0 else { return }
+        let due = findings.filter { autoQueue[$0.id] != nil && !$0.suggestions.isEmpty }
+        guard !due.isEmpty else {
+            autoQueue.removeAll()
+            return
+        }
+        due.forEach { autoQueue.removeValue(forKey: $0.id) }
+        // words that overlap (a repeated word and its neighbour) wait for the next pass
+        var batch: [Finding] = []
+        for f in due.sorted(by: { $0.range.location < $1.range.location })
+        where !batch.contains(where: { NSIntersectionRange($0.range, f.range).length > 0 || NSMaxRange($0.range) == f.range.location }) {
+            batch.append(f)
+        }
+        autoFix(batch)
+    }
+
+    /// True when the user's last key press changed the watched field, so keys typed now land there too.
+    private func lastKeyReachedField() -> Bool {
+        let lastKey = Date().addingTimeInterval(-Self.keyboardIdle)
+        return lastEdit >= lastKey.addingTimeInterval(-0.02) && Date().timeIntervalSince(lastEdit) < 120
+    }
+
+    /// Fixes words in the watched field, last word first so the earlier words keep their place.
+    private func autoFix(_ list: [Finding]) {
+        guard let snap = snapshot, !list.isEmpty else { return }
+        autoBusy = true
+        for f in list { autoTried.insert("\(f.word)@\(f.range.location)") }
+        if let shown = panel.finding, list.contains(where: { $0.id == shown.id }) { panel.hide() }
+        let element = snap.element
+        let monitor = self.monitor
+        let keysHere = lastKeyReachedField()
+        let queued = Date()
+        monitor.queue.async {
+            let started = Date()
+            var done: [(Finding, String)] = []
+            var attempted: Set<String> = []
+            Log.debug("auto start, \(Int(Date().timeIntervalSince(queued) * 1000)) ms after queueing")
+            // keys pressed during the fix wait and follow it, so they land where the caret was. The hold
+            // lets keys go after a moment, so a long batch stops early and the rest follow in the next one.
+            KeyHold.shared.during {
+                for f in list.sorted(by: { $0.range.location > $1.range.location }) {
+                    guard let fix = f.suggestions.first else { continue }
+                    if Date().timeIntervalSince(started) > 0.5 { break }
+                    attempted.insert(f.id)
+                    let ok = TextReplacer.replace(in: element, range: f.range, expected: f.word, with: fix,
+                                                  keysReachField: keysHere || !done.isEmpty, caretAfterWord: true,
+                                                  canType: { KeyHold.shared.isHolding || Self.keyboardIdle >= 0.3 })
+                    if ok { done.append((f, fix)) } else { break }  // something changed: stop, look again
+                }
+            }
+            // where each fixed word ends up once the fixes before it changed length
+            let placed = done.map { f, fix -> (Finding, String, NSRange) in
+                let shift = done.filter { $0.0.range.location < f.range.location }
+                    .reduce(0) { $0 + ($1.1 as NSString).length - $1.0.range.length }
+                return (f, fix, NSRange(location: f.range.location + shift, length: (fix as NSString).length))
+            }
+            let rects = placed.isEmpty ? [] : monitor.rects(for: placed.map(\.2), in: element)
+            let ms = Int(Date().timeIntervalSince(started) * 1000)
+            DispatchQueue.main.async {
+                self.autoBusy = false
+                for f in list where !attempted.contains(f.id) { self.autoTried.remove("\(f.word)@\(f.range.location)") }
+                Log.debug("auto \(list.map { "\($0.word) -> \($0.suggestions.first ?? "")" }.joined(separator: ", ")): \(done.count)/\(list.count) \(ms) ms")
+                guard !placed.isEmpty else { self.monitor.refresh(after: 0.1); return }
+                self.lastEdit = Date()  // our own keys reached the field
+                for ((f, fix, range), rect) in zip(placed, rects) {
+                    self.findings.removeAll { $0.id == f.id }
+                    self.learner.corrected(f.word)
+                    let mark = AutoMark(id: UUID().uuidString, range: range, original: f.word, fixed: fix,
+                                        rect: rect ?? f.rect, element: element, created: Date())
+                    self.marks.append(mark)
+                    self.record(id: mark.id, original: f.word, fixed: fix, automatic: true, element: element,
+                                location: range.location)
+                    self.overlay.autoFixed(findingID: f.id, from: f.rect, mark: mark)
+                    self.expireMark(mark.id, after: Self.markLifetime)
+                }
+                self.model.count(fixed: placed.count)
+                self.monitor.refresh(after: 0.12)
+            }
+        }
+    }
+
+    /// How long the blue line stays under an automatic fix (time to notice it and undo it), after which
+    /// the fix is simply part of the text.
+    static let markLifetime: TimeInterval = 5
+
+    /// Fades the blue line out, waiting while its undo card is open.
+    private func expireMark(_ id: String, after delay: TimeInterval) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+            guard let self, self.marks.contains(where: { $0.id == id }) else { return }
+            if self.panel.mark?.id == id { self.expireMark(id, after: 1.5); return }
+            self.marks.removeAll { $0.id == id }
+            self.overlay.removeMark(id)
+        }
+    }
+
+    /// Puts the typed word back. `keep` also adds it to the personal dictionary.
+    fileprivate func undo(_ m: AutoMark, keep: Bool) {
+        panel.hide()
+        marks.removeAll { $0.id == m.id }
+        overlay.removeMark(m.id)
+        model.dictionary.neverFixAutomatically(m.original.lowercased())
+        learner.restored(m.original)
+        forgetPick(m.original, m.fixed)
+        if let snap = snapshot { keepTypo(m.fixed, gold: m.original, at: m.range, in: snap, outcome: .undone) }
+        if keep {
+            model.dictionary.add(m.original)
+            checker.setPersonal(model.dictionary.set)
+        }
+        let monitor = self.monitor
+        let keysHere = lastKeyReachedField()
+        monitor.queue.async {
+            let ok = KeyHold.shared.during {
+                TextReplacer.replace(in: m.element, range: m.range, expected: m.fixed, with: m.original,
+                                     keysReachField: keysHere)
+            }
+            DispatchQueue.main.async {
+                Log.debug("undo \(m.fixed) -> \(m.original): \(ok)")
+                if ok {
+                    self.lastEdit = Date()
+                    self.setHistoryState(.undone, of: m.id)
+                } else {
+                    NSSound.beep()
+                }
+                self.monitor.refresh(after: 0.12)
+            }
+        }
+    }
+}
+
+// MARK: fix history and shortcuts
+
+extension Coordinator {
+    fileprivate func record(id: String = UUID().uuidString, original: String, fixed: String, automatic: Bool,
+                            element: AXUIElement, location: Int) {
+        history.add(id: id, original: original, fixed: fixed, automatic: automatic, field: element, location: location)
+        publishHistory()
+    }
+
+    /// Only here and not on every keystroke's change of place, so typing never redraws the menu.
+    private func publishHistory() {
+        withAnimation(.snappy) { model.recentFixes = history.records }
+    }
+
+    private func setHistoryState(_ state: FixRecord<AXUIElement>.State, of id: String) {
+        history.setState(state, of: id)
+        publishHistory()
+    }
+
+    fileprivate func learnPick(_ typed: String, _ fix: String) { model.dictionary.picked(typed, fix) }
+
+    /// With "Keep my typos" on: the sentence, the word and what was right go into the user's own test set,
+    /// on this Mac only. `range` is where `word` stands in the field. For an undo, `word` is Typefix's wrong fix
+    /// and `gold` the word the user typed: the row is kept with the typed word in it, as a word to leave alone.
+    fileprivate func keepTypo(_ word: String, gold: String, at range: NSRange, in snap: TextSnapshot,
+                              outcome: TypoLog.Outcome) {
+        guard model.keepTypos, snap.fieldKind == .text else { return }
+        let local = NSRange(location: range.location - snap.offset, length: range.length)
+        guard local.location >= 0, NSMaxRange(local) <= (snap.text as NSString).length,
+              (snap.text as NSString).substring(with: local) == word else { return }
+        var text = snap.text, typo = word
+        if outcome == .undone {
+            text = (snap.text as NSString).replacingCharacters(in: local, with: gold)
+            typo = gold
+        }
+        let placed = NSRange(location: local.location, length: (typo as NSString).length)
+        guard let s = TypoLog.sentence(around: placed, in: text) else { return }
+        DispatchQueue.global(qos: .utility).async {
+            TypoLog.append(sentence: s.text, start: s.start, end: s.end, typo: typo, gold: gold, outcome: outcome)
+        }
+    }
+
+    /// The fix was taken back: it is not the one they want for that word.
+    fileprivate func forgetPick(_ typed: String, _ fix: String) { model.dictionary.rejected(typed, fix) }
+
+    fileprivate func clearHistory() {
+        history.clear()
+        publishHistory()
+    }
+
+    /// Puts the typed word back, from the history or the shortcut. An automatic fix the user took back is
+    /// not made again, the same as undoing it from its blue line.
+    fileprivate func undoFix(_ id: String) {
+        guard let r = history.record(id), r.state == .applied else { return }
+        if let mark = marks.first(where: { $0.id == id }) {
+            undo(mark, keep: false)
+            return
+        }
+        if r.automatic {
+            model.dictionary.neverFixAutomatically(r.original.lowercased())
+            learner.restored(r.original)
+        }
+        forgetPick(r.original, r.fixed)
+        panel.hide()
+        let keysHere = lastKeyReachedField()
+        monitor.queue.async {
+            // the word may have moved. Fields that do not hand over their text only get the checked place.
+            let range: NSRange?
+            if let text: String = AX.attribute(r.field, kAXValueAttribute) {
+                range = r.place(in: text)
+            } else {
+                range = r.location.map { NSRange(location: $0, length: (r.fixed as NSString).length) }
+            }
+            let ok = range.map { range in
+                KeyHold.shared.during {
+                    TextReplacer.replace(in: r.field, range: range, expected: r.fixed, with: r.original,
+                                         keysReachField: keysHere)
+                }
+            } ?? false
+            DispatchQueue.main.async {
+                Log.debug("undo from history \(r.fixed) -> \(r.original): \(ok)")
+                if ok, let range {
+                    self.lastEdit = Date()
+                    self.autoTried.insert("\(r.original)@\(range.location)")  // a manual pick is not fixed again here
+                    self.setHistoryState(.undone, of: id)
+                } else {
+                    NSSound.beep()
+                    if range == nil { self.setHistoryState(.gone, of: id) }
+                }
+                self.monitor.refresh(after: 0.12)
+            }
+        }
+    }
+
+    /// The shortcut: fixes the underlined word nearest the caret with its first suggestion.
+    fileprivate func fixNearest() {
+        guard let snap = snapshot, !findings.isEmpty else {
+            NSSound.beep()
+            return
+        }
+        monitor.queue.async {
+            let selection = AX.selection(snap.element) ?? snap.selection
+            DispatchQueue.main.async {
+                let caret = selection.map { $0.location + $0.length } ?? Int.max
+                guard let f = self.findings.nearest(toCaret: caret), let fix = f.suggestions.first else {
+                    NSSound.beep()
+                    return
+                }
+                self.apply(fix, to: f)
+            }
+        }
+    }
+
+    /// The shortcut: fixes every underlined word in the sentence before the caret at once, each with its first
+    /// suggestion, as automatic fixes (with their blue line, so each can be put back). "Did you mean" hints
+    /// are left alone unless the sentence check is sure.
+    fileprivate func fixSentence() {
+        guard let snap = snapshot, !autoBusy, !findings.isEmpty else {
+            NSSound.beep()
+            return
+        }
+        monitor.queue.async {
+            let selection = AX.selection(snap.element) ?? snap.selection
+            DispatchQueue.main.async {
+                let ns = snap.text as NSString
+                guard let sel = selection, sel.length == 0 else { NSSound.beep(); return }
+                let caret = sel.location - snap.offset
+                guard caret >= 0, caret <= ns.length else { NSSound.beep(); return }
+                let stops: Set<unichar> = Set(".!?\n".utf16)
+                // the caret may sit just after the sentence's own stop and a space: that sentence is meant
+                var back = caret
+                while back > 0, ns.character(at: back - 1) == 0x20 { back -= 1 }
+                if back > 0, stops.contains(ns.character(at: back - 1)) { back -= 1 }
+                var start = back
+                while start > 0, !stops.contains(ns.character(at: start - 1)) { start -= 1 }
+                let sentence = NSRange(location: snap.offset + start, length: caret - start)
+                var batch: [Finding] = []
+                for f in self.findings.sorted(by: { $0.range.location < $1.range.location })
+                where NSIntersectionRange(f.range, sentence).length == f.range.length && !f.suggestions.isEmpty
+                    && (f.flag != .suspicious || f.context)
+                    && !batch.contains(where: { NSIntersectionRange($0.range, f.range).length > 0 || NSMaxRange($0.range) == f.range.location }) {
+                    batch.append(f)
+                }
+                guard !batch.isEmpty else { NSSound.beep(); return }
+                self.autoFix(batch)
+            }
+        }
+    }
+
+    /// The shortcut: only ever undoes a fix in the field the user is looking at.
+    fileprivate func undoLast() {
+        guard let element = snapshot?.element, let r = history.latestUndoable(in: element) else {
+            NSSound.beep()
+            return
+        }
+        undoFix(r.id)
+    }
+}

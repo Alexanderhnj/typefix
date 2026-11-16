@@ -1,0 +1,180 @@
+// everyday messages with names and work words
+Hi Mette, can you send me the Q3 report by Friday? Thanks, Anders
+I met Katarina, Mikkel, Søren, Jesper and Frederik at Kastrup with Hanne, Lasse and Morten.
+Vantrix, Zorblex and Quorvix are doing well this quarter.
+I talked to Kirsten and Marit about Jonas and Rasmus today.
+We use Supabase, Vercel, Netlify, Stripe, Tailwind, Postgres, Figma, ChatGPT, Claude and Cursor.
+The PR is ready for review, see the diff on staging. LGTM once CI passes.
+We shipped the onboarding flow yesterday and churn dropped, the ARR is up.
+Let's sync tmrw about the roadmap, imo the backend refactor can wait.
+I'm gonna grab lunch, wanna come?
+thx, pls, btw, fyi, asap, idk, tbh, afaik, wfh, eod, lmk, nvm, ngl
+npm install failed because of a peer dep, try pnpm or yarn instead.
+Use the useState hook and pass the props to the child component.
+kubectl get pods shows the deployment is crashlooping again.
+open README.md and package.json then run tsconfig.
+go to localhost:3000/foo or example.com/pricing or www.typefix.app
+const userNme = getUser(id); if (userNme) return usr.nme;
+let usr = fetchUsr(); print(usr)
+# Heading\n- bullet one\n- seond bullet\n\n**bold** and _italic_ `code`
+@sam #shipit great job 🎉 thx!
+online email login signup checkout setup backend frontend timestamp dataset username filename codebase workflow
+I went to the coffeeshop, the storefront, the webinar and the livestream.
+// classic misspellings
+I'm definately going, it's neccessary and I beleive it's wierd.
+Seperate the occured events untill tommorow, accomodate them.
+I recieved your adress and will definatly calender the buisness meeting.
+nessecary definatly goverment enviroment existance independant occassion refered succesful truely
+tahnks thnaks becuase becasue wich woudl shoudl cuold dosent didnt wouldnt doesnt
+does'nt did'nt would'nt they,re don;t I;m it;s can,t
+alot noone everytime aswell infact eachother thankyou nevermind
+// typing slips seen in real use
+I hafe a meeting, it will eb fine, whic makes sence.
+Thanks forthe quick reply, I wantto go inthe morning.
+I went to th e store and wo rk is fine, an d we left.
+THe quick brown fox. HEllo there, TYpefix is nice. WHat do you think?
+IMPORTNAT: DONT FORGET THE MEETNG, TEH REPORT IS LATE
+The Quick Bronw Fox Jumps Ovr The Lazy Dog
+// punctuation boundaries
+This is a test,without a space after the comma.And here too.
+teh/that and recieve—and wierd… "recieve" (recieve) [recieve] recieve's
+state-of-teh-art and well-knwon brands, mid-sentance
+I love cafe, resume, naive and fiance and voila.
+// real word mix ups
+He said its going to be fine and their going to ship it.
+I could of done it better, your right about that.
+Whats the status? Im waiting on you're answer.
+I no what you mean, than you for the help.
+I will loose my job and this will effect the outcome.
+Its been great and there is alot of people.
+I think that that is fine. The the report is late.
+She dont know what he want.
+Me and him goes to the store yesterday.
+He go to work every day and they was late.
+I has been waiting for a hour, it was an unique chance.
+// style choices people make on purpose
+hey what's up. i'm on my way. see you soon
+best restaurants in copenhagen
+john smith
+ok thanks
+// British and American
+I've organised the colour of the centre and analysed the programme.
+I organized the color of the center and analyzed the program.
+// Danish and mixed
+Der står i mailen at vi skal mødes i morgen kl. 10, husk at tage din computer med.
+Jeg har snakket med dem om roadmappen og dashboardet, det ser fint ud.
+Kan du lige sende mig det opdaterede dokumnet, så kigger jeg på det i aften?
+Jeg er definately med, vi skal bare have sorted det her.
+Det er egenlig fint, men desværre kan jeg ikke komme på mandag.
+Ja tak
+Hej Mette
+Tak for hjælpen
+Vi ses på mandag i april
+Mange tak for sidst, det var hyggeligt at se jer alle sammen.
+The meeting blev rykket til næste uge becuase of sygdom.
+Min kollega sagde at projektet er basicly færdigt.
+It's a bit wierd, men jeg synes faktisk det fungerer.
+Jeg er ike glad for det.
+Han har ike tid i dag.
+the usa is big and nasa is there.
+We met in the eu last year.
+I met tom yesterday at the office.
+I met luke yesterday at the office.
+We paid 500 usd for the room.
+He wil come back.
+Vi ses med søren i morgen.
+Hun bor i kastrup nu.
+Tak for i dag, see you.
+i dag er det fint.
+Vi fik fat på mette i går.
+We talked about london there today.
+We talked about paris there today.
+We talked about berlin there today.
+We talked about madrid there today.
+We talked about tokyo there today.
+We talked about chicago there today.
+We talked about boston there today.
+We talked about sarah there today.
+We talked about emma there today.
+We talked about lisa there today.
+We talked about anna there today.
+We talked about mary there today.
+We talked about peter there today.
+We talked about james there today.
+We talked about david there today.
+We talked about michael there today.
+We talked about robert there today.
+We talked about thomas there today.
+We talked about daniel there today.
+We talked about jessica there today.
+We talked about emily there today.
+We talked about oliver there today.
+We talked about sophie there today.
+We talked about jack there today.
+We talked about harry there today.
+We talked about george there today.
+We talked about tim there today.
+We talked about ben there today.
+We talked about sam there today.
+We talked about alex there today.
+We talked about kevin there today.
+We talked about brian there today.
+We talked about steve there today.
+We talked about europe there today.
+We talked about america there today.
+We talked about england there today.
+We talked about denmark there today.
+We talked about sweden there today.
+We talked about germany there today.
+We talked about france there today.
+We talked about china there today.
+We talked about japan there today.
+We talked about christmas there today.
+We talked about easter there today.
+We talked about english there today.
+We talked about danish there today.
+We talked about german there today.
+We talked about french there today.
+We talked about spanish there today.
+We talked about google there today.
+We talked about microsoft there today.
+We talked about apple there today.
+We talked about amazon there today.
+We talked about monday there today.
+We talked about tuesday there today.
+We talked about april there today.
+We talked about august there today.
+I went to THe store yesterday.
+HEllo there my friend.
+This is WOrk I did.
+I think TYpefix is nice.
+I did'nt see it.
+She does'nt care.
+Peter's car and the USA's plan.
+Please read the test,withuot delay.
+I like red,green and blue.
+Hello,world this is fine.
+This is a sentence.And this is another.
+I don;t know what to do.
+I;m here now.
+I can,t do it today.
+it,s a nice day today.
+TEH BEST DAY EVER.
+the MEETNG is at noon.
+We need NASA and IBM and the FBI here.
+Please open README.md now and check config.yaml too.
+It is well-knwon that this is fine.
+This is state-of-teh-art work.
+I was at wo rk today.
+th e house is big.
+The house is importnat here.
+Jeg er glad,men det er koldt.
+Det var rigtig godt,synes jeg.
+DEt er en fin dag i dag.
+We have IDs and PCs here and two CDs.
+a,b and c,d are fine. e.g. this and i.e. that. See node.js and U.S.A today.
+red,green,blue
+color:red and display:none and key:value
+Mr.Smith went home.
+It costs 3,50 kr and 1,000 dollars.
+Rock'n'roll and O'Brien and o'clock and y'all.

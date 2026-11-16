@@ -1,0 +1,17 @@
+engine loaded in 0.8s, lexicon 208102 words
+en_user: 42 rows in 0.1s
+mine: 27 rows in 0.1s
+da_common: 57 rows in 0.2s
+mixed_typo: 42 rows in 0.1s
+synth_en: 400 rows in 1.7s
+synth_da: 400 rows in 2.3s
+wiki_en: 3667 rows in 15.0s
+synth_en_holdout: 500 rows in 1.3s
+synth_da_holdout: 500 rows in 1.7s
+correct_en: 1000 rows in 0.3s
+correct_da: 1000 rows in 0.1s
+correct_mixed: 44 rows in 0.0s
+correct_en_dev: 500 rows in 0.1s
+correct_da_dev: 500 rows in 0.1s
+correct_en_holdout: 1500 rows in 0.2s
+correct_da_holdout: 1500 rows in 0.1s

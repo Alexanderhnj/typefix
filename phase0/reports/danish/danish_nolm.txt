@@ -1,0 +1,55 @@
+engine loaded in 1462 ms
+synth_da: n 400, detected 93.8%, top-1 72.8%, top-3 86.5%, auto 0.0% at 0.0% precision
+synth_da_holdout: n 500, detected 95.0%, top-1 78.4%, top-3 89.8%, auto 0.0% at 0.0% precision
+da_common: n 57, detected 70.2%, top-1 59.6%, top-3 63.2%, auto 0.0% at 0.0% precision
+  mixed definately -> ["definitely"] (definitely)
+  mixed realisitc -> ["realistic"] (realistic)
+  mixed realy -> ["realt", "reale", "reals"] (really)
+  mixed qiuck -> ["quick", "wick"] (quick)
+  mixed invitatonen -> ["invitationen"] (invitationen)
+  mixed faktruaen -> ["fakturaen"] (fakturaen)
+  mixed arbjedet -> ["arbejdet"] (arbejdet)
+  mixed becuase -> ["because"] (because)
+  mixed fejll -> ["fejl", "fejle", "fejls"] (fejl)
+  mixed togehter -> ["together", "tighter"] (together)
+  mixed Hvorår -> ["Hvorfår", "Hvornår"] (Hvornår)
+  mixed aligevel -> ["alligevel", "ligevel"] (alligevel)
+  mixed weeknden -> ["weekenden"] (weekenden)
+  mixed restuaranten -> ["restauranten", "restgaranten"] (restauranten)
+  mixed dokumenet -> ["dokumentet", "dokument"] (dokumentet)
+  mixed beslutnig -> ["beslutning"] (beslutning)
+  mixed honsetly -> ["honestly"] (honestly)
+  mixed anywere -> ["anywhere"] (anywhere)
+  mixed basicly -> ["basically"] (basically)
+  mixed tommorow -> ["tomorrow"] (tomorrow)
+  mixed timline -> ["timeline", "inline"] (timeline)
+  mixed forkalre -> ["forklare", "forkarle", "forkalke"] (forklare)
+  mixed kvartl -> ["kvartal", "kvarte", "kvarts"] (kvartal)
+  mixed wierd -> ["weird", "wired", "wires"] (weird)
+  mixed remidner -> ["reminder", "remainder", "reminders"] (reminder)
+  mixed appriciate -> ["appreciate"] (appreciate)
+  mixed tidlg -> ["tidlig", "tilt"] (tidlig)
+  mixed dissapointing -> ["disappointing"] (disappointing)
+  mixed laetr -> ["laer", "laet", "laets"] (later)
+  mixed opdaterre -> ["opdatere", "opdaterer"] (opdatere)
+  mixed ansvarret -> ["ansvaret"] (ansvaret)
+  mixed glda -> ["glad", "golda", "gyda"] (glad)
+  mixed databse -> ["database", "databise", "databuse"] (database)
+  mixed Selvfølgelg -> ["Selvfølgelig"] (Selvfølgelig)
+  mixed økonommien -> ["økonomien", "økonomnien", "økonomimen"] (økonomien)
+  mixed wokr -> ["woke", "work", "wolf"] (work)
+mixed_typo: n 42, detected 85.7%, top-1 76.2%, top-3 81.0%, auto 0.0% at 0.0% precision
+  correct_da: Jaumes -> Jammes
+  correct_da: Markku -> Markup
+  correct_da: Georgo -> George
+correct_da: 8057 words, 3 underlined, 0 auto
+  correct_da_holdout: schwabiske -> -
+  correct_da_holdout: kapivar -> -
+  correct_da_holdout: sladderagtighed -> sladderartighed
+  correct_da_holdout: Baktriske -> -
+  correct_da_holdout: Ryom-Verzeichnis -> -
+  correct_da_holdout: eftermidagen -> eftermiddagen
+  correct_da_holdout: poledancer -> -
+correct_da_holdout: 11914 words, 7 underlined, 0 auto
+correct_mixed: 358 words, 0 underlined, 0 auto
+ranking ms p50 11 p95 245

@@ -1,0 +1,19 @@
+{
+ "tag": "qwen3_06b_llamacpp",
+ "spec": "llama:models/gguf/Qwen3-0.6B-Base.Q4_K_M.gguf",
+ "load_s": 0.6298658750019968,
+ "rss_model_mb": 551.845888,
+ "rss_peak_mb": 754.188288,
+ "mlx_peak_mb": NaN,
+ "bpc_da": 2.908576193048962,
+ "bpc_en": 1.7457463725195328,
+ "ms_left_p50": 85.34525008872151,
+ "ms_left_p95": 129.70991572365165,
+ "ms_left_mean": 89.26733010763937,
+ "ms_right3_p50": 162.9176251590252,
+ "ms_right3_p95": 257.2830826975405,
+ "ms_right3_mean": 167.12763791392538,
+ "ms_full_p50": 182.2330830618739,
+ "ms_full_p95": 260.76812483370304,
+ "ms_full_mean": 176.2685883257359
+}

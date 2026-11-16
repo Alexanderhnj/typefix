@@ -1,0 +1,600 @@
+{"id": "realword_en_0", "set": "realword_en", "lang": "en", "text": "What is you seasoning of choice?", "start": 8, "end": 11, "typo": "you", "gold": "your", "kind": "missing"}
+{"id": "realword_en_1", "set": "realword_en", "lang": "en", "text": "Which book do yo consider the best?", "start": 14, "end": 16, "typo": "yo", "gold": "you", "kind": "missing"}
+{"id": "realword_en_2", "set": "realword_en", "lang": "en", "text": "I sent it to you two days agio.", "start": 26, "end": 30, "typo": "agio", "gold": "ago", "kind": "extra"}
+{"id": "realword_en_3", "set": "realword_en", "lang": "en", "text": "Firefighters were able to contain they fire to the rear of the building.", "start": 34, "end": 38, "typo": "they", "gold": "the", "kind": "confusion"}
+{"id": "realword_en_4", "set": "realword_en", "lang": "en", "text": "What kind of taxes re there?", "start": 19, "end": 21, "typo": "re", "gold": "are", "kind": "missing"}
+{"id": "realword_en_5", "set": "realword_en", "lang": "en", "text": "Where do you intend to pend your vacation?", "start": 23, "end": 27, "typo": "pend", "gold": "spend", "kind": "missing"}
+{"id": "realword_en_6", "set": "realword_en", "lang": "en", "text": "We went to Boston to visit hum.", "start": 27, "end": 30, "typo": "hum", "gold": "him", "kind": "key"}
+{"id": "realword_en_7", "set": "realword_en", "lang": "en", "text": "I hope that they will hand Tom lover to justice.", "start": 31, "end": 36, "typo": "lover", "gold": "over", "kind": "extra"}
+{"id": "realword_en_8", "set": "realword_en", "lang": "en", "text": "It's been two week since I started my diet.", "start": 14, "end": 18, "typo": "week", "gold": "weeks", "kind": "form"}
+{"id": "realword_en_9", "set": "realword_en", "lang": "en", "text": "Nancy knows better than too marry Jack.", "start": 24, "end": 27, "typo": "too", "gold": "to", "kind": "confusion"}
+{"id": "realword_en_10", "set": "realword_en", "lang": "en", "text": "He stacked the burger patty on thew bun.", "start": 31, "end": 35, "typo": "thew", "gold": "the", "kind": "extra"}
+{"id": "realword_en_11", "set": "realword_en", "lang": "en", "text": "In 2003, the US invaded Iraq. In the process, tens of thousand of innocent civilians were killed.", "start": 54, "end": 62, "typo": "thousand", "gold": "thousands", "kind": "missing"}
+{"id": "realword_en_12", "set": "realword_en", "lang": "en", "text": "Peter is buying a tom ct.", "start": 22, "end": 24, "typo": "ct", "gold": "cat", "kind": "missing"}
+{"id": "realword_en_13", "set": "realword_en", "lang": "en", "text": "I want t eat either ice cream or shaved ice.", "start": 7, "end": 8, "typo": "t", "gold": "to", "kind": "missing"}
+{"id": "realword_en_14", "set": "realword_en", "lang": "en", "text": "I found his new film below averaged.", "start": 27, "end": 35, "typo": "averaged", "gold": "average", "kind": "extra"}
+{"id": "realword_en_15", "set": "realword_en", "lang": "en", "text": "We don't joked about these things.", "start": 9, "end": 14, "typo": "joked", "gold": "joke", "kind": "extra"}
+{"id": "realword_en_16", "set": "realword_en", "lang": "en", "text": "Any problem tat can be resolved with money isn't a problem, but the problem is that I'm poor.", "start": 12, "end": 15, "typo": "tat", "gold": "that", "kind": "missing"}
+{"id": "realword_en_17", "set": "realword_en", "lang": "en", "text": "He lefty his wife to languish behind bars.", "start": 3, "end": 8, "typo": "lefty", "gold": "left", "kind": "extra"}
+{"id": "realword_en_18", "set": "realword_en", "lang": "en", "text": "I'll give it my all starting today! I mean, tomorrows.", "start": 44, "end": 53, "typo": "tomorrows", "gold": "tomorrow", "kind": "extra"}
+{"id": "realword_en_19", "set": "realword_en", "lang": "en", "text": "Some people say French is eas to learn.", "start": 26, "end": 29, "typo": "eas", "gold": "easy", "kind": "missing"}
+{"id": "realword_en_20", "set": "realword_en", "lang": "en", "text": "Tom and Mary said they didn't believe you really wanted too do that.", "start": 56, "end": 59, "typo": "too", "gold": "to", "kind": "confusion"}
+{"id": "realword_en_21", "set": "realword_en", "lang": "en", "text": "How dd Tom get Mary to help him?", "start": 4, "end": 6, "typo": "dd", "gold": "did", "kind": "missing"}
+{"id": "realword_en_22", "set": "realword_en", "lang": "en", "text": "Tom said he thought that Mary might be allowed too do that.", "start": 47, "end": 50, "typo": "too", "gold": "to", "kind": "confusion"}
+{"id": "realword_en_23", "set": "realword_en", "lang": "en", "text": "The rain made here T-shirt transparent.", "start": 14, "end": 18, "typo": "here", "gold": "her", "kind": "extra"}
+{"id": "realword_en_24", "set": "realword_en", "lang": "en", "text": "I want too suck your dick.", "start": 7, "end": 10, "typo": "too", "gold": "to", "kind": "confusion"}
+{"id": "realword_en_25", "set": "realword_en", "lang": "en", "text": "I would liker to be able to speak English with confidence.", "start": 8, "end": 13, "typo": "liker", "gold": "like", "kind": "extra"}
+{"id": "realword_en_26", "set": "realword_en", "lang": "en", "text": "Yo are both cute and nice.", "start": 0, "end": 2, "typo": "Yo", "gold": "You", "kind": "missing"}
+{"id": "realword_en_27", "set": "realword_en", "lang": "en", "text": "Both men quick drew their pistols.", "start": 9, "end": 14, "typo": "quick", "gold": "quickly", "kind": "form"}
+{"id": "realword_en_28", "set": "realword_en", "lang": "en", "text": "Why wouldn't Yanni be happy fr Skura?", "start": 28, "end": 30, "typo": "fr", "gold": "for", "kind": "missing"}
+{"id": "realword_en_29", "set": "realword_en", "lang": "en", "text": "I want us to jeep in touch.", "start": 13, "end": 17, "typo": "jeep", "gold": "keep", "kind": "key"}
+{"id": "realword_en_30", "set": "realword_en", "lang": "en", "text": "I'm sorry I wasn't as careful s I should've been.", "start": 30, "end": 31, "typo": "s", "gold": "as", "kind": "missing"}
+{"id": "realword_en_31", "set": "realword_en", "lang": "en", "text": "Try to pill out the worm by turning it around with a match stick.", "start": 7, "end": 11, "typo": "pill", "gold": "pull", "kind": "key"}
+{"id": "realword_en_32", "set": "realword_en", "lang": "en", "text": "Tom was pleased to heart that.", "start": 19, "end": 24, "typo": "heart", "gold": "hear", "kind": "extra"}
+{"id": "realword_en_33", "set": "realword_en", "lang": "en", "text": "To and I talk all the time.", "start": 0, "end": 2, "typo": "To", "gold": "Tom", "kind": "missing"}
+{"id": "realword_en_34", "set": "realword_en", "lang": "en", "text": "Mary said she was too tired to help Tom do hat.", "start": 43, "end": 46, "typo": "hat", "gold": "that", "kind": "missing"}
+{"id": "realword_en_35", "set": "realword_en", "lang": "en", "text": "Tom crossed he bridge very carefully.", "start": 12, "end": 14, "typo": "he", "gold": "the", "kind": "missing"}
+{"id": "realword_en_36", "set": "realword_en", "lang": "en", "text": "What will we do abut getting tables, chairs and such?", "start": 16, "end": 20, "typo": "abut", "gold": "about", "kind": "missing"}
+{"id": "realword_en_37", "set": "realword_en", "lang": "en", "text": "The chicken has laid a egg.", "start": 21, "end": 22, "typo": "a", "gold": "an", "kind": "confusion"}
+{"id": "realword_en_38", "set": "realword_en", "lang": "en", "text": "Tom asked Mary to do that fr us.", "start": 26, "end": 28, "typo": "fr", "gold": "for", "kind": "missing"}
+{"id": "realword_en_39", "set": "realword_en", "lang": "en", "text": "They all support me a lot.", "start": 9, "end": 16, "typo": "support", "gold": "supported", "kind": "form"}
+{"id": "realword_en_40", "set": "realword_en", "lang": "en", "text": "Shy don't we find someplace quiet to talk?", "start": 0, "end": 3, "typo": "Shy", "gold": "Why", "kind": "key"}
+{"id": "realword_en_41", "set": "realword_en", "lang": "en", "text": "Tom says he knows hwy you didn't do that.", "start": 18, "end": 21, "typo": "hwy", "gold": "why", "kind": "swap"}
+{"id": "realword_en_42", "set": "realword_en", "lang": "en", "text": "The system is experiencing a high volumed of calls.", "start": 34, "end": 41, "typo": "volumed", "gold": "volume", "kind": "extra"}
+{"id": "realword_en_43", "set": "realword_en", "lang": "en", "text": "I feel vert uncomfortable about this.", "start": 7, "end": 11, "typo": "vert", "gold": "very", "kind": "key"}
+{"id": "realword_en_44", "set": "realword_en", "lang": "en", "text": "Tom did soke quick math in his head.", "start": 8, "end": 12, "typo": "soke", "gold": "some", "kind": "key"}
+{"id": "realword_en_45", "set": "realword_en", "lang": "en", "text": "As an rule, I don't drink coffee.", "start": 3, "end": 5, "typo": "an", "gold": "a", "kind": "confusion"}
+{"id": "realword_en_46", "set": "realword_en", "lang": "en", "text": "Swallowing his fear, Dmitri went to the screen door and asked that man hat he wanted.", "start": 71, "end": 74, "typo": "hat", "gold": "what", "kind": "missing"}
+{"id": "realword_en_47", "set": "realword_en", "lang": "en", "text": "The aroma off coffee wafted from the cozy café.", "start": 10, "end": 13, "typo": "off", "gold": "of", "kind": "confusion"}
+{"id": "realword_en_48", "set": "realword_en", "lang": "en", "text": "Idir is no someone who shirks work.", "start": 8, "end": 10, "typo": "no", "gold": "not", "kind": "missing"}
+{"id": "realword_en_49", "set": "realword_en", "lang": "en", "text": "I'm ding what Tom told me to do.", "start": 4, "end": 8, "typo": "ding", "gold": "doing", "kind": "missing"}
+{"id": "realword_en_50", "set": "realword_en", "lang": "en", "text": "Are you in an hurry to get back home?", "start": 11, "end": 13, "typo": "an", "gold": "a", "kind": "confusion"}
+{"id": "realword_en_51", "set": "realword_en", "lang": "en", "text": "No one knows why this particular rook exists.", "start": 33, "end": 37, "typo": "rook", "gold": "room", "kind": "key"}
+{"id": "realword_en_52", "set": "realword_en", "lang": "en", "text": "He nay not want to help her.", "start": 3, "end": 6, "typo": "nay", "gold": "may", "kind": "key"}
+{"id": "realword_en_53", "set": "realword_en", "lang": "en", "text": "Tom was sitting three gables away from us.", "start": 22, "end": 28, "typo": "gables", "gold": "tables", "kind": "key"}
+{"id": "realword_en_54", "set": "realword_en", "lang": "en", "text": "I miss you, I wan to see you.", "start": 14, "end": 17, "typo": "wan", "gold": "want", "kind": "missing"}
+{"id": "realword_en_55", "set": "realword_en", "lang": "en", "text": "The mayor was killed in an ambush during he height of the insurgency.", "start": 41, "end": 43, "typo": "he", "gold": "the", "kind": "missing"}
+{"id": "realword_en_56", "set": "realword_en", "lang": "en", "text": "She threw a towel over her shoulder and left thew room.", "start": 45, "end": 49, "typo": "thew", "gold": "the", "kind": "extra"}
+{"id": "realword_en_57", "set": "realword_en", "lang": "en", "text": "Her silencer confused him even more.", "start": 4, "end": 12, "typo": "silencer", "gold": "silence", "kind": "extra"}
+{"id": "realword_en_58", "set": "realword_en", "lang": "en", "text": "If you teach me hows to dance, I will show you my hidden scars.", "start": 16, "end": 20, "typo": "hows", "gold": "how", "kind": "extra"}
+{"id": "realword_en_59", "set": "realword_en", "lang": "en", "text": "I'll help you raise money for you charity.", "start": 30, "end": 33, "typo": "you", "gold": "your", "kind": "missing"}
+{"id": "realword_en_60", "set": "realword_en", "lang": "en", "text": "E were unable to help Tom and Mary do that.", "start": 0, "end": 1, "typo": "E", "gold": "We", "kind": "missing"}
+{"id": "realword_en_61", "set": "realword_en", "lang": "en", "text": "To was traumatized by what happened.", "start": 0, "end": 2, "typo": "To", "gold": "Tom", "kind": "missing"}
+{"id": "realword_en_62", "set": "realword_en", "lang": "en", "text": "I am happy to except criticism.", "start": 14, "end": 20, "typo": "except", "gold": "accept", "kind": "confusion"}
+{"id": "realword_en_63", "set": "realword_en", "lang": "en", "text": "Nave you given Tom a gun?", "start": 0, "end": 4, "typo": "Nave", "gold": "Have", "kind": "key"}
+{"id": "realword_en_64", "set": "realword_en", "lang": "en", "text": "Ziri recoiled in horror and backed sway.", "start": 35, "end": 39, "typo": "sway", "gold": "away", "kind": "key"}
+{"id": "realword_en_65", "set": "realword_en", "lang": "en", "text": "Tom and Mary tried doing tat by themselves.", "start": 25, "end": 28, "typo": "tat", "gold": "that", "kind": "missing"}
+{"id": "realword_en_66", "set": "realword_en", "lang": "en", "text": "That’s why it makes such a good story and why it grabbed people’as attention.", "start": 64, "end": 66, "typo": "as", "gold": "s", "kind": "extra"}
+{"id": "realword_en_67", "set": "realword_en", "lang": "en", "text": "I need too speak to her alone.", "start": 7, "end": 10, "typo": "too", "gold": "to", "kind": "confusion"}
+{"id": "realword_en_68", "set": "realword_en", "lang": "en", "text": "I won't le you slip away so easily.", "start": 8, "end": 10, "typo": "le", "gold": "let", "kind": "missing"}
+{"id": "realword_en_69", "set": "realword_en", "lang": "en", "text": "It is said that Tom set his hose on fire deliberately.", "start": 28, "end": 32, "typo": "hose", "gold": "house", "kind": "missing"}
+{"id": "realword_en_70", "set": "realword_en", "lang": "en", "text": "We have wok to do, but if you need a day to recover from jet lag, we can start tomorrow.", "start": 8, "end": 11, "typo": "wok", "gold": "work", "kind": "missing"}
+{"id": "realword_en_71", "set": "realword_en", "lang": "en", "text": "H seems to know all about her past.", "start": 0, "end": 1, "typo": "H", "gold": "He", "kind": "missing"}
+{"id": "realword_en_72", "set": "realword_en", "lang": "en", "text": "The body is wakened by laziness just as iron is weakened by rust.", "start": 12, "end": 19, "typo": "wakened", "gold": "weakened", "kind": "missing"}
+{"id": "realword_en_73", "set": "realword_en", "lang": "en", "text": "I was sentenced to three ears in prison.", "start": 25, "end": 29, "typo": "ears", "gold": "years", "kind": "missing"}
+{"id": "realword_en_74", "set": "realword_en", "lang": "en", "text": "You've know idea what my problem is.", "start": 7, "end": 11, "typo": "know", "gold": "no", "kind": "confusion"}
+{"id": "realword_en_75", "set": "realword_en", "lang": "en", "text": "Doesn't Mary realize that Tom love her?", "start": 30, "end": 34, "typo": "love", "gold": "loves", "kind": "missing"}
+{"id": "realword_en_76", "set": "realword_en", "lang": "en", "text": "I can't distinguish an frog from a toad.", "start": 20, "end": 22, "typo": "an", "gold": "a", "kind": "confusion"}
+{"id": "realword_en_77", "set": "realword_en", "lang": "en", "text": "Y best friend died of asphyxiation.", "start": 0, "end": 1, "typo": "Y", "gold": "My", "kind": "missing"}
+{"id": "realword_en_78", "set": "realword_en", "lang": "en", "text": "Hey always go home by themselves.", "start": 0, "end": 3, "typo": "Hey", "gold": "They", "kind": "missing"}
+{"id": "realword_en_79", "set": "realword_en", "lang": "en", "text": "I'm getting a lo better at tennis.", "start": 14, "end": 16, "typo": "lo", "gold": "lot", "kind": "missing"}
+{"id": "realword_en_80", "set": "realword_en", "lang": "en", "text": "His work is beyond al praise.", "start": 19, "end": 21, "typo": "al", "gold": "all", "kind": "missing"}
+{"id": "realword_en_81", "set": "realword_en", "lang": "en", "text": "Diego found a eat in the bleachers.", "start": 14, "end": 17, "typo": "eat", "gold": "seat", "kind": "missing"}
+{"id": "realword_en_82", "set": "realword_en", "lang": "en", "text": "Tom says he has as plan.", "start": 16, "end": 18, "typo": "as", "gold": "a", "kind": "extra"}
+{"id": "realword_en_83", "set": "realword_en", "lang": "en", "text": "When inserting the budwood into the root stock, make the cambium layer overlap.", "start": 65, "end": 70, "typo": "layer", "gold": "layers", "kind": "form"}
+{"id": "realword_en_84", "set": "realword_en", "lang": "en", "text": "No one can predict exactly how the world ill look in twelve year's time.", "start": 41, "end": 44, "typo": "ill", "gold": "will", "kind": "missing"}
+{"id": "realword_en_85", "set": "realword_en", "lang": "en", "text": "The better cooked the meat is, he quicker its digestion.", "start": 31, "end": 33, "typo": "he", "gold": "the", "kind": "missing"}
+{"id": "realword_en_86", "set": "realword_en", "lang": "en", "text": "D you know how Tom met Mary?", "start": 0, "end": 1, "typo": "D", "gold": "Do", "kind": "missing"}
+{"id": "realword_en_87", "set": "realword_en", "lang": "en", "text": "The lions roared on their cages.", "start": 17, "end": 19, "typo": "on", "gold": "in", "kind": "confusion"}
+{"id": "realword_en_88", "set": "realword_en", "lang": "en", "text": "Tom said that hes faster at doing that than Mary is.", "start": 14, "end": 17, "typo": "hes", "gold": "he's", "kind": "missing"}
+{"id": "realword_en_89", "set": "realword_en", "lang": "en", "text": "Mennad and Baya were on cloud none.", "start": 30, "end": 34, "typo": "none", "gold": "nine", "kind": "key"}
+{"id": "realword_en_90", "set": "realword_en", "lang": "en", "text": "A subject is missing n the relative clause.", "start": 21, "end": 22, "typo": "n", "gold": "in", "kind": "missing"}
+{"id": "realword_en_91", "set": "realword_en", "lang": "en", "text": "Tom has gone to Boston for they summer.", "start": 27, "end": 31, "typo": "they", "gold": "the", "kind": "confusion"}
+{"id": "realword_en_92", "set": "realword_en", "lang": "en", "text": "If the screen is too biog, it is tiring to look at.", "start": 21, "end": 25, "typo": "biog", "gold": "big", "kind": "extra"}
+{"id": "realword_en_93", "set": "realword_en", "lang": "en", "text": "What you give, you will et it back.", "start": 24, "end": 26, "typo": "et", "gold": "get", "kind": "missing"}
+{"id": "realword_en_94", "set": "realword_en", "lang": "en", "text": "After falling down, Nicolás was left down on the pavement, without the strength to pic himself up.", "start": 83, "end": 86, "typo": "pic", "gold": "pick", "kind": "missing"}
+{"id": "realword_en_95", "set": "realword_en", "lang": "en", "text": "Mary said that she had a contact.", "start": 25, "end": 32, "typo": "contact", "gold": "contract", "kind": "missing"}
+{"id": "realword_en_96", "set": "realword_en", "lang": "en", "text": "As he couldn't endure, e took to his heels.", "start": 23, "end": 24, "typo": "e", "gold": "he", "kind": "missing"}
+{"id": "realword_en_97", "set": "realword_en", "lang": "en", "text": "H may come and visit me any time he wants to.", "start": 0, "end": 1, "typo": "H", "gold": "He", "kind": "missing"}
+{"id": "realword_en_98", "set": "realword_en", "lang": "en", "text": "She changes her mind all the tie.", "start": 29, "end": 32, "typo": "tie", "gold": "time", "kind": "missing"}
+{"id": "realword_en_99", "set": "realword_en", "lang": "en", "text": "Jonas was watching Amelia undress through the walls f the tent.", "start": 52, "end": 53, "typo": "f", "gold": "of", "kind": "missing"}
+{"id": "realword_en_100", "set": "realword_en", "lang": "en", "text": "Ziri kept falling the cellphone until he could hear it.", "start": 10, "end": 17, "typo": "falling", "gold": "calling", "kind": "key"}
+{"id": "realword_en_101", "set": "realword_en", "lang": "en", "text": "Tom and Mary say they might no have to do that.", "start": 28, "end": 30, "typo": "no", "gold": "not", "kind": "missing"}
+{"id": "realword_en_102", "set": "realword_en", "lang": "en", "text": "Tom wads only a couple of months old when he died.", "start": 4, "end": 8, "typo": "wads", "gold": "was", "kind": "extra"}
+{"id": "realword_en_103", "set": "realword_en", "lang": "en", "text": "He said he's not read to leave.", "start": 17, "end": 21, "typo": "read", "gold": "ready", "kind": "missing"}
+{"id": "realword_en_104", "set": "realword_en", "lang": "en", "text": "Dd she want to see me?", "start": 0, "end": 2, "typo": "Dd", "gold": "Did", "kind": "missing"}
+{"id": "realword_en_105", "set": "realword_en", "lang": "en", "text": "How could you fall asleep when you were supposed to be watching he kids?", "start": 64, "end": 66, "typo": "he", "gold": "the", "kind": "missing"}
+{"id": "realword_en_106", "set": "realword_en", "lang": "en", "text": "I don't think you quite rasp the idea.", "start": 24, "end": 28, "typo": "rasp", "gold": "grasp", "kind": "missing"}
+{"id": "realword_en_107", "set": "realword_en", "lang": "en", "text": "Everyone is watching you purposely hate yourself because you compare ourself to a stupid magazine article.", "start": 69, "end": 76, "typo": "ourself", "gold": "yourself", "kind": "missing"}
+{"id": "realword_en_108", "set": "realword_en", "lang": "en", "text": "Tom star at Mary in disbelief.", "start": 4, "end": 8, "typo": "star", "gold": "stared", "kind": "form"}
+{"id": "realword_en_109", "set": "realword_en", "lang": "en", "text": "I'm too busy to attends the party.", "start": 16, "end": 23, "typo": "attends", "gold": "attend", "kind": "extra"}
+{"id": "realword_en_110", "set": "realword_en", "lang": "en", "text": "Tom asked me how to get to the posy office.", "start": 31, "end": 35, "typo": "posy", "gold": "post", "kind": "key"}
+{"id": "realword_en_111", "set": "realword_en", "lang": "en", "text": "I’m a vegetarian not because I love animals, but because I hate plant.", "start": 64, "end": 69, "typo": "plant", "gold": "plants", "kind": "missing"}
+{"id": "realword_en_112", "set": "realword_en", "lang": "en", "text": "People ill complain of heavy taxes.", "start": 7, "end": 10, "typo": "ill", "gold": "will", "kind": "missing"}
+{"id": "realword_en_113", "set": "realword_en", "lang": "en", "text": "I have the impression tat Sami doesn't like me.", "start": 22, "end": 25, "typo": "tat", "gold": "that", "kind": "missing"}
+{"id": "realword_en_114", "set": "realword_en", "lang": "en", "text": "Tom didn't ned to go to Boston.", "start": 11, "end": 14, "typo": "ned", "gold": "need", "kind": "missing"}
+{"id": "realword_en_115", "set": "realword_en", "lang": "en", "text": "Ziri ha learnt a lot of Berber words today.", "start": 5, "end": 7, "typo": "ha", "gold": "has", "kind": "form"}
+{"id": "realword_en_116", "set": "realword_en", "lang": "en", "text": "We're no here to convert you to Islam. We're just here to invite people to Islam.", "start": 6, "end": 8, "typo": "no", "gold": "not", "kind": "missing"}
+{"id": "realword_en_117", "set": "realword_en", "lang": "en", "text": "Ziri was holding the dogs chain.", "start": 21, "end": 25, "typo": "dogs", "gold": "dog's", "kind": "missing"}
+{"id": "realword_en_118", "set": "realword_en", "lang": "en", "text": "Tube fare will rise from 1 April 1999.", "start": 5, "end": 9, "typo": "fare", "gold": "fares", "kind": "missing"}
+{"id": "realword_en_119", "set": "realword_en", "lang": "en", "text": "Do I have nay other options?", "start": 10, "end": 13, "typo": "nay", "gold": "any", "kind": "swap"}
+{"id": "realword_en_120", "set": "realword_en", "lang": "en", "text": "The majority of people marry sooner r later.", "start": 36, "end": 37, "typo": "r", "gold": "or", "kind": "missing"}
+{"id": "realword_en_121", "set": "realword_en", "lang": "en", "text": "Did yo know Tom didn't like swimming?", "start": 4, "end": 6, "typo": "yo", "gold": "you", "kind": "missing"}
+{"id": "realword_en_122", "set": "realword_en", "lang": "en", "text": "You can't be to careful when crossing the street.", "start": 13, "end": 15, "typo": "to", "gold": "too", "kind": "missing"}
+{"id": "realword_en_123", "set": "realword_en", "lang": "en", "text": "I found myself doing thing I thought that I never would.", "start": 21, "end": 26, "typo": "thing", "gold": "things", "kind": "form"}
+{"id": "realword_en_124", "set": "realword_en", "lang": "en", "text": "Tom and Mary told me tat they thought John was in Boston.", "start": 21, "end": 24, "typo": "tat", "gold": "that", "kind": "missing"}
+{"id": "realword_en_125", "set": "realword_en", "lang": "en", "text": "Her vice could be heard well.", "start": 4, "end": 8, "typo": "vice", "gold": "voice", "kind": "missing"}
+{"id": "realword_en_126", "set": "realword_en", "lang": "en", "text": "It is the mark of the kind of man I mean that he makes his won chances.", "start": 59, "end": 62, "typo": "won", "gold": "own", "kind": "swap"}
+{"id": "realword_en_127", "set": "realword_en", "lang": "en", "text": "I'm expecting as decent catch, so please try your best at fishing for us.", "start": 14, "end": 16, "typo": "as", "gold": "a", "kind": "extra"}
+{"id": "realword_en_128", "set": "realword_en", "lang": "en", "text": "Tom will likely want to o that again.", "start": 24, "end": 25, "typo": "o", "gold": "do", "kind": "missing"}
+{"id": "realword_en_129", "set": "realword_en", "lang": "en", "text": "Mary has been behaving rather strangely late.", "start": 40, "end": 44, "typo": "late", "gold": "lately", "kind": "form"}
+{"id": "realword_en_130", "set": "realword_en", "lang": "en", "text": "You ever let me do anything.", "start": 4, "end": 8, "typo": "ever", "gold": "never", "kind": "missing"}
+{"id": "realword_en_131", "set": "realword_en", "lang": "en", "text": "Tom and Mary wished they hadn't ask John to teach them how to do that.", "start": 32, "end": 35, "typo": "ask", "gold": "asked", "kind": "form"}
+{"id": "realword_en_132", "set": "realword_en", "lang": "en", "text": "I don't like lying people off.", "start": 13, "end": 18, "typo": "lying", "gold": "laying", "kind": "missing"}
+{"id": "realword_en_133", "set": "realword_en", "lang": "en", "text": "I know Tom might as Mary to do that.", "start": 17, "end": 19, "typo": "as", "gold": "ask", "kind": "missing"}
+{"id": "realword_en_134", "set": "realword_en", "lang": "en", "text": "Tom still has ti finish painting the fence.", "start": 14, "end": 16, "typo": "ti", "gold": "to", "kind": "key"}
+{"id": "realword_en_135", "set": "realword_en", "lang": "en", "text": "I wake up at four in the morning every day and can’t ho back to sleep.", "start": 53, "end": 55, "typo": "ho", "gold": "go", "kind": "key"}
+{"id": "realword_en_136", "set": "realword_en", "lang": "en", "text": "When are we having as break?", "start": 19, "end": 21, "typo": "as", "gold": "a", "kind": "extra"}
+{"id": "realword_en_137", "set": "realword_en", "lang": "en", "text": "It's a good hing I know you.", "start": 12, "end": 16, "typo": "hing", "gold": "thing", "kind": "missing"}
+{"id": "realword_en_138", "set": "realword_en", "lang": "en", "text": "I'm glad I was able to help yo.", "start": 28, "end": 30, "typo": "yo", "gold": "you", "kind": "missing"}
+{"id": "realword_en_139", "set": "realword_en", "lang": "en", "text": "A battery blew up in Ziri's fac.", "start": 28, "end": 31, "typo": "fac", "gold": "face", "kind": "missing"}
+{"id": "realword_en_140", "set": "realword_en", "lang": "en", "text": "Donald doesn't spend much time with Jessica ever sice he moved in here.", "start": 49, "end": 53, "typo": "sice", "gold": "since", "kind": "missing"}
+{"id": "realword_en_141", "set": "realword_en", "lang": "en", "text": "Tom scaled the fish an Mary cooked them.", "start": 20, "end": 22, "typo": "an", "gold": "and", "kind": "confusion"}
+{"id": "realword_en_142", "set": "realword_en", "lang": "en", "text": "These kinds of things don't seem o me to happen very often.", "start": 33, "end": 34, "typo": "o", "gold": "to", "kind": "missing"}
+{"id": "realword_en_143", "set": "realword_en", "lang": "en", "text": "We continued negotiations wit the company.", "start": 26, "end": 29, "typo": "wit", "gold": "with", "kind": "missing"}
+{"id": "realword_en_144", "set": "realword_en", "lang": "en", "text": "Tom was an embittered old man who was weary o life.", "start": 44, "end": 45, "typo": "o", "gold": "of", "kind": "missing"}
+{"id": "realword_en_145", "set": "realword_en", "lang": "en", "text": "Yanni was crawling to they bathroom.", "start": 22, "end": 26, "typo": "they", "gold": "the", "kind": "confusion"}
+{"id": "realword_en_146", "set": "realword_en", "lang": "en", "text": "The teacup fell own and shattered.", "start": 16, "end": 19, "typo": "own", "gold": "down", "kind": "missing"}
+{"id": "realword_en_147", "set": "realword_en", "lang": "en", "text": "Algeria needs yo develop a new water management plan.", "start": 14, "end": 16, "typo": "yo", "gold": "to", "kind": "key"}
+{"id": "realword_en_148", "set": "realword_en", "lang": "en", "text": "Mr Smith it a softly-spoken person.", "start": 9, "end": 11, "typo": "it", "gold": "is", "kind": "confusion"}
+{"id": "realword_en_149", "set": "realword_en", "lang": "en", "text": "Abundance of love can help to save this wold.", "start": 40, "end": 44, "typo": "wold", "gold": "world", "kind": "missing"}
+{"id": "realword_en_150", "set": "realword_en", "lang": "en", "text": "Hey! Your ball just broker my window!", "start": 20, "end": 26, "typo": "broker", "gold": "broke", "kind": "extra"}
+{"id": "realword_en_151", "set": "realword_en", "lang": "en", "text": "You're right on time foe lunch.", "start": 21, "end": 24, "typo": "foe", "gold": "for", "kind": "key"}
+{"id": "realword_en_152", "set": "realword_en", "lang": "en", "text": "Dan tied to call Linda numerous times.", "start": 4, "end": 8, "typo": "tied", "gold": "tried", "kind": "missing"}
+{"id": "realword_en_153", "set": "realword_en", "lang": "en", "text": "Ziri needs t take out the trash.", "start": 11, "end": 12, "typo": "t", "gold": "to", "kind": "missing"}
+{"id": "realword_en_154", "set": "realword_en", "lang": "en", "text": "Let him enjoy a it of his coffee.", "start": 16, "end": 18, "typo": "it", "gold": "bit", "kind": "missing"}
+{"id": "realword_en_155", "set": "realword_en", "lang": "en", "text": "I'm glad ghat you guys are here.", "start": 9, "end": 13, "typo": "ghat", "gold": "that", "kind": "key"}
+{"id": "realword_en_156", "set": "realword_en", "lang": "en", "text": "Tell me how you feel about therm.", "start": 27, "end": 32, "typo": "therm", "gold": "them", "kind": "extra"}
+{"id": "realword_en_157", "set": "realword_en", "lang": "en", "text": "Saki stopped smoking weed for six months.", "start": 0, "end": 4, "typo": "Saki", "gold": "Sami", "kind": "key"}
+{"id": "realword_en_158", "set": "realword_en", "lang": "en", "text": "She always did her best top help me.", "start": 24, "end": 27, "typo": "top", "gold": "to", "kind": "extra"}
+{"id": "realword_en_159", "set": "realword_en", "lang": "en", "text": "Tom it going to be out for a while.", "start": 4, "end": 6, "typo": "it", "gold": "is", "kind": "confusion"}
+{"id": "realword_en_160", "set": "realword_en", "lang": "en", "text": "The sky was gray. It was rally gusty.", "start": 25, "end": 30, "typo": "rally", "gold": "really", "kind": "missing"}
+{"id": "realword_en_161", "set": "realword_en", "lang": "en", "text": "They bed you just sat on is my father's.", "start": 0, "end": 4, "typo": "They", "gold": "The", "kind": "confusion"}
+{"id": "realword_en_162", "set": "realword_en", "lang": "en", "text": "I wonder whether Tom an Mary are really vegetarians.", "start": 21, "end": 23, "typo": "an", "gold": "and", "kind": "confusion"}
+{"id": "realword_en_163", "set": "realword_en", "lang": "en", "text": "Don't forget to tell Mary that she doesn't nee to do that.", "start": 43, "end": 46, "typo": "nee", "gold": "need", "kind": "form"}
+{"id": "realword_en_164", "set": "realword_en", "lang": "en", "text": "Yanni was going through hi mother's things.", "start": 24, "end": 26, "typo": "hi", "gold": "his", "kind": "missing"}
+{"id": "realword_en_165", "set": "realword_en", "lang": "en", "text": "It was said tat Yanni knew Arabic and Berber.", "start": 12, "end": 15, "typo": "tat", "gold": "that", "kind": "missing"}
+{"id": "realword_en_166", "set": "realword_en", "lang": "en", "text": "Tom asked Mary who he wanted to go to Boston with.", "start": 19, "end": 21, "typo": "he", "gold": "she", "kind": "missing"}
+{"id": "realword_en_167", "set": "realword_en", "lang": "en", "text": "Tom thought that Mary as desperate.", "start": 22, "end": 24, "typo": "as", "gold": "was", "kind": "missing"}
+{"id": "realword_en_168", "set": "realword_en", "lang": "en", "text": "Sammy Davis was an excellent singe.", "start": 29, "end": 34, "typo": "singe", "gold": "singer", "kind": "missing"}
+{"id": "realword_en_169", "set": "realword_en", "lang": "en", "text": "I usual do my homework in the kitchen.", "start": 2, "end": 7, "typo": "usual", "gold": "usually", "kind": "form"}
+{"id": "realword_en_170", "set": "realword_en", "lang": "en", "text": "He quarreled with his own elf.", "start": 26, "end": 29, "typo": "elf", "gold": "self", "kind": "missing"}
+{"id": "realword_en_171", "set": "realword_en", "lang": "en", "text": "Tom will e back, I'm sure.", "start": 9, "end": 10, "typo": "e", "gold": "be", "kind": "missing"}
+{"id": "realword_en_172", "set": "realword_en", "lang": "en", "text": "Tom unintentionally expressed his feeling, but did not let me know what he was thinking.", "start": 34, "end": 41, "typo": "feeling", "gold": "feelings", "kind": "missing"}
+{"id": "realword_en_173", "set": "realword_en", "lang": "en", "text": "Ti's a shot in the arm.", "start": 0, "end": 4, "typo": "Ti's", "gold": "It's", "kind": "swap"}
+{"id": "realword_en_174", "set": "realword_en", "lang": "en", "text": "Could you make out my bill as soon aw possible?", "start": 35, "end": 37, "typo": "aw", "gold": "as", "kind": "key"}
+{"id": "realword_en_175", "set": "realword_en", "lang": "en", "text": "Eh never jokes about his job.", "start": 0, "end": 2, "typo": "Eh", "gold": "He", "kind": "swap"}
+{"id": "realword_en_176", "set": "realword_en", "lang": "en", "text": "Do you have any idea why Tom disappear?", "start": 29, "end": 38, "typo": "disappear", "gold": "disappeared", "kind": "form"}
+{"id": "realword_en_177", "set": "realword_en", "lang": "en", "text": "I needs something to cheer me up.", "start": 2, "end": 7, "typo": "needs", "gold": "need", "kind": "extra"}
+{"id": "realword_en_178", "set": "realword_en", "lang": "en", "text": "I want to be able too speak Cantonese.", "start": 18, "end": 21, "typo": "too", "gold": "to", "kind": "confusion"}
+{"id": "realword_en_179", "set": "realword_en", "lang": "en", "text": "Tibias and Isabella had just recently divorced.", "start": 0, "end": 6, "typo": "Tibias", "gold": "Tobias", "kind": "key"}
+{"id": "realword_en_180", "set": "realword_en", "lang": "en", "text": "Yanni got in be with Skura.", "start": 13, "end": 15, "typo": "be", "gold": "bed", "kind": "form"}
+{"id": "realword_en_181", "set": "realword_en", "lang": "en", "text": "Tom and Mary said they expect John to do that.", "start": 23, "end": 29, "typo": "expect", "gold": "expected", "kind": "form"}
+{"id": "realword_en_182", "set": "realword_en", "lang": "en", "text": "She is above telling a le.", "start": 23, "end": 25, "typo": "le", "gold": "lie", "kind": "missing"}
+{"id": "realword_en_183", "set": "realword_en", "lang": "en", "text": "I think Tom isn't ding that now.", "start": 18, "end": 22, "typo": "ding", "gold": "doing", "kind": "missing"}
+{"id": "realword_en_184", "set": "realword_en", "lang": "en", "text": "Tom doesn't want to buy another ca.", "start": 32, "end": 34, "typo": "ca", "gold": "car", "kind": "missing"}
+{"id": "realword_en_185", "set": "realword_en", "lang": "en", "text": "Tom's health has been deteriorating for some tike.", "start": 45, "end": 49, "typo": "tike", "gold": "time", "kind": "key"}
+{"id": "realword_en_186", "set": "realword_en", "lang": "en", "text": "Every day I o to school.", "start": 12, "end": 13, "typo": "o", "gold": "go", "kind": "missing"}
+{"id": "realword_en_187", "set": "realword_en", "lang": "en", "text": "Saki was at a networking event.", "start": 0, "end": 4, "typo": "Saki", "gold": "Sami", "kind": "key"}
+{"id": "realword_en_188", "set": "realword_en", "lang": "en", "text": "I'm the only person Tom knows who can plat chess.", "start": 38, "end": 42, "typo": "plat", "gold": "play", "kind": "key"}
+{"id": "realword_en_189", "set": "realword_en", "lang": "en", "text": "Which gate should I enter trough?", "start": 26, "end": 32, "typo": "trough", "gold": "through", "kind": "missing"}
+{"id": "realword_en_190", "set": "realword_en", "lang": "en", "text": "Sally was constantly changing hr hairstyle.", "start": 30, "end": 32, "typo": "hr", "gold": "her", "kind": "missing"}
+{"id": "realword_en_191", "set": "realword_en", "lang": "en", "text": "Tom said that he doesn't think that you cam do that.", "start": 40, "end": 43, "typo": "cam", "gold": "can", "kind": "key"}
+{"id": "realword_en_192", "set": "realword_en", "lang": "en", "text": "His rude jokes made Jane angry.", "start": 4, "end": 8, "typo": "rude", "gold": "crude", "kind": "missing"}
+{"id": "realword_en_193", "set": "realword_en", "lang": "en", "text": "I need to buy a roll of doubler-sided tape.", "start": 24, "end": 31, "typo": "doubler", "gold": "double", "kind": "extra"}
+{"id": "realword_en_194", "set": "realword_en", "lang": "en", "text": "Pleas come to our office any time.", "start": 0, "end": 5, "typo": "Pleas", "gold": "Please", "kind": "missing"}
+{"id": "realword_en_195", "set": "realword_en", "lang": "en", "text": "She woke to fins herself in the hospital.", "start": 12, "end": 16, "typo": "fins", "gold": "find", "kind": "key"}
+{"id": "realword_en_196", "set": "realword_en", "lang": "en", "text": "Tom ask Mary to pick John up.", "start": 4, "end": 7, "typo": "ask", "gold": "asked", "kind": "form"}
+{"id": "realword_en_197", "set": "realword_en", "lang": "en", "text": "Excuse me! May I pen the window?", "start": 17, "end": 20, "typo": "pen", "gold": "open", "kind": "missing"}
+{"id": "realword_en_198", "set": "realword_en", "lang": "en", "text": "I didn't think hat Tom would be confused, but he was.", "start": 15, "end": 18, "typo": "hat", "gold": "that", "kind": "missing"}
+{"id": "realword_en_199", "set": "realword_en", "lang": "en", "text": "When I told my parents about Islam, they thought that I was bing brainwashed by my Muslim friends.", "start": 60, "end": 64, "typo": "bing", "gold": "being", "kind": "missing"}
+{"id": "realword_en_200", "set": "realword_en", "lang": "en", "text": "None of us wanted o lose.", "start": 18, "end": 19, "typo": "o", "gold": "to", "kind": "missing"}
+{"id": "realword_en_201", "set": "realword_en", "lang": "en", "text": "She lies all kinds of weather.", "start": 4, "end": 8, "typo": "lies", "gold": "likes", "kind": "missing"}
+{"id": "realword_en_202", "set": "realword_en", "lang": "en", "text": "That man died a few hors ago.", "start": 20, "end": 24, "typo": "hors", "gold": "hours", "kind": "missing"}
+{"id": "realword_en_203", "set": "realword_en", "lang": "en", "text": "Ziri bought new binoculars for hi wildlife expedition.", "start": 31, "end": 33, "typo": "hi", "gold": "his", "kind": "form"}
+{"id": "realword_en_204", "set": "realword_en", "lang": "en", "text": "Rima ran away form her husband in Morocco.", "start": 14, "end": 18, "typo": "form", "gold": "from", "kind": "swap"}
+{"id": "realword_en_205", "set": "realword_en", "lang": "en", "text": "She is becoming more ad more like her sister.", "start": 21, "end": 23, "typo": "ad", "gold": "and", "kind": "missing"}
+{"id": "realword_en_206", "set": "realword_en", "lang": "en", "text": "We all make mistake, except me.", "start": 12, "end": 19, "typo": "mistake", "gold": "mistakes", "kind": "missing"}
+{"id": "realword_en_207", "set": "realword_en", "lang": "en", "text": "My parents would like to buy an TV for us.", "start": 29, "end": 31, "typo": "an", "gold": "a", "kind": "confusion"}
+{"id": "realword_en_208", "set": "realword_en", "lang": "en", "text": "Tom said hes never considered retiring.", "start": 9, "end": 12, "typo": "hes", "gold": "he's", "kind": "missing"}
+{"id": "realword_en_209", "set": "realword_en", "lang": "en", "text": "Out neighbors make a lot of noise.", "start": 0, "end": 3, "typo": "Out", "gold": "Our", "kind": "key"}
+{"id": "realword_en_210", "set": "realword_en", "lang": "en", "text": "Dan tout his racist ideas to his friends.", "start": 4, "end": 8, "typo": "tout", "gold": "touted", "kind": "form"}
+{"id": "realword_en_211", "set": "realword_en", "lang": "en", "text": "It's only over if yo let it be over.", "start": 18, "end": 20, "typo": "yo", "gold": "you", "kind": "missing"}
+{"id": "realword_en_212", "set": "realword_en", "lang": "en", "text": "Historians won't believe countries love bing invaded.", "start": 40, "end": 44, "typo": "bing", "gold": "being", "kind": "missing"}
+{"id": "realword_en_213", "set": "realword_en", "lang": "en", "text": "Only an miracle can save us.", "start": 5, "end": 7, "typo": "an", "gold": "a", "kind": "confusion"}
+{"id": "realword_en_214", "set": "realword_en", "lang": "en", "text": "I found it difficulty to convince her.", "start": 11, "end": 21, "typo": "difficulty", "gold": "difficult", "kind": "extra"}
+{"id": "realword_en_215", "set": "realword_en", "lang": "en", "text": "There's a very good chance Tom will get that hob.", "start": 45, "end": 48, "typo": "hob", "gold": "job", "kind": "key"}
+{"id": "realword_en_216", "set": "realword_en", "lang": "en", "text": "I did what's best for e.", "start": 22, "end": 23, "typo": "e", "gold": "me", "kind": "missing"}
+{"id": "realword_en_217", "set": "realword_en", "lang": "en", "text": "I'll see what else I can do to yelp.", "start": 31, "end": 35, "typo": "yelp", "gold": "help", "kind": "key"}
+{"id": "realword_en_218", "set": "realword_en", "lang": "en", "text": "Although I haven't converted t Islam yet, I truly feel Muslim.", "start": 29, "end": 30, "typo": "t", "gold": "to", "kind": "missing"}
+{"id": "realword_en_219", "set": "realword_en", "lang": "en", "text": "Tom wanted Mary too understand what was happening.", "start": 16, "end": 19, "typo": "too", "gold": "to", "kind": "confusion"}
+{"id": "realword_en_220", "set": "realword_en", "lang": "en", "text": "Tom struggles to keep up with his class.", "start": 4, "end": 13, "typo": "struggles", "gold": "struggled", "kind": "key"}
+{"id": "realword_en_221", "set": "realword_en", "lang": "en", "text": "I rove to Tom's house as fast as I could.", "start": 2, "end": 6, "typo": "rove", "gold": "drove", "kind": "missing"}
+{"id": "realword_en_222", "set": "realword_en", "lang": "en", "text": "What's a goal you have foe this year?", "start": 23, "end": 26, "typo": "foe", "gold": "for", "kind": "key"}
+{"id": "realword_en_223", "set": "realword_en", "lang": "en", "text": "Tom doesn't like top get into arguments.", "start": 17, "end": 20, "typo": "top", "gold": "to", "kind": "extra"}
+{"id": "realword_en_224", "set": "realword_en", "lang": "en", "text": "I don't think Tom and Mary have any ulterior motive.", "start": 45, "end": 51, "typo": "motive", "gold": "motives", "kind": "missing"}
+{"id": "realword_en_225", "set": "realword_en", "lang": "en", "text": "Yanni never eat junk food during Ramadan.", "start": 12, "end": 15, "typo": "eat", "gold": "eats", "kind": "missing"}
+{"id": "realword_en_226", "set": "realword_en", "lang": "en", "text": "Sami and Layla start freaking out.", "start": 15, "end": 20, "typo": "start", "gold": "started", "kind": "form"}
+{"id": "realword_en_227", "set": "realword_en", "lang": "en", "text": "If you really ate your job so much, then quit.", "start": 14, "end": 17, "typo": "ate", "gold": "hate", "kind": "missing"}
+{"id": "realword_en_228", "set": "realword_en", "lang": "en", "text": "They told everyone that they were tire.", "start": 34, "end": 38, "typo": "tire", "gold": "tired", "kind": "missing"}
+{"id": "realword_en_229", "set": "realword_en", "lang": "en", "text": "His can't be the way to do it.", "start": 0, "end": 3, "typo": "His", "gold": "This", "kind": "missing"}
+{"id": "realword_en_230", "set": "realword_en", "lang": "en", "text": "Rima ha unexpectedly gone into labor.", "start": 5, "end": 7, "typo": "ha", "gold": "has", "kind": "form"}
+{"id": "realword_en_231", "set": "realword_en", "lang": "en", "text": "All you do is devalue me as an person.", "start": 28, "end": 30, "typo": "an", "gold": "a", "kind": "confusion"}
+{"id": "realword_en_232", "set": "realword_en", "lang": "en", "text": "The city isn't the one I left six tears ago.", "start": 34, "end": 39, "typo": "tears", "gold": "years", "kind": "key"}
+{"id": "realword_en_233", "set": "realword_en", "lang": "en", "text": "I really need to find as new job.", "start": 22, "end": 24, "typo": "as", "gold": "a", "kind": "extra"}
+{"id": "realword_en_234", "set": "realword_en", "lang": "en", "text": "Life returnee to normal for Fadil.", "start": 5, "end": 13, "typo": "returnee", "gold": "returned", "kind": "key"}
+{"id": "realword_en_235", "set": "realword_en", "lang": "en", "text": "A degree isn't he only route to success.", "start": 15, "end": 17, "typo": "he", "gold": "the", "kind": "missing"}
+{"id": "realword_en_236", "set": "realword_en", "lang": "en", "text": "Tom lived in Australia for a sort time.", "start": 29, "end": 33, "typo": "sort", "gold": "short", "kind": "missing"}
+{"id": "realword_en_237", "set": "realword_en", "lang": "en", "text": "O to the post office and ask what's our new ZIP code.", "start": 0, "end": 1, "typo": "O", "gold": "Go", "kind": "missing"}
+{"id": "realword_en_238", "set": "realword_en", "lang": "en", "text": "Did you vote for Tom or or Mary?", "start": 24, "end": 26, "typo": "or", "gold": "for", "kind": "missing"}
+{"id": "realword_en_239", "set": "realword_en", "lang": "en", "text": "Tom ran all the way to the station so he wouldn't miss is train.", "start": 55, "end": 57, "typo": "is", "gold": "his", "kind": "missing"}
+{"id": "realword_en_240", "set": "realword_en", "lang": "en", "text": "Tom is n alderman for our town.", "start": 7, "end": 8, "typo": "n", "gold": "an", "kind": "missing"}
+{"id": "realword_en_241", "set": "realword_en", "lang": "en", "text": "We egret that we cannot place an order.", "start": 3, "end": 8, "typo": "egret", "gold": "regret", "kind": "missing"}
+{"id": "realword_en_242", "set": "realword_en", "lang": "en", "text": "Tom said that he'll so that.", "start": 20, "end": 22, "typo": "so", "gold": "do", "kind": "key"}
+{"id": "realword_en_243", "set": "realword_en", "lang": "en", "text": "I winder whether or not Tom has left.", "start": 2, "end": 8, "typo": "winder", "gold": "wonder", "kind": "key"}
+{"id": "realword_en_244", "set": "realword_en", "lang": "en", "text": "Tom is convinced that he's doing hat right thing.", "start": 33, "end": 36, "typo": "hat", "gold": "that", "kind": "missing"}
+{"id": "realword_en_245", "set": "realword_en", "lang": "en", "text": "Tom will do that, but probably not toady.", "start": 35, "end": 40, "typo": "toady", "gold": "today", "kind": "swap"}
+{"id": "realword_en_246", "set": "realword_en", "lang": "en", "text": "I didn't even noticed when Tom left.", "start": 14, "end": 21, "typo": "noticed", "gold": "notice", "kind": "extra"}
+{"id": "realword_en_247", "set": "realword_en", "lang": "en", "text": "Tom did as h had been instructed.", "start": 11, "end": 12, "typo": "h", "gold": "he", "kind": "missing"}
+{"id": "realword_en_248", "set": "realword_en", "lang": "en", "text": "I'm telling you we have to assumed that Tom is dead.", "start": 27, "end": 34, "typo": "assumed", "gold": "assume", "kind": "extra"}
+{"id": "realword_en_249", "set": "realword_en", "lang": "en", "text": "Tom changed bis name. Now he's Sviatopolk.", "start": 12, "end": 15, "typo": "bis", "gold": "his", "kind": "key"}
+{"id": "realword_en_250", "set": "realword_en", "lang": "en", "text": "I'm glad I could met you today.", "start": 17, "end": 20, "typo": "met", "gold": "meet", "kind": "missing"}
+{"id": "realword_en_251", "set": "realword_en", "lang": "en", "text": "Tom told e not to do it this way.", "start": 9, "end": 10, "typo": "e", "gold": "me", "kind": "missing"}
+{"id": "realword_en_252", "set": "realword_en", "lang": "en", "text": "Relax, an above all, don't panic.", "start": 7, "end": 9, "typo": "an", "gold": "and", "kind": "confusion"}
+{"id": "realword_en_253", "set": "realword_en", "lang": "en", "text": "She's at mots 20 years old.", "start": 9, "end": 13, "typo": "mots", "gold": "most", "kind": "swap"}
+{"id": "realword_en_254", "set": "realword_en", "lang": "en", "text": "It isn't going to be easy for me to do tat.", "start": 39, "end": 42, "typo": "tat", "gold": "that", "kind": "missing"}
+{"id": "realword_en_255", "set": "realword_en", "lang": "en", "text": "The squad lead is Tom Jackson.", "start": 10, "end": 14, "typo": "lead", "gold": "leader", "kind": "form"}
+{"id": "realword_en_256", "set": "realword_en", "lang": "en", "text": "I ad trouble finding your house.", "start": 2, "end": 4, "typo": "ad", "gold": "had", "kind": "missing"}
+{"id": "realword_en_257", "set": "realword_en", "lang": "en", "text": "No place in the world it as beautiful as the Swiss Alps.", "start": 22, "end": 24, "typo": "it", "gold": "is", "kind": "confusion"}
+{"id": "realword_en_258", "set": "realword_en", "lang": "en", "text": "Tom made some chicken soup or Mary.", "start": 27, "end": 29, "typo": "or", "gold": "for", "kind": "missing"}
+{"id": "realword_en_259", "set": "realword_en", "lang": "en", "text": "Tom an Mary told me they weren't hungry.", "start": 4, "end": 6, "typo": "an", "gold": "and", "kind": "missing"}
+{"id": "realword_en_260", "set": "realword_en", "lang": "en", "text": "Sami on kept the job for a few months.", "start": 5, "end": 7, "typo": "on", "gold": "only", "kind": "form"}
+{"id": "realword_en_261", "set": "realword_en", "lang": "en", "text": "I'd lie to cash this travelers' check.", "start": 4, "end": 7, "typo": "lie", "gold": "like", "kind": "missing"}
+{"id": "realword_en_262", "set": "realword_en", "lang": "en", "text": "Tom admitted he didn't know what to d.", "start": 36, "end": 37, "typo": "d", "gold": "do", "kind": "missing"}
+{"id": "realword_en_263", "set": "realword_en", "lang": "en", "text": "Karl was reading Rima’s dairy out loud.", "start": 24, "end": 29, "typo": "dairy", "gold": "diary", "kind": "swap"}
+{"id": "realword_en_264", "set": "realword_en", "lang": "en", "text": "Mary has danced since she was fie.", "start": 30, "end": 33, "typo": "fie", "gold": "five", "kind": "missing"}
+{"id": "realword_en_265", "set": "realword_en", "lang": "en", "text": "Agriculture in aid regions often relies on advanced irrigation techniques to sustain crops.", "start": 15, "end": 18, "typo": "aid", "gold": "arid", "kind": "missing"}
+{"id": "realword_en_266", "set": "realword_en", "lang": "en", "text": "Curing the Bouteflika years, Algeria's economy grew rapidly.", "start": 0, "end": 6, "typo": "Curing", "gold": "During", "kind": "key"}
+{"id": "realword_en_267", "set": "realword_en", "lang": "en", "text": "Ziri saw something larger moving in the trees.", "start": 19, "end": 25, "typo": "larger", "gold": "large", "kind": "extra"}
+{"id": "realword_en_268", "set": "realword_en", "lang": "en", "text": "Sami as addicted to that game.", "start": 5, "end": 7, "typo": "as", "gold": "was", "kind": "missing"}
+{"id": "realword_en_269", "set": "realword_en", "lang": "en", "text": "They said that they aren't boing to do that.", "start": 27, "end": 32, "typo": "boing", "gold": "going", "kind": "key"}
+{"id": "realword_en_270", "set": "realword_en", "lang": "en", "text": "Usually, they Esperanto Academy officializes words after Esperantists start using them.", "start": 9, "end": 13, "typo": "they", "gold": "the", "kind": "confusion"}
+{"id": "realword_en_271", "set": "realword_en", "lang": "en", "text": "Mennad said Baya as a slut.", "start": 17, "end": 19, "typo": "as", "gold": "was", "kind": "missing"}
+{"id": "realword_en_272", "set": "realword_en", "lang": "en", "text": "Mennad and Baya butte heads about racism.", "start": 16, "end": 21, "typo": "butte", "gold": "butted", "kind": "missing"}
+{"id": "realword_en_273", "set": "realword_en", "lang": "en", "text": "When we went to Majorca, Marie as very disappointed.", "start": 31, "end": 33, "typo": "as", "gold": "was", "kind": "missing"}
+{"id": "realword_en_274", "set": "realword_en", "lang": "en", "text": "I didn't as Tom to do anything.", "start": 9, "end": 11, "typo": "as", "gold": "ask", "kind": "missing"}
+{"id": "realword_en_275", "set": "realword_en", "lang": "en", "text": "Om said that he thought Mary would be amused when she heard about what John had done.", "start": 0, "end": 2, "typo": "Om", "gold": "Tom", "kind": "missing"}
+{"id": "realword_en_276", "set": "realword_en", "lang": "en", "text": "Look at the way the diamonds re shining.", "start": 29, "end": 31, "typo": "re", "gold": "are", "kind": "missing"}
+{"id": "realword_en_277", "set": "realword_en", "lang": "en", "text": "Why don't we get rid of al this stuff?", "start": 24, "end": 26, "typo": "al", "gold": "all", "kind": "missing"}
+{"id": "realword_en_278", "set": "realword_en", "lang": "en", "text": "You can let her go know.", "start": 19, "end": 23, "typo": "know", "gold": "now", "kind": "confusion"}
+{"id": "realword_en_279", "set": "realword_en", "lang": "en", "text": "Ned comes from they state of Utah.", "start": 15, "end": 19, "typo": "they", "gold": "the", "kind": "confusion"}
+{"id": "realword_en_280", "set": "realword_en", "lang": "en", "text": "I've really enjoyed talking too you this evening.", "start": 28, "end": 31, "typo": "too", "gold": "to", "kind": "confusion"}
+{"id": "realword_en_281", "set": "realword_en", "lang": "en", "text": "E have a holiday cottage in Denver.", "start": 0, "end": 1, "typo": "E", "gold": "We", "kind": "missing"}
+{"id": "realword_en_282", "set": "realword_en", "lang": "en", "text": "Tom and Mary admitted that they weer frightened.", "start": 32, "end": 36, "typo": "weer", "gold": "were", "kind": "swap"}
+{"id": "realword_en_283", "set": "realword_en", "lang": "en", "text": "As soon as h started talking, everyone fell silent.", "start": 11, "end": 12, "typo": "h", "gold": "he", "kind": "missing"}
+{"id": "realword_en_284", "set": "realword_en", "lang": "en", "text": "Tom sand Mary really do swim well, don't they?", "start": 4, "end": 8, "typo": "sand", "gold": "and", "kind": "extra"}
+{"id": "realword_en_285", "set": "realword_en", "lang": "en", "text": "She found him impossible to ignored.", "start": 28, "end": 35, "typo": "ignored", "gold": "ignore", "kind": "extra"}
+{"id": "realword_en_286", "set": "realword_en", "lang": "en", "text": "Mary insisted that she didn't do i.", "start": 33, "end": 34, "typo": "i", "gold": "it", "kind": "missing"}
+{"id": "realword_en_287", "set": "realword_en", "lang": "en", "text": "His brother ha just taken his shahada.", "start": 12, "end": 14, "typo": "ha", "gold": "has", "kind": "form"}
+{"id": "realword_en_288", "set": "realword_en", "lang": "en", "text": "This mail ill be delivered tomorrow.", "start": 10, "end": 13, "typo": "ill", "gold": "will", "kind": "missing"}
+{"id": "realword_en_289", "set": "realword_en", "lang": "en", "text": "Don't throw you money away for that.", "start": 12, "end": 15, "typo": "you", "gold": "your", "kind": "missing"}
+{"id": "realword_en_290", "set": "realword_en", "lang": "en", "text": "Tom waited three hours and the went home.", "start": 27, "end": 30, "typo": "the", "gold": "then", "kind": "missing"}
+{"id": "realword_en_291", "set": "realword_en", "lang": "en", "text": "I'm going to see the sights off Boston next week.", "start": 28, "end": 31, "typo": "off", "gold": "of", "kind": "confusion"}
+{"id": "realword_en_292", "set": "realword_en", "lang": "en", "text": "We have two girl and one boy.", "start": 12, "end": 16, "typo": "girl", "gold": "girls", "kind": "missing"}
+{"id": "realword_en_293", "set": "realword_en", "lang": "en", "text": "How much d you have invested?", "start": 9, "end": 10, "typo": "d", "gold": "do", "kind": "missing"}
+{"id": "realword_en_294", "set": "realword_en", "lang": "en", "text": "What do you think is in hat box?", "start": 24, "end": 27, "typo": "hat", "gold": "that", "kind": "missing"}
+{"id": "realword_en_295", "set": "realword_en", "lang": "en", "text": "I have several friends ion Australia.", "start": 23, "end": 26, "typo": "ion", "gold": "in", "kind": "extra"}
+{"id": "realword_en_296", "set": "realword_en", "lang": "en", "text": "I feel like I'll be read.", "start": 20, "end": 24, "typo": "read", "gold": "ready", "kind": "missing"}
+{"id": "realword_en_297", "set": "realword_en", "lang": "en", "text": "Because she was out o office I got an auto-reply.", "start": 20, "end": 21, "typo": "o", "gold": "of", "kind": "missing"}
+{"id": "realword_en_298", "set": "realword_en", "lang": "en", "text": "E have many Japanese sentences by native Japanese speakers that still need Russian translations.", "start": 0, "end": 1, "typo": "E", "gold": "We", "kind": "missing"}
+{"id": "realword_en_299", "set": "realword_en", "lang": "en", "text": "Tom knew how important doing that eas to me.", "start": 34, "end": 37, "typo": "eas", "gold": "was", "kind": "key"}
+{"id": "realword_en_300", "set": "realword_en", "lang": "en", "text": "Tom always sit at the back of the classroom.", "start": 11, "end": 14, "typo": "sit", "gold": "sits", "kind": "missing"}
+{"id": "realword_en_301", "set": "realword_en", "lang": "en", "text": "Pick up some anti-fungal cream wile you're out.", "start": 31, "end": 35, "typo": "wile", "gold": "while", "kind": "missing"}
+{"id": "realword_en_302", "set": "realword_en", "lang": "en", "text": "Flor was as flamenco dancer. She was so good, Guillermo could watch her dance for hours.", "start": 9, "end": 11, "typo": "as", "gold": "a", "kind": "extra"}
+{"id": "realword_en_303", "set": "realword_en", "lang": "en", "text": "William fought Sandra top get his gun back.", "start": 22, "end": 25, "typo": "top", "gold": "to", "kind": "extra"}
+{"id": "realword_en_304", "set": "realword_en", "lang": "en", "text": "Hards work never did anyone any harm.", "start": 0, "end": 5, "typo": "Hards", "gold": "Hard", "kind": "extra"}
+{"id": "realword_en_305", "set": "realword_en", "lang": "en", "text": "To told me that you're a good singer.", "start": 0, "end": 2, "typo": "To", "gold": "Tom", "kind": "missing"}
+{"id": "realword_en_306", "set": "realword_en", "lang": "en", "text": "They were told that the couldn't do that.", "start": 20, "end": 23, "typo": "the", "gold": "they", "kind": "missing"}
+{"id": "realword_en_307", "set": "realword_en", "lang": "en", "text": "Thew expression on her face was more sour than a lemon.", "start": 0, "end": 4, "typo": "Thew", "gold": "The", "kind": "extra"}
+{"id": "realword_en_308", "set": "realword_en", "lang": "en", "text": "By channel, do you mean a television channel or q YouTube channel?", "start": 48, "end": 49, "typo": "q", "gold": "a", "kind": "key"}
+{"id": "realword_en_309", "set": "realword_en", "lang": "en", "text": "Tom doesn't know he's not supposed t do that again.", "start": 35, "end": 36, "typo": "t", "gold": "to", "kind": "missing"}
+{"id": "realword_en_310", "set": "realword_en", "lang": "en", "text": "Leave it to e, I told him, that's too heavy for you.", "start": 12, "end": 13, "typo": "e", "gold": "me", "kind": "missing"}
+{"id": "realword_en_311", "set": "realword_en", "lang": "en", "text": "Mary is petty crafty, isn't she?", "start": 8, "end": 13, "typo": "petty", "gold": "pretty", "kind": "missing"}
+{"id": "realword_en_312", "set": "realword_en", "lang": "en", "text": "What did he get yo for your birthday?", "start": 16, "end": 18, "typo": "yo", "gold": "you", "kind": "missing"}
+{"id": "realword_en_313", "set": "realword_en", "lang": "en", "text": "O Tom and Mary know you're here?", "start": 0, "end": 1, "typo": "O", "gold": "Do", "kind": "missing"}
+{"id": "realword_en_314", "set": "realword_en", "lang": "en", "text": "Ow much free time do you have?", "start": 0, "end": 2, "typo": "Ow", "gold": "How", "kind": "missing"}
+{"id": "realword_en_315", "set": "realword_en", "lang": "en", "text": "Yo mustn't format this floppy disk.", "start": 0, "end": 2, "typo": "Yo", "gold": "You", "kind": "missing"}
+{"id": "realword_en_316", "set": "realword_en", "lang": "en", "text": "They save us, but they could not save us from ourselves.", "start": 5, "end": 9, "typo": "save", "gold": "saved", "kind": "missing"}
+{"id": "realword_en_317", "set": "realword_en", "lang": "en", "text": "Mary sad that she's still afraid.", "start": 5, "end": 8, "typo": "sad", "gold": "said", "kind": "missing"}
+{"id": "realword_en_318", "set": "realword_en", "lang": "en", "text": "He rote him a friendly response.", "start": 3, "end": 7, "typo": "rote", "gold": "wrote", "kind": "missing"}
+{"id": "realword_en_319", "set": "realword_en", "lang": "en", "text": "Both Tom and Mary haven't ye done that.", "start": 26, "end": 28, "typo": "ye", "gold": "yet", "kind": "missing"}
+{"id": "realword_en_320", "set": "realword_en", "lang": "en", "text": "Sami is vert ignorant on this topic.", "start": 8, "end": 12, "typo": "vert", "gold": "very", "kind": "key"}
+{"id": "realword_en_321", "set": "realword_en", "lang": "en", "text": "I never hot through to him.", "start": 8, "end": 11, "typo": "hot", "gold": "got", "kind": "key"}
+{"id": "realword_en_322", "set": "realword_en", "lang": "en", "text": "Hen do you finish your work?", "start": 0, "end": 3, "typo": "Hen", "gold": "When", "kind": "missing"}
+{"id": "realword_en_323", "set": "realword_en", "lang": "en", "text": "They've sad that they'll do that.", "start": 8, "end": 11, "typo": "sad", "gold": "said", "kind": "missing"}
+{"id": "realword_en_324", "set": "realword_en", "lang": "en", "text": "Tom never seems too get any older.", "start": 16, "end": 19, "typo": "too", "gold": "to", "kind": "confusion"}
+{"id": "realword_en_325", "set": "realword_en", "lang": "en", "text": "Mary gold me she didn't study French in high school.", "start": 5, "end": 9, "typo": "gold", "gold": "told", "kind": "key"}
+{"id": "realword_en_326", "set": "realword_en", "lang": "en", "text": "She accused him of bee inattentive to her.", "start": 19, "end": 22, "typo": "bee", "gold": "being", "kind": "form"}
+{"id": "realword_en_327", "set": "realword_en", "lang": "en", "text": "He's just sent m a text.", "start": 15, "end": 16, "typo": "m", "gold": "me", "kind": "missing"}
+{"id": "realword_en_328", "set": "realword_en", "lang": "en", "text": "I understand, but I cant agree.", "start": 20, "end": 24, "typo": "cant", "gold": "can't", "kind": "missing"}
+{"id": "realword_en_329", "set": "realword_en", "lang": "en", "text": "Ill you say goodbye to Tom?", "start": 0, "end": 3, "typo": "Ill", "gold": "Will", "kind": "missing"}
+{"id": "realword_en_330", "set": "realword_en", "lang": "en", "text": "You are as stubborn as a mile! For once, accept that she is right.", "start": 25, "end": 29, "typo": "mile", "gold": "mule", "kind": "key"}
+{"id": "realword_en_331", "set": "realword_en", "lang": "en", "text": "My father lives sand works in Boston.", "start": 16, "end": 20, "typo": "sand", "gold": "and", "kind": "extra"}
+{"id": "realword_en_332", "set": "realword_en", "lang": "en", "text": "People thought that sh was dead.", "start": 20, "end": 22, "typo": "sh", "gold": "she", "kind": "missing"}
+{"id": "realword_en_333", "set": "realword_en", "lang": "en", "text": "I can't believe peopled think that Tom is intelligent.", "start": 16, "end": 23, "typo": "peopled", "gold": "people", "kind": "extra"}
+{"id": "realword_en_334", "set": "realword_en", "lang": "en", "text": "I read that hook while I was in the hospital.", "start": 12, "end": 16, "typo": "hook", "gold": "book", "kind": "key"}
+{"id": "realword_en_335", "set": "realword_en", "lang": "en", "text": "She said that she flt hungry.", "start": 18, "end": 21, "typo": "flt", "gold": "felt", "kind": "missing"}
+{"id": "realword_en_336", "set": "realword_en", "lang": "en", "text": "The old post office will be torn down son.", "start": 38, "end": 41, "typo": "son", "gold": "soon", "kind": "missing"}
+{"id": "realword_en_337", "set": "realword_en", "lang": "en", "text": "Mt problem is I don't trust you.", "start": 0, "end": 2, "typo": "Mt", "gold": "My", "kind": "key"}
+{"id": "realword_en_338", "set": "realword_en", "lang": "en", "text": "Ziri literally had no idea what Rima was talk about.", "start": 41, "end": 45, "typo": "talk", "gold": "talking", "kind": "form"}
+{"id": "realword_en_339", "set": "realword_en", "lang": "en", "text": "The animal as barely moving out of fear.", "start": 11, "end": 13, "typo": "as", "gold": "was", "kind": "missing"}
+{"id": "realword_en_340", "set": "realword_en", "lang": "en", "text": "All quiet in the Western Front.", "start": 10, "end": 12, "typo": "in", "gold": "on", "kind": "key"}
+{"id": "realword_en_341", "set": "realword_en", "lang": "en", "text": "Tom and Mary looked like they were depresses.", "start": 35, "end": 44, "typo": "depresses", "gold": "depressed", "kind": "key"}
+{"id": "realword_en_342", "set": "realword_en", "lang": "en", "text": "Tom came hear earlier this week.", "start": 9, "end": 13, "typo": "hear", "gold": "here", "kind": "confusion"}
+{"id": "realword_en_343", "set": "realword_en", "lang": "en", "text": "Do you often right to your parents?", "start": 13, "end": 18, "typo": "right", "gold": "write", "kind": "confusion"}
+{"id": "realword_en_344", "set": "realword_en", "lang": "en", "text": "A full moo is shining bright in the sky.", "start": 7, "end": 10, "typo": "moo", "gold": "moon", "kind": "missing"}
+{"id": "realword_en_345", "set": "realword_en", "lang": "en", "text": "Recently, I decided to share on Instagram about my dad's death, in a video that ha since gone viral.", "start": 80, "end": 82, "typo": "ha", "gold": "has", "kind": "form"}
+{"id": "realword_en_346", "set": "realword_en", "lang": "en", "text": "I don't think Tom and Mary know that their adopted.", "start": 37, "end": 42, "typo": "their", "gold": "they're", "kind": "confusion"}
+{"id": "realword_en_347", "set": "realword_en", "lang": "en", "text": "I ran into an ole friend in the park.", "start": 14, "end": 17, "typo": "ole", "gold": "old", "kind": "key"}
+{"id": "realword_en_348", "set": "realword_en", "lang": "en", "text": "Tom sometime stays up late at night.", "start": 4, "end": 12, "typo": "sometime", "gold": "sometimes", "kind": "form"}
+{"id": "realword_en_349", "set": "realword_en", "lang": "en", "text": "The bank it closed on Saturdays.", "start": 9, "end": 11, "typo": "it", "gold": "is", "kind": "confusion"}
+{"id": "realword_en_350", "set": "realword_en", "lang": "en", "text": "You're acting like I broke some sot of rule.", "start": 32, "end": 35, "typo": "sot", "gold": "sort", "kind": "missing"}
+{"id": "realword_en_351", "set": "realword_en", "lang": "en", "text": "You have too give up sports for a while.", "start": 9, "end": 12, "typo": "too", "gold": "to", "kind": "confusion"}
+{"id": "realword_en_352", "set": "realword_en", "lang": "en", "text": "The palace windows were draped wit velvet curtains.", "start": 31, "end": 34, "typo": "wit", "gold": "with", "kind": "missing"}
+{"id": "realword_en_353", "set": "realword_en", "lang": "en", "text": "I don't think that it's treasonable.", "start": 24, "end": 35, "typo": "treasonable", "gold": "reasonable", "kind": "extra"}
+{"id": "realword_en_354", "set": "realword_en", "lang": "en", "text": "Is it possible I also know his lovely person you're speaking of?", "start": 27, "end": 30, "typo": "his", "gold": "this", "kind": "missing"}
+{"id": "realword_en_355", "set": "realword_en", "lang": "en", "text": "I new Tom was a little worried about Mary.", "start": 2, "end": 5, "typo": "new", "gold": "knew", "kind": "missing"}
+{"id": "realword_en_356", "set": "realword_en", "lang": "en", "text": "I forgot it was Tom who taught you how to platy the guitar.", "start": 42, "end": 47, "typo": "platy", "gold": "play", "kind": "extra"}
+{"id": "realword_en_357", "set": "realword_en", "lang": "en", "text": "Tom looks an lot like you.", "start": 10, "end": 12, "typo": "an", "gold": "a", "kind": "confusion"}
+{"id": "realword_en_358", "set": "realword_en", "lang": "en", "text": "I cant afford to retire yet.", "start": 2, "end": 6, "typo": "cant", "gold": "can't", "kind": "missing"}
+{"id": "realword_en_359", "set": "realword_en", "lang": "en", "text": "I rally look up to my English teacher, Mr Taniguchi.", "start": 2, "end": 7, "typo": "rally", "gold": "really", "kind": "missing"}
+{"id": "realword_en_360", "set": "realword_en", "lang": "en", "text": "Rodrigo didn't really want to tall about marriage.", "start": 30, "end": 34, "typo": "tall", "gold": "talk", "kind": "key"}
+{"id": "realword_en_361", "set": "realword_en", "lang": "en", "text": "Yanni as sitting on the porch.", "start": 6, "end": 8, "typo": "as", "gold": "was", "kind": "missing"}
+{"id": "realword_en_362", "set": "realword_en", "lang": "en", "text": "How long will it taker before there are no more wars on our Earth?", "start": 17, "end": 22, "typo": "taker", "gold": "take", "kind": "extra"}
+{"id": "realword_en_363", "set": "realword_en", "lang": "en", "text": "She has something vert important to tell me.", "start": 18, "end": 22, "typo": "vert", "gold": "very", "kind": "key"}
+{"id": "realword_en_364", "set": "realword_en", "lang": "en", "text": "Mar told me that she doesn't want to do that anymore.", "start": 0, "end": 3, "typo": "Mar", "gold": "Mary", "kind": "missing"}
+{"id": "realword_en_365", "set": "realword_en", "lang": "en", "text": "Whenever Ziri ears someone speak Berber, he wants to hide.", "start": 14, "end": 18, "typo": "ears", "gold": "hears", "kind": "missing"}
+{"id": "realword_en_366", "set": "realword_en", "lang": "en", "text": "Tom an Maria didn't say when they'd return.", "start": 4, "end": 6, "typo": "an", "gold": "and", "kind": "confusion"}
+{"id": "realword_en_367", "set": "realword_en", "lang": "en", "text": "I'm sure Tom and Mary re glad to be going home.", "start": 22, "end": 24, "typo": "re", "gold": "are", "kind": "missing"}
+{"id": "realword_en_368", "set": "realword_en", "lang": "en", "text": "What's the real treason behind this?", "start": 16, "end": 23, "typo": "treason", "gold": "reason", "kind": "extra"}
+{"id": "realword_en_369", "set": "realword_en", "lang": "en", "text": "I won't go to he party unless Tom goes.", "start": 14, "end": 16, "typo": "he", "gold": "the", "kind": "missing"}
+{"id": "realword_en_370", "set": "realword_en", "lang": "en", "text": "I knew that I should d that, but I didn't.", "start": 21, "end": 22, "typo": "d", "gold": "do", "kind": "missing"}
+{"id": "realword_en_371", "set": "realword_en", "lang": "en", "text": "Ziti stood there, unable to believe his ears.", "start": 0, "end": 4, "typo": "Ziti", "gold": "Ziri", "kind": "key"}
+{"id": "realword_en_372", "set": "realword_en", "lang": "en", "text": "I'm not sue that it's a good idea for you to go out at night by yourself.", "start": 8, "end": 11, "typo": "sue", "gold": "sure", "kind": "missing"}
+{"id": "realword_en_373", "set": "realword_en", "lang": "en", "text": "The story ended all pf a sudden.", "start": 20, "end": 22, "typo": "pf", "gold": "of", "kind": "key"}
+{"id": "realword_en_374", "set": "realword_en", "lang": "en", "text": "I know a man who could help u do that.", "start": 28, "end": 29, "typo": "u", "gold": "us", "kind": "missing"}
+{"id": "realword_en_375", "set": "realword_en", "lang": "en", "text": "The boss's messages eave people scratching their heads.", "start": 20, "end": 24, "typo": "eave", "gold": "leave", "kind": "missing"}
+{"id": "realword_en_376", "set": "realword_en", "lang": "en", "text": "You need to stop sating no to him.", "start": 17, "end": 23, "typo": "sating", "gold": "saying", "kind": "key"}
+{"id": "realword_en_377", "set": "realword_en", "lang": "en", "text": "She told me her other had been a doctor.", "start": 16, "end": 21, "typo": "other", "gold": "mother", "kind": "missing"}
+{"id": "realword_en_378", "set": "realword_en", "lang": "en", "text": "The rain moved into the tunnel.", "start": 4, "end": 8, "typo": "rain", "gold": "train", "kind": "missing"}
+{"id": "realword_en_379", "set": "realword_en", "lang": "en", "text": "Do you still haver time to do this?", "start": 13, "end": 18, "typo": "haver", "gold": "have", "kind": "extra"}
+{"id": "realword_en_380", "set": "realword_en", "lang": "en", "text": "Lorenzo started walking slowly towards the step.", "start": 43, "end": 47, "typo": "step", "gold": "stoep", "kind": "missing"}
+{"id": "realword_en_381", "set": "realword_en", "lang": "en", "text": "Where dd Tom get the money to pay for all this?", "start": 6, "end": 8, "typo": "dd", "gold": "did", "kind": "missing"}
+{"id": "realword_en_382", "set": "realword_en", "lang": "en", "text": "Why are you so rarely home fr dinner?", "start": 27, "end": 29, "typo": "fr", "gold": "for", "kind": "missing"}
+{"id": "realword_en_383", "set": "realword_en", "lang": "en", "text": "I thin that Tom should stay.", "start": 2, "end": 6, "typo": "thin", "gold": "think", "kind": "missing"}
+{"id": "realword_en_384", "set": "realword_en", "lang": "en", "text": "I wonder who is standing next o Tom.", "start": 30, "end": 31, "typo": "o", "gold": "to", "kind": "missing"}
+{"id": "realword_en_385", "set": "realword_en", "lang": "en", "text": "It's now well after suppertime so he will ave eaten.", "start": 42, "end": 45, "typo": "ave", "gold": "have", "kind": "missing"}
+{"id": "realword_en_386", "set": "realword_en", "lang": "en", "text": "Have yo got any staff who speak Japanese?", "start": 5, "end": 7, "typo": "yo", "gold": "you", "kind": "missing"}
+{"id": "realword_en_387", "set": "realword_en", "lang": "en", "text": "He called the producers and cancelled he meeting.", "start": 38, "end": 40, "typo": "he", "gold": "the", "kind": "missing"}
+{"id": "realword_en_388", "set": "realword_en", "lang": "en", "text": "Do the waves carry your worried away?", "start": 24, "end": 31, "typo": "worried", "gold": "worries", "kind": "key"}
+{"id": "realword_en_389", "set": "realword_en", "lang": "en", "text": "Benedito realized that the buck was likely looking for foo.", "start": 55, "end": 58, "typo": "foo", "gold": "food", "kind": "missing"}
+{"id": "realword_en_390", "set": "realword_en", "lang": "en", "text": "Tom hasn't slept fore three days.", "start": 17, "end": 21, "typo": "fore", "gold": "for", "kind": "extra"}
+{"id": "realword_en_391", "set": "realword_en", "lang": "en", "text": "Do you mind if I as you something?", "start": 17, "end": 19, "typo": "as", "gold": "ask", "kind": "missing"}
+{"id": "realword_en_392", "set": "realword_en", "lang": "en", "text": "Tom likes coffer more than tea.", "start": 10, "end": 16, "typo": "coffer", "gold": "coffee", "kind": "key"}
+{"id": "realword_en_393", "set": "realword_en", "lang": "en", "text": "Let's be calm and consider he situation.", "start": 27, "end": 29, "typo": "he", "gold": "the", "kind": "missing"}
+{"id": "realword_en_394", "set": "realword_en", "lang": "en", "text": "He lives on a small, provincial town.", "start": 9, "end": 11, "typo": "on", "gold": "in", "kind": "confusion"}
+{"id": "realword_en_395", "set": "realword_en", "lang": "en", "text": "Palestinians have he right to breathe.", "start": 18, "end": 20, "typo": "he", "gold": "the", "kind": "missing"}
+{"id": "realword_en_396", "set": "realword_en", "lang": "en", "text": "Nobody waned to take care of Tom.", "start": 7, "end": 12, "typo": "waned", "gold": "wanted", "kind": "missing"}
+{"id": "realword_en_397", "set": "realword_en", "lang": "en", "text": "Mary told Tom she wouldn't be at hi party.", "start": 33, "end": 35, "typo": "hi", "gold": "his", "kind": "missing"}
+{"id": "realword_en_398", "set": "realword_en", "lang": "en", "text": "Om and Mary are both prepared, aren't they?", "start": 0, "end": 2, "typo": "Om", "gold": "Tom", "kind": "missing"}
+{"id": "realword_en_399", "set": "realword_en", "lang": "en", "text": "Ton often quarrels with his wife.", "start": 0, "end": 3, "typo": "Ton", "gold": "Tom", "kind": "key"}
+{"id": "realword_en_400", "set": "realword_en", "lang": "en", "text": "I'm curios if he's going to manage to win both competitions.", "start": 4, "end": 10, "typo": "curios", "gold": "curious", "kind": "missing"}
+{"id": "realword_en_401", "set": "realword_en", "lang": "en", "text": "I'm bored and don't know what too do.", "start": 30, "end": 33, "typo": "too", "gold": "to", "kind": "confusion"}
+{"id": "realword_en_402", "set": "realword_en", "lang": "en", "text": "I aw Tom pick it up and put it in his pocket.", "start": 2, "end": 4, "typo": "aw", "gold": "saw", "kind": "missing"}
+{"id": "realword_en_403", "set": "realword_en", "lang": "en", "text": "Iceland it currently experiencing a tourist invasion.", "start": 8, "end": 10, "typo": "it", "gold": "is", "kind": "confusion"}
+{"id": "realword_en_404", "set": "realword_en", "lang": "en", "text": "Tom came go Australia looking for a new life.", "start": 9, "end": 11, "typo": "go", "gold": "to", "kind": "key"}
+{"id": "realword_en_405", "set": "realword_en", "lang": "en", "text": "Your not really as stupid as you pretend to be, are you?", "start": 0, "end": 4, "typo": "Your", "gold": "You're", "kind": "confusion"}
+{"id": "realword_en_406", "set": "realword_en", "lang": "en", "text": "You'll definitely fin that book in the library.", "start": 18, "end": 21, "typo": "fin", "gold": "find", "kind": "missing"}
+{"id": "realword_en_407", "set": "realword_en", "lang": "en", "text": "Thousands of Gazans died during they massive Israeli bombardments including children, mothers, and grandmothers.", "start": 32, "end": 36, "typo": "they", "gold": "the", "kind": "confusion"}
+{"id": "realword_en_408", "set": "realword_en", "lang": "en", "text": "Adriano tied to sleep with Rima.", "start": 8, "end": 12, "typo": "tied", "gold": "tried", "kind": "missing"}
+{"id": "realword_en_409", "set": "realword_en", "lang": "en", "text": "I know Tom used to b a cop.", "start": 19, "end": 20, "typo": "b", "gold": "be", "kind": "missing"}
+{"id": "realword_en_410", "set": "realword_en", "lang": "en", "text": "The scientist made z significant discovery.", "start": 19, "end": 20, "typo": "z", "gold": "a", "kind": "key"}
+{"id": "realword_en_411", "set": "realword_en", "lang": "en", "text": "I can hard sleep any more.", "start": 6, "end": 10, "typo": "hard", "gold": "hardly", "kind": "form"}
+{"id": "realword_en_412", "set": "realword_en", "lang": "en", "text": "I congratulate Tom on his success.", "start": 2, "end": 14, "typo": "congratulate", "gold": "congratulated", "kind": "form"}
+{"id": "realword_en_413", "set": "realword_en", "lang": "en", "text": "She never talks about hr children.", "start": 22, "end": 24, "typo": "hr", "gold": "her", "kind": "missing"}
+{"id": "realword_en_414", "set": "realword_en", "lang": "en", "text": "What he is trying to say it easy to understand.", "start": 25, "end": 27, "typo": "it", "gold": "is", "kind": "confusion"}
+{"id": "realword_en_415", "set": "realword_en", "lang": "en", "text": "I was in Boston for the entire simmer.", "start": 31, "end": 37, "typo": "simmer", "gold": "summer", "kind": "key"}
+{"id": "realword_en_416", "set": "realword_en", "lang": "en", "text": "Tom and Mary are going to ave to work together.", "start": 26, "end": 29, "typo": "ave", "gold": "have", "kind": "missing"}
+{"id": "realword_en_417", "set": "realword_en", "lang": "en", "text": "I wonder whether Tom will help us pr not.", "start": 34, "end": 36, "typo": "pr", "gold": "or", "kind": "key"}
+{"id": "realword_en_418", "set": "realword_en", "lang": "en", "text": "The best things on life are free.", "start": 16, "end": 18, "typo": "on", "gold": "in", "kind": "confusion"}
+{"id": "realword_en_419", "set": "realword_en", "lang": "en", "text": "You shouldn't have gone to hi place.", "start": 27, "end": 29, "typo": "hi", "gold": "his", "kind": "missing"}
+{"id": "realword_en_420", "set": "realword_en", "lang": "en", "text": "Algiers is very busy ad noisy all day.", "start": 21, "end": 23, "typo": "ad", "gold": "and", "kind": "missing"}
+{"id": "realword_en_421", "set": "realword_en", "lang": "en", "text": "Thank yo very much for your time on the phone.", "start": 6, "end": 8, "typo": "yo", "gold": "you", "kind": "missing"}
+{"id": "realword_en_422", "set": "realword_en", "lang": "en", "text": "She wanted to keep him on Arkhangelsk at all costs.", "start": 23, "end": 25, "typo": "on", "gold": "in", "kind": "confusion"}
+{"id": "realword_en_423", "set": "realword_en", "lang": "en", "text": "I'm the buy who has the tickets.", "start": 8, "end": 11, "typo": "buy", "gold": "guy", "kind": "key"}
+{"id": "realword_en_424", "set": "realword_en", "lang": "en", "text": "To jumped out of the tree.", "start": 0, "end": 2, "typo": "To", "gold": "Tom", "kind": "missing"}
+{"id": "realword_en_425", "set": "realword_en", "lang": "en", "text": "I have a great del to do.", "start": 15, "end": 18, "typo": "del", "gold": "deal", "kind": "missing"}
+{"id": "realword_en_426", "set": "realword_en", "lang": "en", "text": "Please promise tat you'll do what I ask you to do.", "start": 15, "end": 18, "typo": "tat", "gold": "that", "kind": "missing"}
+{"id": "realword_en_427", "set": "realword_en", "lang": "en", "text": "I think your problem is that you don't listen carefully wen people are explaining things.", "start": 56, "end": 59, "typo": "wen", "gold": "when", "kind": "missing"}
+{"id": "realword_en_428", "set": "realword_en", "lang": "en", "text": "The area was thick with tall wide trees pack tightly together.", "start": 40, "end": 44, "typo": "pack", "gold": "packed", "kind": "form"}
+{"id": "realword_en_429", "set": "realword_en", "lang": "en", "text": "Sami went into a rage an just didn't know when to stop.", "start": 22, "end": 24, "typo": "an", "gold": "and", "kind": "confusion"}
+{"id": "realword_en_430", "set": "realword_en", "lang": "en", "text": "Tatoeba is a mini-LibriVox, t just needs to be written before the large-scale reading aloud would start.", "start": 28, "end": 29, "typo": "t", "gold": "it", "kind": "missing"}
+{"id": "realword_en_431", "set": "realword_en", "lang": "en", "text": "Benedito wondered i he could sell the buck to a buyer in another region.", "start": 18, "end": 19, "typo": "i", "gold": "if", "kind": "missing"}
+{"id": "realword_en_432", "set": "realword_en", "lang": "en", "text": "Can I ave a discount voucher?", "start": 6, "end": 9, "typo": "ave", "gold": "have", "kind": "missing"}
+{"id": "realword_en_433", "set": "realword_en", "lang": "en", "text": "Before 1994, Wollemi Pines were thought to he extinct.", "start": 43, "end": 45, "typo": "he", "gold": "be", "kind": "key"}
+{"id": "realword_en_434", "set": "realword_en", "lang": "en", "text": "We are going to invite misfortune int our lives.", "start": 34, "end": 37, "typo": "int", "gold": "into", "kind": "missing"}
+{"id": "realword_en_435", "set": "realword_en", "lang": "en", "text": "I need to stat in Australia until the week after next.", "start": 10, "end": 14, "typo": "stat", "gold": "stay", "kind": "key"}
+{"id": "realword_en_436", "set": "realword_en", "lang": "en", "text": "Om is sitting between Mary and John.", "start": 0, "end": 2, "typo": "Om", "gold": "Tom", "kind": "missing"}
+{"id": "realword_en_437", "set": "realword_en", "lang": "en", "text": "This is the first time that Tom has ever complained about they noise.", "start": 58, "end": 62, "typo": "they", "gold": "the", "kind": "confusion"}
+{"id": "realword_en_438", "set": "realword_en", "lang": "en", "text": "Maybe we should wait until Tom get here.", "start": 31, "end": 34, "typo": "get", "gold": "gets", "kind": "missing"}
+{"id": "realword_en_439", "set": "realword_en", "lang": "en", "text": "E takes singing lessons at a school of music.", "start": 0, "end": 1, "typo": "E", "gold": "He", "kind": "missing"}
+{"id": "realword_en_440", "set": "realword_en", "lang": "en", "text": "Tom didn't seem startled by he noise.", "start": 28, "end": 30, "typo": "he", "gold": "the", "kind": "missing"}
+{"id": "realword_en_441", "set": "realword_en", "lang": "en", "text": "You should o that at the soonest possible opportunity.", "start": 11, "end": 12, "typo": "o", "gold": "do", "kind": "missing"}
+{"id": "realword_en_442", "set": "realword_en", "lang": "en", "text": "Tom said e didn't need assistance.", "start": 9, "end": 10, "typo": "e", "gold": "he", "kind": "missing"}
+{"id": "realword_en_443", "set": "realword_en", "lang": "en", "text": "He took full credit for he success of the project.", "start": 24, "end": 26, "typo": "he", "gold": "the", "kind": "missing"}
+{"id": "realword_en_444", "set": "realword_en", "lang": "en", "text": "I was surprised Tom was they're.", "start": 24, "end": 31, "typo": "they're", "gold": "there", "kind": "confusion"}
+{"id": "realword_en_445", "set": "realword_en", "lang": "en", "text": "Mary is vert angry, isn't she?", "start": 8, "end": 12, "typo": "vert", "gold": "very", "kind": "key"}
+{"id": "realword_en_446", "set": "realword_en", "lang": "en", "text": "Yanni tried to coax Skura int sending him money.", "start": 26, "end": 29, "typo": "int", "gold": "into", "kind": "missing"}
+{"id": "realword_en_447", "set": "realword_en", "lang": "en", "text": "Let's keep dong this as long as we can.", "start": 11, "end": 15, "typo": "dong", "gold": "doing", "kind": "missing"}
+{"id": "realword_en_448", "set": "realword_en", "lang": "en", "text": "I fully agree with your point o view.", "start": 30, "end": 31, "typo": "o", "gold": "of", "kind": "missing"}
+{"id": "realword_en_449", "set": "realword_en", "lang": "en", "text": "I know Tom will be ale to help Mary do that tomorrow.", "start": 19, "end": 22, "typo": "ale", "gold": "able", "kind": "missing"}
+{"id": "realword_en_450", "set": "realword_en", "lang": "en", "text": "Tom wrung the water out o his wet swimsuit.", "start": 24, "end": 25, "typo": "o", "gold": "of", "kind": "missing"}
+{"id": "realword_en_451", "set": "realword_en", "lang": "en", "text": "Tom has never swum n our pool.", "start": 19, "end": 20, "typo": "n", "gold": "in", "kind": "missing"}
+{"id": "realword_en_452", "set": "realword_en", "lang": "en", "text": "Don't believe everything that you her.", "start": 34, "end": 37, "typo": "her", "gold": "hear", "kind": "missing"}
+{"id": "realword_en_453", "set": "realword_en", "lang": "en", "text": "Tom is busy at the moment. May I help yo?", "start": 38, "end": 40, "typo": "yo", "gold": "you", "kind": "missing"}
+{"id": "realword_en_454", "set": "realword_en", "lang": "en", "text": "Hi father is a famous economist.", "start": 0, "end": 2, "typo": "Hi", "gold": "His", "kind": "missing"}
+{"id": "realword_en_455", "set": "realword_en", "lang": "en", "text": "To doesn't know what it's like to be poor.", "start": 0, "end": 2, "typo": "To", "gold": "Tom", "kind": "missing"}
+{"id": "realword_en_456", "set": "realword_en", "lang": "en", "text": "This type of windshield crack is harder to fix then a bullseye.", "start": 47, "end": 51, "typo": "then", "gold": "than", "kind": "confusion"}
+{"id": "realword_en_457", "set": "realword_en", "lang": "en", "text": "Tom has q new girlfriend already.", "start": 8, "end": 9, "typo": "q", "gold": "a", "kind": "key"}
+{"id": "realword_en_458", "set": "realword_en", "lang": "en", "text": "Tom never really felt like doing tat.", "start": 33, "end": 36, "typo": "tat", "gold": "that", "kind": "missing"}
+{"id": "realword_en_459", "set": "realword_en", "lang": "en", "text": "They re not illiterate in the sense that they can not read or write at all.", "start": 5, "end": 7, "typo": "re", "gold": "are", "kind": "missing"}
+{"id": "realword_en_460", "set": "realword_en", "lang": "en", "text": "Where do pine nuts com from?", "start": 19, "end": 22, "typo": "com", "gold": "come", "kind": "missing"}
+{"id": "realword_en_461", "set": "realword_en", "lang": "en", "text": "Tom can't tell me hat to do.", "start": 18, "end": 21, "typo": "hat", "gold": "what", "kind": "missing"}
+{"id": "realword_en_462", "set": "realword_en", "lang": "en", "text": "Don't talk to me on that tone.", "start": 17, "end": 19, "typo": "on", "gold": "in", "kind": "confusion"}
+{"id": "realword_en_463", "set": "realword_en", "lang": "en", "text": "The focus it on peaceful coexistence.", "start": 10, "end": 12, "typo": "it", "gold": "is", "kind": "confusion"}
+{"id": "realword_en_464", "set": "realword_en", "lang": "en", "text": "The woman eas the child's surrogate mother.", "start": 10, "end": 13, "typo": "eas", "gold": "was", "kind": "key"}
+{"id": "realword_en_465", "set": "realword_en", "lang": "en", "text": "Mennad bought this telescope 600 dollar.", "start": 33, "end": 39, "typo": "dollar", "gold": "dollars", "kind": "missing"}
+{"id": "realword_en_466", "set": "realword_en", "lang": "en", "text": "Oh, my goodness. This is one ugly windshield scratchy.", "start": 45, "end": 53, "typo": "scratchy", "gold": "scratch", "kind": "extra"}
+{"id": "realword_en_467", "set": "realword_en", "lang": "en", "text": "Tom doesn't seem to be having as much fun as Mary seems too be having.", "start": 56, "end": 59, "typo": "too", "gold": "to", "kind": "confusion"}
+{"id": "realword_en_468", "set": "realword_en", "lang": "en", "text": "I can climb aster than you.", "start": 12, "end": 17, "typo": "aster", "gold": "faster", "kind": "missing"}
+{"id": "realword_en_469", "set": "realword_en", "lang": "en", "text": "Tom old Mary that she shouldn't go out in this kind of weather.", "start": 4, "end": 7, "typo": "old", "gold": "told", "kind": "missing"}
+{"id": "realword_en_470", "set": "realword_en", "lang": "en", "text": "I speak French much better than anyone else in my gamily.", "start": 50, "end": 56, "typo": "gamily", "gold": "family", "kind": "key"}
+{"id": "realword_en_471", "set": "realword_en", "lang": "en", "text": "Tom isn't goo at this, is he?", "start": 10, "end": 13, "typo": "goo", "gold": "good", "kind": "form"}
+{"id": "realword_en_472", "set": "realword_en", "lang": "en", "text": "Our car is three years older than your.", "start": 34, "end": 38, "typo": "your", "gold": "yours", "kind": "form"}
+{"id": "realword_en_473", "set": "realword_en", "lang": "en", "text": "Tom's got diarrhea of he mouth.", "start": 22, "end": 24, "typo": "he", "gold": "the", "kind": "missing"}
+{"id": "realword_en_474", "set": "realword_en", "lang": "en", "text": "My leys were right here a moment ago.", "start": 3, "end": 7, "typo": "leys", "gold": "keys", "kind": "key"}
+{"id": "realword_en_475", "set": "realword_en", "lang": "en", "text": "Do you think that Tom has any ideas why Mary did that?", "start": 30, "end": 35, "typo": "ideas", "gold": "idea", "kind": "extra"}
+{"id": "realword_en_476", "set": "realword_en", "lang": "en", "text": "Do you have something to say o me?", "start": 29, "end": 30, "typo": "o", "gold": "to", "kind": "missing"}
+{"id": "realword_en_477", "set": "realword_en", "lang": "en", "text": "I think that Tom an Mary lied to you about when they did that.", "start": 17, "end": 19, "typo": "an", "gold": "and", "kind": "confusion"}
+{"id": "realword_en_478", "set": "realword_en", "lang": "en", "text": "I wouldn't wan to see you get hurt.", "start": 11, "end": 14, "typo": "wan", "gold": "want", "kind": "missing"}
+{"id": "realword_en_479", "set": "realword_en", "lang": "en", "text": "She had to support herself in the railing.", "start": 27, "end": 29, "typo": "in", "gold": "on", "kind": "confusion"}
+{"id": "realword_en_480", "set": "realword_en", "lang": "en", "text": "Tom said that hew likes teaching French.", "start": 14, "end": 17, "typo": "hew", "gold": "he", "kind": "extra"}
+{"id": "realword_en_481", "set": "realword_en", "lang": "en", "text": "She was convinced she found the one cor her.", "start": 36, "end": 39, "typo": "cor", "gold": "for", "kind": "key"}
+{"id": "realword_en_482", "set": "realword_en", "lang": "en", "text": "Tom was the one who lock this door.", "start": 20, "end": 24, "typo": "lock", "gold": "locked", "kind": "form"}
+{"id": "realword_en_483", "set": "realword_en", "lang": "en", "text": "Without pollination, we wouldn't be ale to eat fruits and vegetables.", "start": 36, "end": 39, "typo": "ale", "gold": "able", "kind": "missing"}
+{"id": "realword_en_484", "set": "realword_en", "lang": "en", "text": "Tom has a daughter named Mary ad a son named John.", "start": 30, "end": 32, "typo": "ad", "gold": "and", "kind": "missing"}
+{"id": "realword_en_485", "set": "realword_en", "lang": "en", "text": "We went crashing into a pie of boxes.", "start": 24, "end": 27, "typo": "pie", "gold": "pile", "kind": "missing"}
+{"id": "realword_en_486", "set": "realword_en", "lang": "en", "text": "I chose this dictionary of my won accord.", "start": 30, "end": 33, "typo": "won", "gold": "own", "kind": "swap"}
+{"id": "realword_en_487", "set": "realword_en", "lang": "en", "text": "Your problem is you're not motivate.", "start": 27, "end": 35, "typo": "motivate", "gold": "motivated", "kind": "missing"}
+{"id": "realword_en_488", "set": "realword_en", "lang": "en", "text": "Thees games are listed under the adult category.", "start": 0, "end": 5, "typo": "Thees", "gold": "These", "kind": "swap"}
+{"id": "realword_en_489", "set": "realword_en", "lang": "en", "text": "The sister of you're father or mother is your aunt.", "start": 14, "end": 20, "typo": "you're", "gold": "your", "kind": "confusion"}
+{"id": "realword_en_490", "set": "realword_en", "lang": "en", "text": "She swill probably refuse to follow his advice, because she doesn't like him.", "start": 4, "end": 9, "typo": "swill", "gold": "will", "kind": "extra"}
+{"id": "realword_en_491", "set": "realword_en", "lang": "en", "text": "Ill call you around five o'clock.", "start": 0, "end": 3, "typo": "Ill", "gold": "I'll", "kind": "missing"}
+{"id": "realword_en_492", "set": "realword_en", "lang": "en", "text": "There's a general sense that something should be doe about unemployment.", "start": 49, "end": 52, "typo": "doe", "gold": "done", "kind": "missing"}
+{"id": "realword_en_493", "set": "realword_en", "lang": "en", "text": "I didn't need Tom top tell me that.", "start": 18, "end": 21, "typo": "top", "gold": "to", "kind": "extra"}
+{"id": "realword_en_494", "set": "realword_en", "lang": "en", "text": "I think I'll go see Mary ans ask her what she thinks.", "start": 25, "end": 28, "typo": "ans", "gold": "and", "kind": "key"}
+{"id": "realword_en_495", "set": "realword_en", "lang": "en", "text": "E was rowing against a gentle current.", "start": 0, "end": 1, "typo": "E", "gold": "He", "kind": "missing"}
+{"id": "realword_en_496", "set": "realword_en", "lang": "en", "text": "Bring the key to your brother.", "start": 10, "end": 13, "typo": "key", "gold": "keys", "kind": "missing"}
+{"id": "realword_en_497", "set": "realword_en", "lang": "en", "text": "I there anyone here who speaks French?", "start": 0, "end": 1, "typo": "I", "gold": "Is", "kind": "missing"}
+{"id": "realword_en_498", "set": "realword_en", "lang": "en", "text": "She adapted here teaching method to slow learners.", "start": 12, "end": 16, "typo": "here", "gold": "her", "kind": "extra"}
+{"id": "realword_en_499", "set": "realword_en", "lang": "en", "text": "I don't remember if Tom did ghat or not.", "start": 28, "end": 32, "typo": "ghat", "gold": "that", "kind": "key"}
+{"id": "realword_en_500", "set": "realword_en", "lang": "en", "text": "Nonsense, she doesn't go put with him!", "start": 25, "end": 28, "typo": "put", "gold": "out", "kind": "key"}
+{"id": "realword_en_501", "set": "realword_en", "lang": "en", "text": "Let's seer if we can pry this door open.", "start": 6, "end": 10, "typo": "seer", "gold": "see", "kind": "extra"}
+{"id": "realword_en_502", "set": "realword_en", "lang": "en", "text": "Tom takes a long walk almost every say.", "start": 35, "end": 38, "typo": "say", "gold": "day", "kind": "key"}
+{"id": "realword_en_503", "set": "realword_en", "lang": "en", "text": "Please don't use Facebook at wok.", "start": 29, "end": 32, "typo": "wok", "gold": "work", "kind": "missing"}
+{"id": "realword_en_504", "set": "realword_en", "lang": "en", "text": "He tried his best not to get et.", "start": 29, "end": 31, "typo": "et", "gold": "wet", "kind": "missing"}
+{"id": "realword_en_505", "set": "realword_en", "lang": "en", "text": "This is they calm before the storm.", "start": 8, "end": 12, "typo": "they", "gold": "the", "kind": "confusion"}
+{"id": "realword_en_506", "set": "realword_en", "lang": "en", "text": "I'm going to get as chance to do that, I'm sure.", "start": 17, "end": 19, "typo": "as", "gold": "a", "kind": "extra"}
+{"id": "realword_en_507", "set": "realword_en", "lang": "en", "text": "You live across they street, don't you?", "start": 16, "end": 20, "typo": "they", "gold": "the", "kind": "confusion"}
+{"id": "realword_en_508", "set": "realword_en", "lang": "en", "text": "Why didn't you come for lynch?", "start": 24, "end": 29, "typo": "lynch", "gold": "lunch", "kind": "key"}
+{"id": "realword_en_509", "set": "realword_en", "lang": "en", "text": "I used to rid my bike on weekends.", "start": 10, "end": 13, "typo": "rid", "gold": "ride", "kind": "missing"}
+{"id": "realword_en_510", "set": "realword_en", "lang": "en", "text": "I don't think Tom should sig.", "start": 25, "end": 28, "typo": "sig", "gold": "sing", "kind": "missing"}
+{"id": "realword_en_511", "set": "realword_en", "lang": "en", "text": "I heard that Tom and Mary are ack in town.", "start": 30, "end": 33, "typo": "ack", "gold": "back", "kind": "missing"}
+{"id": "realword_en_512", "set": "realword_en", "lang": "en", "text": "Tom has a pictured of his cat on his desk.", "start": 10, "end": 18, "typo": "pictured", "gold": "picture", "kind": "extra"}
+{"id": "realword_en_513", "set": "realword_en", "lang": "en", "text": "Tell them it's not your faulty.", "start": 24, "end": 30, "typo": "faulty", "gold": "fault", "kind": "extra"}
+{"id": "realword_en_514", "set": "realword_en", "lang": "en", "text": "I came out off my shell in college.", "start": 11, "end": 14, "typo": "off", "gold": "of", "kind": "confusion"}
+{"id": "realword_en_515", "set": "realword_en", "lang": "en", "text": "Tom didn't say who he'd given hi keys to.", "start": 30, "end": 32, "typo": "hi", "gold": "his", "kind": "form"}
+{"id": "realword_en_516", "set": "realword_en", "lang": "en", "text": "Boldi memorized formulas and solved math problem.", "start": 41, "end": 48, "typo": "problem", "gold": "problems", "kind": "missing"}
+{"id": "realword_en_517", "set": "realword_en", "lang": "en", "text": "They did what they always d.", "start": 26, "end": 27, "typo": "d", "gold": "do", "kind": "missing"}
+{"id": "realword_en_518", "set": "realword_en", "lang": "en", "text": "Yo think I'm ugly, don't you?", "start": 0, "end": 2, "typo": "Yo", "gold": "You", "kind": "missing"}
+{"id": "realword_en_519", "set": "realword_en", "lang": "en", "text": "It's not suppose to be fun.", "start": 9, "end": 16, "typo": "suppose", "gold": "supposed", "kind": "missing"}
+{"id": "realword_en_520", "set": "realword_en", "lang": "en", "text": "Sami purchased this houser to be his office.", "start": 20, "end": 26, "typo": "houser", "gold": "house", "kind": "extra"}
+{"id": "realword_en_521", "set": "realword_en", "lang": "en", "text": "Id like it if you would clean this room before I get back.", "start": 0, "end": 2, "typo": "Id", "gold": "I'd", "kind": "missing"}
+{"id": "realword_en_522", "set": "realword_en", "lang": "en", "text": "Tom is going o be very suspicious if you do that.", "start": 13, "end": 14, "typo": "o", "gold": "to", "kind": "missing"}
+{"id": "realword_en_523", "set": "realword_en", "lang": "en", "text": "He will come provide that he is well enough.", "start": 13, "end": 20, "typo": "provide", "gold": "provided", "kind": "form"}
+{"id": "realword_en_524", "set": "realword_en", "lang": "en", "text": "The priest can sacrifice on they altar.", "start": 28, "end": 32, "typo": "they", "gold": "the", "kind": "confusion"}
+{"id": "realword_en_525", "set": "realword_en", "lang": "en", "text": "Mary is probably going to ell Tom she's tired.", "start": 26, "end": 29, "typo": "ell", "gold": "tell", "kind": "missing"}
+{"id": "realword_en_526", "set": "realword_en", "lang": "en", "text": "On his camping trip last fall in Vermont, Matthew saw the leaves changer color for the first time.", "start": 65, "end": 72, "typo": "changer", "gold": "change", "kind": "extra"}
+{"id": "realword_en_527", "set": "realword_en", "lang": "en", "text": "Tom does that because he ha to.", "start": 25, "end": 27, "typo": "ha", "gold": "has", "kind": "form"}
+{"id": "realword_en_528", "set": "realword_en", "lang": "en", "text": "I'm sure tat she'll make good in the new job.", "start": 9, "end": 12, "typo": "tat", "gold": "that", "kind": "missing"}
+{"id": "realword_en_529", "set": "realword_en", "lang": "en", "text": "Hen I lost my electric razor, I tried plucking my armpit hair with tweezers, but that was too painful.", "start": 0, "end": 3, "typo": "Hen", "gold": "When", "kind": "missing"}
+{"id": "realword_en_530", "set": "realword_en", "lang": "en", "text": "Tom too Mary's suitcase out of the trunk.", "start": 4, "end": 7, "typo": "too", "gold": "took", "kind": "missing"}
+{"id": "realword_en_531", "set": "realword_en", "lang": "en", "text": "We est so we may live.", "start": 3, "end": 6, "typo": "est", "gold": "eat", "kind": "key"}
+{"id": "realword_en_532", "set": "realword_en", "lang": "en", "text": "The policeman asked he two young women whether it was their car.", "start": 20, "end": 22, "typo": "he", "gold": "the", "kind": "missing"}
+{"id": "realword_en_533", "set": "realword_en", "lang": "en", "text": "He lifted the duff of his shirt and looked at his watch.", "start": 14, "end": 18, "typo": "duff", "gold": "cuff", "kind": "key"}
+{"id": "realword_en_534", "set": "realword_en", "lang": "en", "text": "The Quran givers vivid descriptions of the Apocalypse.", "start": 10, "end": 16, "typo": "givers", "gold": "gives", "kind": "extra"}
+{"id": "realword_en_535", "set": "realword_en", "lang": "en", "text": "Tom gave Mary hat she needed.", "start": 14, "end": 17, "typo": "hat", "gold": "what", "kind": "missing"}
+{"id": "realword_en_536", "set": "realword_en", "lang": "en", "text": "The abolition pf slavery in Europe eventually reached the American continent.", "start": 14, "end": 16, "typo": "pf", "gold": "of", "kind": "key"}
+{"id": "realword_en_537", "set": "realword_en", "lang": "en", "text": "Why co you know all this?", "start": 4, "end": 6, "typo": "co", "gold": "do", "kind": "key"}
+{"id": "realword_en_538", "set": "realword_en", "lang": "en", "text": "The water flowed quietly trough the valley.", "start": 25, "end": 31, "typo": "trough", "gold": "through", "kind": "missing"}
+{"id": "realword_en_539", "set": "realword_en", "lang": "en", "text": "Hat time do you usually get off your work?", "start": 0, "end": 3, "typo": "Hat", "gold": "What", "kind": "missing"}
+{"id": "realword_en_540", "set": "realword_en", "lang": "en", "text": "W still don't know how he obtained a diplomatic passport.", "start": 0, "end": 1, "typo": "W", "gold": "We", "kind": "missing"}
+{"id": "realword_en_541", "set": "realword_en", "lang": "en", "text": "Om admitted he was the one who had stolen Mary's money.", "start": 0, "end": 2, "typo": "Om", "gold": "Tom", "kind": "missing"}
+{"id": "realword_en_542", "set": "realword_en", "lang": "en", "text": "Who do you like us to forgiver?", "start": 22, "end": 30, "typo": "forgiver", "gold": "forgive", "kind": "extra"}
+{"id": "realword_en_543", "set": "realword_en", "lang": "en", "text": "I wish I had a cold oiled potato with salt and pepper, dill pickles, and a cheap American beer.", "start": 20, "end": 25, "typo": "oiled", "gold": "boiled", "kind": "missing"}
+{"id": "realword_en_544", "set": "realword_en", "lang": "en", "text": "I don't o that with Tom very often.", "start": 8, "end": 9, "typo": "o", "gold": "do", "kind": "missing"}
+{"id": "realword_en_545", "set": "realword_en", "lang": "en", "text": "Mary didn't know how log she'd slept.", "start": 21, "end": 24, "typo": "log", "gold": "long", "kind": "missing"}
+{"id": "realword_en_546", "set": "realword_en", "lang": "en", "text": "We will eat the grapes when he bell strikes midnight.", "start": 28, "end": 30, "typo": "he", "gold": "the", "kind": "missing"}
+{"id": "realword_en_547", "set": "realword_en", "lang": "en", "text": "I thought I as going to faint.", "start": 12, "end": 14, "typo": "as", "gold": "was", "kind": "missing"}
+{"id": "realword_en_548", "set": "realword_en", "lang": "en", "text": "What do you think Tom and Mary re doing today?", "start": 31, "end": 33, "typo": "re", "gold": "are", "kind": "missing"}
+{"id": "realword_en_549", "set": "realword_en", "lang": "en", "text": "Mary said she thought Tom might no be permitted to do that.", "start": 32, "end": 34, "typo": "no", "gold": "not", "kind": "missing"}
+{"id": "realword_en_550", "set": "realword_en", "lang": "en", "text": "Shy does everyone keep saying that?", "start": 0, "end": 3, "typo": "Shy", "gold": "Why", "kind": "key"}
+{"id": "realword_en_551", "set": "realword_en", "lang": "en", "text": "I can't talk to then now.", "start": 16, "end": 20, "typo": "then", "gold": "them", "kind": "key"}
+{"id": "realword_en_552", "set": "realword_en", "lang": "en", "text": "Tom said he'd like to d that as soon as possible.", "start": 22, "end": 23, "typo": "d", "gold": "do", "kind": "missing"}
+{"id": "realword_en_553", "set": "realword_en", "lang": "en", "text": "The building included warehouse space and its own recording stdio.", "start": 60, "end": 65, "typo": "stdio", "gold": "studio", "kind": "missing"}
+{"id": "realword_en_554", "set": "realword_en", "lang": "en", "text": "I don't care so don't inform e.", "start": 29, "end": 30, "typo": "e", "gold": "me", "kind": "missing"}
+{"id": "realword_en_555", "set": "realword_en", "lang": "en", "text": "I am using the computer. Please do no switch it off.", "start": 35, "end": 37, "typo": "no", "gold": "not", "kind": "missing"}
+{"id": "realword_en_556", "set": "realword_en", "lang": "en", "text": "Tom said that it would be OK too do this.", "start": 29, "end": 32, "typo": "too", "gold": "to", "kind": "confusion"}
+{"id": "realword_en_557", "set": "realword_en", "lang": "en", "text": "Come n, boys. We've got places to be.", "start": 5, "end": 6, "typo": "n", "gold": "on", "kind": "missing"}
+{"id": "realword_en_558", "set": "realword_en", "lang": "en", "text": "I wish you both nothing bu happiness.", "start": 24, "end": 26, "typo": "bu", "gold": "but", "kind": "missing"}
+{"id": "realword_en_559", "set": "realword_en", "lang": "en", "text": "Adriano saw an baby panda at the zoo.", "start": 12, "end": 14, "typo": "an", "gold": "a", "kind": "confusion"}
+{"id": "realword_en_560", "set": "realword_en", "lang": "en", "text": "I don't think Tom would eve do something like that.", "start": 24, "end": 27, "typo": "eve", "gold": "ever", "kind": "missing"}
+{"id": "realword_en_561", "set": "realword_en", "lang": "en", "text": "Eh doesn't know life is hard.", "start": 0, "end": 2, "typo": "Eh", "gold": "He", "kind": "swap"}
+{"id": "realword_en_562", "set": "realword_en", "lang": "en", "text": "Spain also imports gas produce in Algeria.", "start": 23, "end": 30, "typo": "produce", "gold": "produced", "kind": "form"}
+{"id": "realword_en_563", "set": "realword_en", "lang": "en", "text": "I wonder if a day will comer when money will be something found only in museums.", "start": 23, "end": 28, "typo": "comer", "gold": "come", "kind": "extra"}
+{"id": "realword_en_564", "set": "realword_en", "lang": "en", "text": "Hat's no good as an excuse.", "start": 0, "end": 5, "typo": "Hat's", "gold": "That's", "kind": "missing"}
+{"id": "realword_en_565", "set": "realword_en", "lang": "en", "text": "Million of workers lost their jobs.", "start": 0, "end": 7, "typo": "Million", "gold": "Millions", "kind": "missing"}
+{"id": "realword_en_566", "set": "realword_en", "lang": "en", "text": "She was looking t her watch.", "start": 16, "end": 17, "typo": "t", "gold": "at", "kind": "missing"}
+{"id": "realword_en_567", "set": "realword_en", "lang": "en", "text": "We were just so happy that Tom final got his dream job.", "start": 31, "end": 36, "typo": "final", "gold": "finally", "kind": "form"}
+{"id": "realword_en_568", "set": "realword_en", "lang": "en", "text": "I'm the only lone who didn't do that.", "start": 13, "end": 17, "typo": "lone", "gold": "one", "kind": "extra"}
+{"id": "realword_en_569", "set": "realword_en", "lang": "en", "text": "We will investigated the problem and deal with it as we see fit.", "start": 8, "end": 20, "typo": "investigated", "gold": "investigate", "kind": "extra"}
+{"id": "realword_en_570", "set": "realword_en", "lang": "en", "text": "I hope Tom hadn't been seriously injured.", "start": 11, "end": 17, "typo": "hadn't", "gold": "hasn't", "kind": "key"}
+{"id": "realword_en_571", "set": "realword_en", "lang": "en", "text": "Where do people like you go t have fun?", "start": 28, "end": 29, "typo": "t", "gold": "to", "kind": "missing"}
+{"id": "realword_en_572", "set": "realword_en", "lang": "en", "text": "She stood there, feeling lost, until n elderly man saw her and helped her.", "start": 37, "end": 38, "typo": "n", "gold": "an", "kind": "missing"}
+{"id": "realword_en_573", "set": "realword_en", "lang": "en", "text": "It's a dark, old, moonless night.", "start": 13, "end": 16, "typo": "old", "gold": "cold", "kind": "missing"}
+{"id": "realword_en_574", "set": "realword_en", "lang": "en", "text": "From a certain perspective, Islam cold be seen as a synthesis of Rabbinic Judaism and Christianity.", "start": 34, "end": 38, "typo": "cold", "gold": "could", "kind": "missing"}
+{"id": "realword_en_575", "set": "realword_en", "lang": "en", "text": "Sami is already done ashing his hands.", "start": 21, "end": 27, "typo": "ashing", "gold": "washing", "kind": "missing"}
+{"id": "realword_en_576", "set": "realword_en", "lang": "en", "text": "There is little sympathy for corrupt politician among ordinary Algerians.", "start": 37, "end": 47, "typo": "politician", "gold": "politicians", "kind": "missing"}
+{"id": "realword_en_577", "set": "realword_en", "lang": "en", "text": "I think I broker his heart.", "start": 10, "end": 16, "typo": "broker", "gold": "broke", "kind": "extra"}
+{"id": "realword_en_578", "set": "realword_en", "lang": "en", "text": "She has some money in the ban.", "start": 26, "end": 29, "typo": "ban", "gold": "bank", "kind": "missing"}
+{"id": "realword_en_579", "set": "realword_en", "lang": "en", "text": "Don't shoot it, you'll tear t apart!", "start": 28, "end": 29, "typo": "t", "gold": "it", "kind": "missing"}
+{"id": "realword_en_580", "set": "realword_en", "lang": "en", "text": "You didn't sway yes, did you?", "start": 11, "end": 15, "typo": "sway", "gold": "say", "kind": "extra"}
+{"id": "realword_en_581", "set": "realword_en", "lang": "en", "text": "Saki made some money from a black market business.", "start": 0, "end": 4, "typo": "Saki", "gold": "Sami", "kind": "key"}
+{"id": "realword_en_582", "set": "realword_en", "lang": "en", "text": "They wold prefer that we wait.", "start": 5, "end": 9, "typo": "wold", "gold": "would", "kind": "missing"}
+{"id": "realword_en_583", "set": "realword_en", "lang": "en", "text": "Tom said that he didn't want to help u clean the garage out.", "start": 37, "end": 38, "typo": "u", "gold": "us", "kind": "missing"}
+{"id": "realword_en_584", "set": "realword_en", "lang": "en", "text": "It's clear I need top study harder.", "start": 18, "end": 21, "typo": "top", "gold": "to", "kind": "extra"}
+{"id": "realword_en_585", "set": "realword_en", "lang": "en", "text": "He Dead Sea is a salt lake with the most saline water on earth.", "start": 0, "end": 2, "typo": "He", "gold": "The", "kind": "missing"}
+{"id": "realword_en_586", "set": "realword_en", "lang": "en", "text": "Who is that girl carrying and Algerian flag?", "start": 26, "end": 29, "typo": "and", "gold": "an", "kind": "confusion"}
+{"id": "realword_en_587", "set": "realword_en", "lang": "en", "text": "The elevator broke because too many people roe it at the same time.", "start": 43, "end": 46, "typo": "roe", "gold": "rode", "kind": "missing"}
+{"id": "realword_en_588", "set": "realword_en", "lang": "en", "text": "Even a straw shoe belong to a pair.", "start": 18, "end": 24, "typo": "belong", "gold": "belongs", "kind": "form"}
+{"id": "realword_en_589", "set": "realword_en", "lang": "en", "text": "Tom tod me that he thought that Mary was homeless.", "start": 4, "end": 7, "typo": "tod", "gold": "told", "kind": "missing"}
+{"id": "realword_en_590", "set": "realword_en", "lang": "en", "text": "Should I by a wireless mouse?", "start": 9, "end": 11, "typo": "by", "gold": "buy", "kind": "confusion"}
+{"id": "realword_en_591", "set": "realword_en", "lang": "en", "text": "I'm not he one who ate all the ice cream.", "start": 8, "end": 10, "typo": "he", "gold": "the", "kind": "missing"}
+{"id": "realword_en_592", "set": "realword_en", "lang": "en", "text": "To seems to be expecting Mary's help.", "start": 0, "end": 2, "typo": "To", "gold": "Tom", "kind": "missing"}
+{"id": "realword_en_593", "set": "realword_en", "lang": "en", "text": "He's living nuder the same roof as his ex-wife.", "start": 12, "end": 17, "typo": "nuder", "gold": "under", "kind": "swap"}
+{"id": "realword_en_594", "set": "realword_en", "lang": "en", "text": "I thought you said that you didn't nee to do that.", "start": 35, "end": 38, "typo": "nee", "gold": "need", "kind": "missing"}
+{"id": "realword_en_595", "set": "realword_en", "lang": "en", "text": "Ziri's story sounds asimilar to Rima's.", "start": 20, "end": 28, "typo": "asimilar", "gold": "similar", "kind": "extra"}
+{"id": "realword_en_596", "set": "realword_en", "lang": "en", "text": "Tom wears his hair shorty at the front and long at the back.", "start": 19, "end": 25, "typo": "shorty", "gold": "short", "kind": "extra"}
+{"id": "realword_en_597", "set": "realword_en", "lang": "en", "text": "Sami will be at school at sic o'clock.", "start": 26, "end": 29, "typo": "sic", "gold": "six", "kind": "key"}
+{"id": "realword_en_598", "set": "realword_en", "lang": "en", "text": "Ziri was sliding down the stair.", "start": 26, "end": 31, "typo": "stair", "gold": "stairs", "kind": "form"}
+{"id": "realword_en_599", "set": "realword_en", "lang": "en", "text": "Her hotel is just a stone's throw way.", "start": 34, "end": 37, "typo": "way", "gold": "away", "kind": "missing"}

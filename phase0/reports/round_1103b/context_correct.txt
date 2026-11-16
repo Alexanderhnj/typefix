@@ -1,0 +1,16 @@
+engine loaded in 1322 ms
+model loaded in 318 ms
+  correct_en: his -> this AUTO in: I found his new film below average.
+  correct_en: fares -> fires in: Tube fares will rise from 1 April 1999.
+  correct_en: make -> take in: Could you make out my bill as soon as possible?
+correct_en: 8557 words, 3 flagged (0 grammar), 1 auto
+  correct_en_holdout: locution -> location in: The same locution could have a different illocutionary force in different contexts.
+  correct_en_holdout: watched -> watches in: Sami watched basketball all the time.
+  correct_en_holdout: Cup -> Sup in: Cup ramen are bad for your health.
+  correct_en_holdout: Waking -> Taking in: Waking the next morning, she went straight to the window to see whether the first snow had fallen.
+  correct_en_holdout: wanted -> want in: Sami wanted to go on dates.
+  correct_en_holdout: go -> do in: Sami wanted to go on dates.
+  correct_en_holdout: beads -> heads in: You can't buy me off with shiny beads and sweet talk.
+  correct_en_holdout: fame -> name in: Setting a new record added to his fame.
+  correct_en_holdout: is -> I in: Yanni is was laughing at Skura's joke.
+correct_en_holdout: 12902 words, 9 flagged (0 grammar), 0 auto

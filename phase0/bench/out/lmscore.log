@@ -1,0 +1,54 @@
+qwen3_06b mine 26
+qwen3_06b da_common 57
+qwen3_06b mixed_typo 41
+qwen3_06b synth_en 400
+qwen3_06b synth_da 400
+qwen3_06b wiki_en 3638
+qwen3_06b synth_en_holdout 500
+qwen3_06b synth_da_holdout 498
+qwen3_06b correct_en 38
+qwen3_06b correct_da 15
+qwen3_06b correct_mixed 0
+qwen3_06b correct_en_dev 12
+qwen3_06b correct_da_dev 7
+qwen3_06b correct_en_holdout 31
+qwen3_06b correct_da_holdout 10
+{"tag": "qwen3_06b", "spec": "mlx:models/qwen3-0.6b-base-4bit", "load_s": 1.5118792918510735, "rss_model_mb": 643.186688, "rss_peak_mb": 744.865792, "mlx_peak_mb": 1093.647512, "bpc_da": 2.826148625004395, "bpc_en": 1.6051573815062823, "ms_left_p50": 32.43374964222312, "ms_left_p95": 60.809167101979256, "ms_left_mean": 34.89796304068452, "ms_right3_p50": 45.187042094767094, "ms_right3_p95": 60.1543327793479, "ms_right3_mean": 44.74483741291728, "ms_full_p50": 49.608000088483095, "ms_full_p95": 77.93962489813566, "ms_full_mean": 52.402666770608256}
+smollm2_360m mine 26
+smollm2_360m da_common 57
+smollm2_360m mixed_typo 41
+smollm2_360m synth_en 400
+smollm2_360m synth_da 400
+smollm2_360m wiki_en 3638
+smollm2_360m synth_en_holdout 500
+smollm2_360m synth_da_holdout 498
+smollm2_360m correct_en 38
+smollm2_360m correct_da 15
+smollm2_360m correct_mixed 0
+smollm2_360m correct_en_dev 12
+smollm2_360m correct_da_dev 7
+smollm2_360m correct_en_holdout 31
+smollm2_360m correct_da_holdout 10
+{"tag": "smollm2_360m", "spec": "mlx:models/smollm2-360m-4bit", "load_s": 1.9669245406985283, "rss_model_mb": 353.468416, "rss_peak_mb": 413.188096, "mlx_peak_mb": 554.542302, "bpc_da": 3.4698825197870318, "bpc_en": 1.6625168176731269, "ms_left_p50": 22.435584105551243, "ms_left_p95": 30.818082857877016, "ms_left_mean": 22.429353335565665, "ms_right3_p50": 31.98858303949237, "ms_right3_p95": 42.57795913144946, "ms_right3_mean": 31.87226072910267, "ms_full_p50": 34.51691707596183, "ms_full_p95": 52.46087536215782, "ms_full_mean": 35.577282901505505}
+gemma3_1b mine 26
+gemma3_1b da_common 57
+gemma3_1b mixed_typo 41
+gemma3_1b synth_en 400
+gemma3_1b synth_da 400
+gemma3_1b wiki_en 3638
+gemma3_1b synth_en_holdout 500
+gemma3_1b synth_da_holdout 498
+gemma3_1b correct_en 38
+gemma3_1b correct_da 15
+gemma3_1b correct_mixed 0
+gemma3_1b correct_en_dev 12
+gemma3_1b correct_da_dev 7
+gemma3_1b correct_en_holdout 31
+gemma3_1b correct_da_holdout 10
+{"tag": "gemma3_1b", "spec": "mlx:models/gemma3-1b-pt-4bit", "load_s": 3.000206666998565, "rss_model_mb": 1181.024256, "rss_peak_mb": 1690.91072, "mlx_peak_mb": 1411.248082, "bpc_da": 2.3132831945707166, "bpc_en": 1.5728200288939174, "ms_left_p50": 39.30049994960427, "ms_left_p95": 53.60916629433632, "ms_left_mean": 39.89716124119059, "ms_right3_p50": 53.478207904845476, "ms_right3_p95": 77.59141735732555, "ms_right3_mean": 58.2706907587881, "ms_full_p50": 67.46137514710426, "ms_full_p95": 118.60933341085911, "ms_full_mean": 77.8895871770964}
+qwen3_06b_llamacpp mine 26
+qwen3_06b_llamacpp mixed_typo 41
+qwen3_06b_llamacpp da_common 57
+qwen3_06b_llamacpp synth_en_holdout 500
+qwen3_06b_llamacpp synth_da_holdout 498
+{"tag": "qwen3_06b_llamacpp", "spec": "llama:models/gguf/Qwen3-0.6B-Base.Q4_K_M.gguf", "load_s": 0.6298658750019968, "rss_model_mb": 551.845888, "rss_peak_mb": 754.188288, "mlx_peak_mb": NaN, "bpc_da": 2.908576193048962, "bpc_en": 1.7457463725195328, "ms_left_p50": 85.34525008872151, "ms_left_p95": 129.70991572365165, "ms_left_mean": 89.26733010763937, "ms_right3_p50": 162.9176251590252, "ms_right3_p95": 257.2830826975405, "ms_right3_mean": 167.12763791392538, "ms_full_p50": 182.2330830618739, "ms_full_p95": 260.76812483370304, "ms_full_mean": 176.2685883257359}

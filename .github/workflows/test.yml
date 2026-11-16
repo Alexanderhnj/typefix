@@ -1,0 +1,32 @@
+name: Test
+
+on:
+  pull_request:
+    paths:
+      - "app/Packages/**"
+      - "phase0/testsets/**"
+      - ".github/workflows/test.yml"
+  push:
+    branches: [main]
+    paths:
+      - "app/Packages/**"
+      - "phase0/testsets/**"
+      - ".github/workflows/test.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  engine:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: app/Packages/TypefixEngine/.build
+          key: swiftpm-${{ runner.os }}-${{ hashFiles('app/Packages/TypefixEngine/Package.resolved') }}
+      - name: Run the engine and pipeline tests
+        run: swift test --package-path app/Packages/TypefixEngine

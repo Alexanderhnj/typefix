@@ -1,0 +1,61 @@
+---
+import Logo from './Logo.astro';
+import HeroTitle from '../islands/HeroTitle.tsx';
+import HeroDemo from '../islands/HeroDemo.tsx';
+import { site } from '../data/site';
+const facts = ['Free and open source', site.requirements, 'Works offline'];
+---
+<section id="top" class="hero">
+  <div class="wrap copy">
+    <p class="badge reveal"><Logo size={22} /> Typefix for Mac</p>
+    <div class="reveal" style="--i:1"><HeroTitle client:load /></div>
+    <p class="lede reveal" style="--i:2">
+      Typefix fixes typos in every app on your Mac, the moment you finish a word. A small AI model picks the right fix, right on your Mac.
+    </p>
+    <div class="ctas reveal" style="--i:3">
+      <a class="btn btn-primary" href={site.downloadUrl}>Download for Mac</a>
+      <a class="btn btn-soft" href={site.repo}>View on GitHub</a>
+    </div>
+    <p class="facts reveal" style="--i:4">{facts.map((f, i) => <>{i > 0 && ' · '}<span>{f}</span></>)}</p>
+  </div>
+  <div class="wrap shot reveal" style="--i:3">
+    <HeroDemo client:load />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: clamp(72px, 10vw, 128px);
+    padding-bottom: clamp(56px, 7vw, 96px);
+    text-align: center;
+    overflow: hidden;
+  }
+  .copy { display: flex; flex-direction: column; align-items: center; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    margin: 0 0 28px;
+    padding: 0 15px 0 8px;
+    border-radius: 99px;
+    background: var(--gray);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fg-2);
+  }
+  .copy :global(.hero-title .ul-wave) { height: 0.14em; bottom: -0.1em; }
+  .copy :global(.hero-title .ul-line) { height: 0.06em; bottom: -0.04em; }
+  .copy :global(.hero-title .ul-glow) { inset: 0.04em -0.08em -0.02em; border-radius: 0.16em; }
+  .lede { max-width: 640px; margin-top: 24px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 34px; }
+  .facts { margin: 18px 0 0; font-size: 14px; color: var(--fg-3); }
+  .facts span { white-space: nowrap; }
+  .shot { margin-top: clamp(52px, 6vw, 84px); max-width: 1240px; }
+
+  @media (max-width: 560px) {
+    .ctas { flex-direction: column; align-self: stretch; }
+    .ctas .btn { width: 100%; }
+  }
+</style>

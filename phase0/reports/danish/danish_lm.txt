@@ -1,0 +1,64 @@
+engine loaded in 1380 ms
+model loaded in 306 ms
+  wrong auto lykkdes -> lykkes (lykkedes)
+  wrong auto drejedr -> drejer (drejede)
+  wrong auto mtor -> stor (motor)
+synth_da: n 400, detected 93.8%, top-1 81.2%, top-3 88.2%, auto 55.8% at 98.7% precision
+  wrong auto helr -> helt (hele)
+  wrong auto halvtm -> halvt (halvtom)
+  wrong auto msndig -> myndig (mandig)
+  wrong auto udend -> uden (udenad)
+synth_da_holdout: n 500, detected 95.0%, top-1 83.0%, top-3 91.2%, auto 59.6% at 98.7% precision
+da_common: n 57, detected 70.2%, top-1 59.6%, top-3 63.2%, auto 43.9% at 100.0% precision
+  mixed definately -> ["definitely"] (definitely)
+  mixed realisitc -> ["realistic"] (realistic)
+  mixed realy -> ["real", "really", "ready"] (really)
+  mixed qiuck -> ["quick", "wick"] (quick)
+  mixed invitatonen -> ["invitationen"] (invitationen)
+  mixed faktruaen -> ["fakturaen"] (fakturaen)
+  mixed arbjedet -> ["arbejdet"] (arbejdet)
+  mixed becuase -> ["because"] (because)
+  mixed fejll -> ["fejl", "fell", "feel"] (fejl)
+  mixed togehter -> ["together", "tighter"] (together)
+  mixed Hvorår -> ["Hvornår", "Hvorfår"] (Hvornår)
+  mixed aligevel -> ["alligevel", "ligevel"] (alligevel)
+  mixed weeknden -> ["weekenden"] (weekenden)
+  mixed restuaranten -> ["restauranten", "restgaranten"] (restauranten)
+  mixed dokumenet -> ["dokument", "dokumentet"] (dokumentet)
+  mixed beslutnig -> ["beslutning"] (beslutning)
+  mixed honsetly -> ["honestly"] (honestly)
+  mixed anywere -> ["anywhere"] (anywhere)
+  mixed basicly -> ["basically"] (basically)
+  mixed tommorow -> ["tomorrow"] (tomorrow)
+  mixed timline -> ["timeline", "inline"] (timeline)
+  mixed forkalre -> ["forklare", "forkalle", "forkarre"] (forklare)
+  mixed kvartl -> ["kvartal", "kvarts", "kvarte"] (kvartal)
+  mixed wierd -> ["weird", "word", "wired"] (weird)
+  mixed remidner -> ["reminder", "reminders", "remainder"] (reminder)
+  mixed appriciate -> ["appreciate"] (appreciate)
+  mixed tidlg -> ["tidlig", "tilt"] (tidlig)
+  mixed dissapointing -> ["disappointing"] (disappointing)
+  mixed laetr -> ["later", "late", "latter"] (later)
+  mixed opdaterre -> ["opdaterer", "opdatere"] (opdatere)
+  wrong auto opdaterre -> opdaterer (opdatere)
+  mixed ansvarret -> ["ansvaret"] (ansvaret)
+  mixed glda -> ["glad", "god", "glade"] (glad)
+  mixed databse -> ["database", "databise", "databuse"] (database)
+  mixed Selvfølgelg -> ["Selvfølgelig"] (Selvfølgelig)
+  mixed økonommien -> ["økonomien", "økonomimen", "økonomnien"] (økonomien)
+  mixed wokr -> ["work", "works", "joke"] (work)
+mixed_typo: n 42, detected 85.7%, top-1 78.6%, top-3 85.7%, auto 35.7% at 93.3% precision
+  correct_da: Jaumes -> James
+  correct_da: Markku -> Mark
+  correct_da: Georgo -> George
+correct_da: 8057 words, 3 underlined, 0 auto
+  correct_da_holdout: schwabiske -> -
+  correct_da_holdout: kapivar -> -
+  correct_da_holdout: sladderagtighed -> sladderartighed
+  correct_da_holdout: Baktriske -> -
+  correct_da_holdout: Ryom-Verzeichnis -> -
+  correct_da_holdout: eftermidagen -> eftermiddagen AUTO
+  correct_da_holdout: poledancer -> -
+correct_da_holdout: 11914 words, 7 underlined, 1 auto
+correct_mixed: 358 words, 0 underlined, 0 auto
+ranking ms p50 70 p95 333

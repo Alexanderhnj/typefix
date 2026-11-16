@@ -1,0 +1,33 @@
+engine loaded in 1350 ms
+model loaded in 325 ms
+| Test set | n | detected | top-1 | top-3 | auto coverage / precision |
+|---|---|---|---|---|---|
+| en_user | 42 | 100.0% | 100.0% | 100.0% | 73.8% / 100.0% |
+| mine | 27 | 88.9% | 81.5% | 85.2% | 70.4% / 100.0% |
+  misses: definatly→defiantly (definitely), nessecary→- (necessary)
+| mixed_typo | 42 | 19.0% | 16.7% | 16.7% | 4.8% / 100.0% |
+  misses: tidlg→tilt (tidlig)
+| da_common | 57 | 5.3% | 3.5% | 3.5% | 0.0% / n/a |
+  misses: chokolate→chocolate (chokolade)
+| synth_en_holdout | 500 | 100.0% | 96.8% | 97.6% | 89.2% / 99.6% |
+  misses: ahed→and (ahead), advisd→advise (advised), gip→hip (grip), mathh→maths (math), tol→to (told), practicedd→practice (practiced), idim→item (idiom), counries→counties (countries), een→e'en (even), knd→and (kind), extened→extend (extended), wis→was (wish)
+| synth_da_holdout | 500 | 1.2% | 0.6% | 0.6% | 0.0% / 0.0% |
+  misses: dde→de (døde), strandeb→stranded (stranden), afviseer→adviser (afviser)
+| wiki_en | 2199 | 100.0% | 88.6% | 96.4% | 50.6% / 98.6% |
+  misses: abortificant→- (abortifacient), absorbsion→absorbs ion (absorption), acustom→a custom (accustom), agains→a gains (against), aggregrator→- (aggregator), agin→gain (again), aircrafts→aircraft's (aircraft), alcoholical→alcoholic al (alcoholic), aledges→al edges (alleges), alledge→all edge (allege), allopone→alpine (allophone), altho→alto (although)
+| synth_en | 240 | 100.0% | 96.2% | 97.1% | 87.9% / 99.5% |
+  misses: moed→mod (moved), mae→may (made), hrts→hits (hurts), sas→as (says), neughbors→neighbours (neighbors), bsy→gay (busy), gow→go (grow), hae→had (have), tem→ten (team)
+| synth_da | 240 | 0.4% | 0.4% | 0.4% | 0.0% / n/a |
+
+| Correct text | words | underlined | lowercase underlined | wrong auto-fixes |
+|---|---|---|---|---|
+| correct_en_holdout | 12490 | 38 (0.3%) | 6 | 0 |
+  lowercase: telenovelas, snuck, cookiecutter, shapeshift, coffeeshop, barebones
+| correct_da_holdout | 11914 | 0 (0.0%) | 0 | 0 |
+| correct_mixed | 358 | 0 (0.0%) | 0 | 0 |
+| correct_en | 8282 | 41 (0.5%) | 4 | 0 |
+  lowercase: officializes, stoep, pona, jour
+| correct_da | 8057 | 2 (0.0%) | 2 | 0 |
+  lowercase: ideer, deler
+
+latency ms: candidates p50 0.89 p95 3.52 | LM step p50 44.3 p95 64.4

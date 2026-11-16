@@ -1,0 +1,400 @@
+{"spans": [{"guesses": ["takt", "talt", "taos", "tabt", "taft", "tamt", "tant", "tast", "kaot", "laot", "tot", "tao"], "ms": 6.834792, "lang": "da", "flagged": true, "correction": "takt"}], "lang": "", "id": "synth_da_0", "flags": [], "check_ms": 0.002917}
+{"spans": [{"ms": 9.881042, "correction": "set", "flagged": true, "lang": "da", "guesses": ["set", "eeg", "sed", "sej", "sem", "sen", "seo", "ser", "ses", "seu", "sex", "sag", "sig", "sug", "syg", "beg", "jeg", "leg", "neg", "peg", "reg", "veg", "søg", "sneg", "speg", "steg", "seng", "segl"]}], "lang": "", "id": "synth_da_1", "flags": [], "check_ms": 0.000833}
+{"spans": [{"correction": "", "ms": 5.378917, "guesses": ["hjælpe"], "lang": "da", "flagged": true}], "id": "synth_da_2", "flags": [], "lang": "", "check_ms": 0.000209}
+{"spans": [{"correction": "", "ms": 4.393208, "guesses": [], "lang": "da", "flagged": true}], "id": "synth_da_3", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "strand", "ms": 6.345917, "guesses": ["strand", "stand"], "lang": "da", "flagged": true}], "id": "synth_da_4", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "engelsk", "ms": 6.043917, "guesses": ["engelsk"], "lang": "da", "flagged": true}], "id": "synth_da_5", "flags": [], "lang": "", "check_ms": 0.000208}
+{"spans": [{"correction": "kane", "ms": 7.697125, "guesses": ["kane", "kone", "kune", "kunne", "kønne", "Anne"], "lang": "da", "flagged": true}], "id": "synth_da_6", "flags": [], "lang": "", "check_ms": 0.000166}
+{"spans": [{"correction": "åbnes", "ms": 7.42375, "guesses": ["åbnes", "åbnen", "åbner", "åbnet", "åbne"], "lang": "da", "flagged": true}], "id": "synth_da_7", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "ønsker", "ms": 4.9455, "guesses": ["ønsker"], "lang": "da", "flagged": true}], "id": "synth_da_8", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "floden", "ms": 7.059416, "guesses": ["floden", "floder"], "lang": "da", "flagged": true}], "id": "synth_da_9", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "", "ms": 31.914709, "guesses": ["forkærlighed"], "lang": "da", "flagged": true}], "id": "synth_da_10", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "brev", "ms": 4.696791, "guesses": ["brev", "brie", "bove", "arve", "brave", "breve", "bæve"], "lang": "da", "flagged": true}], "id": "synth_da_11", "flags": [], "lang": "", "check_ms": 0.000459}
+{"spans": [{"correction": "holde", "ms": 6.555958, "guesses": ["holde", "klode"], "lang": "da", "flagged": true}], "id": "synth_da_12", "flags": [], "lang": "", "check_ms": 0.000541}
+{"spans": [{"correction": "lægte", "ms": 10.202542, "guesses": ["lægte", "lærte", "læste", "latte", "lette", "lotte", "lutte", "lytte", "gætte", "hætte", "jætte", "mætte", "sætte", "tætte", "vætte", "Lotte"], "lang": "da", "flagged": true}], "id": "synth_da_13", "flags": [], "lang": "", "check_ms": 0.000417}
+{"spans": [{"correction": "lyshåret", "ms": 10.037458, "guesses": ["lyshåret"], "lang": "da", "flagged": true}], "id": "synth_da_14", "flags": [], "lang": "", "check_ms": 0.000166}
+{"spans": [{"correction": "", "ms": 6.125708, "guesses": ["ikke"], "lang": "da", "flagged": true}], "id": "synth_da_15", "flags": [], "lang": "", "check_ms": 0.000209}
+{"spans": [{"correction": "", "ms": 16.077667, "guesses": ["billigste"], "lang": "da", "flagged": true}], "id": "synth_da_16", "flags": [], "lang": "", "check_ms": 0.000459}
+{"spans": [{"correction": "bidt", "ms": 4.729083, "guesses": ["bidt", "bide", "bids", "bid"], "lang": "da", "flagged": true}], "id": "synth_da_17", "flags": [], "lang": "", "check_ms": 0.000209}
+{"spans": [{"correction": "ankommer", "ms": 12.634417, "guesses": ["ankommer", "ankomme"], "lang": "da", "flagged": true}], "id": "synth_da_18", "flags": [], "lang": "", "check_ms": 0.000166}
+{"spans": [{"correction": "vide", "ms": 5.972291, "guesses": ["vide", "die", "vie"], "lang": "da", "flagged": true}], "id": "synth_da_19", "flags": [], "lang": "", "check_ms": 0.000333}
+{"spans": [{"correction": "ikke", "ms": 4.472625, "guesses": ["ikke"], "lang": "da", "flagged": true}], "id": "synth_da_20", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "hvordan", "ms": 8.996125, "guesses": ["hvordan"], "lang": "da", "flagged": true}], "id": "synth_da_21", "flags": [], "lang": "", "check_ms": 0.000166}
+{"spans": [{"correction": "babys", "ms": 7.810542, "guesses": ["babys", "baby", "babyen", "babyer"], "lang": "da", "flagged": true}], "id": "synth_da_22", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 10.977209, "guesses": [], "lang": "da", "flagged": true}], "id": "synth_da_23", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "", "ms": 10.6415, "guesses": ["asiatiske"], "lang": "da", "flagged": true}], "id": "synth_da_24", "flags": [], "lang": "", "check_ms": 0.000334}
+{"spans": [{"correction": "fransk", "ms": 7.859416, "guesses": ["fransk"], "lang": "da", "flagged": true}], "id": "synth_da_25", "flags": [], "lang": "", "check_ms": 0.000166}
+{"spans": [{"correction": "gine", "ms": 7.501917, "guesses": ["gine", "igen", "igle", "isne", "agne", "egne", "ligne", "signe", "Signe"], "lang": "da", "flagged": true}], "id": "synth_da_26", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "", "ms": 0.160417, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_27", "flags": [], "lang": "", "check_ms": 4.2e-05}
+{"spans": [{"correction": "sima", "ms": 5.109292, "guesses": ["skam", "sima", "sema", "skema"], "lang": "da", "flagged": true}], "id": "synth_da_28", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "fork", "ms": 10.754333, "guesses": ["fork", "fora", "ford", "fore", "form", "fort", "fobi", "fri", "for", "forbi", "fordi", "forti"], "lang": "da", "flagged": true}], "id": "synth_da_29", "flags": [], "lang": "", "check_ms": 4.1e-05}
+{"spans": [{"correction": "måde", "ms": 4.903709, "guesses": ["måde"], "lang": "da", "flagged": true}], "id": "synth_da_30", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 11.804958, "guesses": ["mennesker"], "lang": "da", "flagged": true}], "id": "synth_da_31", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "rakket", "ms": 5.357542, "guesses": ["rakket", "rakte", "rakke"], "lang": "da", "flagged": true}], "id": "synth_da_32", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "udsen", "ms": 9.195083, "guesses": ["udsen", "uddel", "uddan", "udben", "ulden", "unden", "odden", "uden", "udyden", "udåden", "uddøen", "Odden", "Udsen", "usd'en"], "lang": "da", "flagged": true}], "id": "synth_da_33", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "", "ms": 22.377625, "guesses": ["cowboybukser"], "lang": "da", "flagged": true}], "id": "synth_da_34", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "endnu", "ms": 4.763625, "guesses": ["endnu"], "lang": "da", "flagged": true}], "id": "synth_da_35", "flags": [], "lang": "", "check_ms": 0.000334}
+{"spans": [{"correction": "", "ms": 6.799, "guesses": ["tee", "tie", "tre", "tse", "tue", "age", "ege", "uge", "øge", "tage", "toge", "tåge", "Ege", "Åge"], "lang": "da", "flagged": true}], "id": "synth_da_36", "flags": [], "lang": "", "check_ms": 0.000209}
+{"spans": [{"correction": "merns", "ms": 6.031542, "guesses": ["merns", "mens"], "lang": "da", "flagged": true}], "id": "synth_da_37", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "slags", "ms": 9.0735, "guesses": ["slags", "spage", "slagt", "slige", "sluge", "smage", "snage", "stage", "svage", "flage", "klage", "plage", "glase", "lage", "slag", "slagge", "slange", "slagne", "slagte", "slagel", "slagen", "slager", "slaget", "Stage"], "lang": "da", "flagged": true}], "id": "synth_da_38", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "svare", "ms": 7.08275, "guesses": ["svare", "svart", "svars", "svabr", "starr", "svar", "svarer"], "lang": "da", "flagged": true}], "id": "synth_da_39", "flags": [], "lang": "", "check_ms": 8.4e-05}
+{"spans": [{"correction": "lykkes", "ms": 10.407625, "guesses": ["lykkes", "lykkedes", "Lykkes"], "lang": "da", "flagged": true}], "id": "synth_da_40", "flags": [], "lang": "", "check_ms": 0.000333}
+{"spans": [{"correction": "russisk", "ms": 8.465291, "guesses": ["russisk"], "lang": "da", "flagged": true}], "id": "synth_da_41", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 32.109042, "guesses": ["fortrolighed"], "lang": "da", "flagged": true}], "id": "synth_da_42", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "ugifte", "ms": 10.401667, "guesses": ["ugifte"], "lang": "da", "flagged": true}], "id": "synth_da_43", "flags": [], "lang": "", "check_ms": 0.000208}
+{"spans": [{"correction": "", "ms": 0.155916, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_44", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "havde", "ms": 4.800542, "guesses": ["havde"], "lang": "da", "flagged": true}], "id": "synth_da_45", "flags": [], "lang": "", "check_ms": 4.1e-05}
+{"spans": [{"correction": "bie", "ms": 5.662208, "guesses": ["bie", "bue", "ble", "eje", "øje", "bøje"], "lang": "da", "flagged": true}], "id": "synth_da_46", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 6.232292, "guesses": ["kikke", "ikke"], "lang": "da", "flagged": true}], "id": "synth_da_47", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "farvel", "ms": 8.167667, "guesses": ["farvel"], "lang": "da", "flagged": true}], "id": "synth_da_48", "flags": [], "lang": "", "check_ms": 8.4e-05}
+{"spans": [{"correction": "ikke", "ms": 7.176417, "guesses": ["ikke"], "lang": "da", "flagged": true}], "id": "synth_da_49", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "", "ms": 26.312417, "guesses": ["overblikket"], "lang": "da", "flagged": true}], "id": "synth_da_50", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "bliver", "ms": 5.85075, "guesses": ["bliver", "livre", "blive", "blævre"], "lang": "da", "flagged": true}], "id": "synth_da_51", "flags": [], "lang": "", "check_ms": 0.000291}
+{"spans": [{"correction": "allerede", "ms": 7.375333, "guesses": ["allerede"], "lang": "da", "flagged": true}], "id": "synth_da_52", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "sidts", "ms": 9.249917, "guesses": ["sidts", "sidde", "sigte", "bidte", "lidte", "midte", "site", "side", "sidt", "skidte", "slidte", "smidte", "sidste"], "lang": "da", "flagged": true}], "id": "synth_da_53", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "sygdomme", "ms": 10.147958, "guesses": ["sygdomme"], "lang": "da", "flagged": true}], "id": "synth_da_54", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "fransk", "ms": 7.123583, "guesses": ["fransk"], "lang": "da", "flagged": true}], "id": "synth_da_55", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "drejede", "ms": 7.058625, "guesses": ["drejede", "drejer"], "lang": "da", "flagged": true}], "id": "synth_da_56", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "mad", "ms": 6.669125, "guesses": ["mad", "med", "mod", "and", "end", "ind", "ond", "und", "mød", "ånd", "mand", "mind", "mund"], "lang": "da", "flagged": true}], "id": "synth_da_57", "flags": [], "lang": "", "check_ms": 0.000209}
+{"spans": [{"correction": "klar", "ms": 5.15725, "guesses": ["klar", "klir", "klor", "klør", "klær"], "lang": "da", "flagged": true}], "id": "synth_da_58", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "kvinde", "ms": 5.412084, "guesses": ["kvinde"], "lang": "da", "flagged": true}], "id": "synth_da_59", "flags": [], "lang": "", "check_ms": 0.000333}
+{"spans": [{"correction": "over", "ms": 6.842125, "guesses": ["levr", "over", "laer", "lier", "loer", "luer", "lyer", "aver", "hver", "iver", "yver", "øver", "ler", "elver", "laver", "lever", "liver", "lyver", "løver", "Iver"], "lang": "da", "flagged": true}], "id": "synth_da_60", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "udlandet", "ms": 7.721667, "guesses": ["udlandet"], "lang": "da", "flagged": true}], "id": "synth_da_61", "flags": [], "lang": "", "check_ms": 0.000458}
+{"spans": [{"correction": "tjener", "ms": 4.0625, "guesses": ["tjener"], "lang": "da", "flagged": true}], "id": "synth_da_62", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 10.936042, "guesses": ["fortalte"], "lang": "da", "flagged": true}], "id": "synth_da_63", "flags": [], "lang": "", "check_ms": 0.000166}
+{"spans": [{"correction": "", "ms": 5.76975, "guesses": ["ikke"], "lang": "da", "flagged": true}], "id": "synth_da_64", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "stier", "ms": 7.937375, "guesses": ["siger", "stier", "svier", "gier", "sier"], "lang": "da", "flagged": true}], "id": "synth_da_65", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "ikke", "ms": 4.757959, "guesses": ["ikke"], "lang": "da", "flagged": true}], "id": "synth_da_66", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "blomsterne", "ms": 13.938417, "guesses": ["bllmstenre", "blomsterne"], "lang": "da", "flagged": true}], "id": "synth_da_67", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "ringle", "ms": 7.968583, "guesses": ["ringle", "rigge", "ringe"], "lang": "da", "flagged": true}], "id": "synth_da_68", "flags": [], "lang": "", "check_ms": 0.000166}
+{"spans": [{"correction": "bringer", "ms": 9.807917, "guesses": ["bringer"], "lang": "da", "flagged": true}], "id": "synth_da_69", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "endnu", "ms": 6.438875, "guesses": ["endnu"], "lang": "da", "flagged": true}], "id": "synth_da_70", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "denne", "ms": 7.359417, "guesses": ["denne", "dunene"], "lang": "da", "flagged": true}], "id": "synth_da_71", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "ønsker", "ms": 11.609666, "guesses": ["ønsker"], "lang": "da", "flagged": true}], "id": "synth_da_72", "flags": [], "lang": "", "check_ms": 4.1e-05}
+{"spans": [{"correction": "vira", "ms": 6.919792, "guesses": ["vira", "ira", "cirka"], "lang": "da", "flagged": true}], "id": "synth_da_73", "flags": [], "lang": "", "check_ms": 8.4e-05}
+{"spans": [{"correction": "", "ms": 5.511542, "guesses": ["note", "boet", "noel", "njet", "nuet", "doet", "poet", "roet", "toet", "nået", "net", "snoet", "noget", "nolet", "nonet", "noret", "notet", "næet"], "lang": "da", "flagged": true}], "id": "synth_da_74", "flags": [], "lang": "", "check_ms": 0.000166}
+{"spans": [{"correction": "", "ms": 18.238875, "guesses": ["bagtanker"], "lang": "da", "flagged": true}], "id": "synth_da_75", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "passwords", "ms": 9.132333, "guesses": ["passwords"], "lang": "da", "flagged": true}], "id": "synth_da_76", "flags": [], "lang": "", "check_ms": 0.000209}
+{"spans": [{"correction": "sidste", "ms": 4.671166, "guesses": ["sidste"], "lang": "da", "flagged": true}], "id": "synth_da_77", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "free", "ms": 10.190833, "guesses": ["gere", "free", "greb", "gref", "grej", "grel", "gren", "grev", "grue", "grebe", "greje", "grene", "greve"], "lang": "da", "flagged": true}], "id": "synth_da_78", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "uskyldig", "ms": 12.917333, "guesses": ["uskyldig"], "lang": "da", "flagged": true}], "id": "synth_da_79", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "ondt", "ms": 6.575417, "guesses": ["ondt"], "lang": "da", "flagged": true}], "id": "synth_da_80", "flags": [], "lang": "", "check_ms": 0.000625}
+{"spans": [{"correction": "manege", "ms": 6.535625, "guesses": ["manege", "mange", "manne"], "lang": "da", "flagged": true}], "id": "synth_da_81", "flags": [], "lang": "", "check_ms": 0.000417}
+{"spans": [{"correction": "årsags", "ms": 6.648041, "guesses": ["årsags", "årsag", "årsdage", "årsagen", "årsager"], "lang": "da", "flagged": true}], "id": "synth_da_82", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "hebræisk", "ms": 9.942458, "guesses": ["hebræisk"], "lang": "da", "flagged": true}], "id": "synth_da_83", "flags": [], "lang": "", "check_ms": 0.000208}
+{"spans": [{"correction": "sige", "ms": 5.708917, "guesses": ["sige", "sigt", "siad", "sild", "sind", "sid", "sig"], "lang": "da", "flagged": true}], "id": "synth_da_84", "flags": [], "lang": "", "check_ms": 4.2e-05}
+{"spans": [{"correction": "endnu", "ms": 5.597583, "guesses": ["endnu"], "lang": "da", "flagged": true}], "id": "synth_da_85", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "smuk", "ms": 6.632583, "guesses": ["smuk", "skum", "smug", "slum", "stum", "svum", "sum"], "lang": "da", "flagged": true}], "id": "synth_da_86", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 0.150792, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_87", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "vover", "ms": 7.323416, "guesses": ["vover", "over"], "lang": "da", "flagged": true}], "id": "synth_da_88", "flags": [], "lang": "", "check_ms": 4.2e-05}
+{"spans": [{"correction": "kommet", "ms": 6.837167, "guesses": ["kommet"], "lang": "da", "flagged": true}], "id": "synth_da_89", "flags": [], "lang": "", "check_ms": 8.4e-05}
+{"spans": [{"correction": "sommer", "ms": 7.01175, "guesses": ["sommer", "sommes", "sommet", "somme"], "lang": "da", "flagged": true}], "id": "synth_da_90", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "", "ms": 5.706917, "guesses": ["ikke"], "lang": "da", "flagged": true}], "id": "synth_da_91", "flags": [], "lang": "", "check_ms": 0.000541}
+{"spans": [{"correction": "fejer", "ms": 7.606542, "guesses": ["fejer", "føjer", "fjer", "dj'er"], "lang": "da", "flagged": true}], "id": "synth_da_92", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "affeder", "ms": 10.845375, "guesses": ["affeder", "afføder", "affinder"], "lang": "da", "flagged": true}], "id": "synth_da_93", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "hmsel", "ms": 5.446791, "guesses": ["hmsel", "hammel", "himmel", "Hammel"], "lang": "da", "flagged": true}], "id": "synth_da_94", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "meget", "ms": 4.268125, "guesses": ["meget"], "lang": "da", "flagged": true}], "id": "synth_da_95", "flags": [], "lang": "", "check_ms": 8.4e-05}
+{"spans": [{"correction": "", "ms": 0.169125, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_96", "flags": [], "lang": "", "check_ms": 4.2e-05}
+{"spans": [{"correction": "præer", "ms": 5.34, "guesses": ["lærer", "præer", "bræer", "træer", "ræer"], "lang": "da", "flagged": true}], "id": "synth_da_97", "flags": [], "lang": "", "check_ms": 4.2e-05}
+{"spans": [{"correction": "", "ms": 6.850375, "guesses": ["sjap", "hap", "hjalp"], "lang": "da", "flagged": true}], "id": "synth_da_98", "flags": [], "lang": "", "check_ms": 0.000208}
+{"spans": [{"correction": "sket", "ms": 4.551708, "guesses": ["sket", "sort", "skru", "skot", "skut", "sart", "surt", "skrå", "skøt", "skt", "skort", "skrat", "skrot", "skrut", "skørt", "skråt", "sært"], "lang": "da", "flagged": true}], "id": "synth_da_99", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "fødselsdag", "ms": 19.094458, "guesses": ["fødselsdag"], "lang": "da", "flagged": true}], "id": "synth_da_100", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "gode", "ms": 5.922417, "guesses": ["gode", "voce"], "lang": "da", "flagged": true}], "id": "synth_da_101", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "ikke", "ms": 5.456708, "guesses": ["ikke"], "lang": "da", "flagged": true}], "id": "synth_da_102", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 11.229625, "guesses": ["fungerer"], "lang": "da", "flagged": true}], "id": "synth_da_103", "flags": [], "lang": "", "check_ms": 8.4e-05}
+{"spans": [{"correction": "problem", "ms": 11.026708, "guesses": ["problem"], "lang": "da", "flagged": true}], "id": "synth_da_104", "flags": [], "lang": "", "check_ms": 0.000417}
+{"spans": [{"correction": "oktober", "ms": 4.266, "guesses": ["oktober"], "lang": "da", "flagged": true}], "id": "synth_da_105", "flags": [], "lang": "", "check_ms": 0.000667}
+{"spans": [{"correction": "hjerte", "ms": 10.015375, "guesses": ["hjerte"], "lang": "da", "flagged": true}], "id": "synth_da_106", "flags": [], "lang": "", "check_ms": 8.4e-05}
+{"spans": [{"correction": "sammen", "ms": 6.186375, "guesses": ["sammen", "summen", "sømmen"], "lang": "da", "flagged": true}], "id": "synth_da_107", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "lide", "ms": 5.439084, "guesses": ["lide", "lade", "lede", "lude", "lyde"], "lang": "da", "flagged": true}], "id": "synth_da_108", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "", "ms": 7.390583, "guesses": ["kunne"], "lang": "da", "flagged": true}], "id": "synth_da_109", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "seth", "ms": 4.946375, "guesses": ["steg", "seth", "sete", "seng", "set"], "lang": "da", "flagged": true}], "id": "synth_da_110", "flags": [], "lang": "", "check_ms": 0.000833}
+{"spans": [{"correction": "", "ms": 6.534959, "guesses": ["hund", "huld", "hud", "hum"], "lang": "da", "flagged": true}], "id": "synth_da_111", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "alle", "ms": 3.701458, "guesses": ["alle", "allé"], "lang": "da", "flagged": true}], "id": "synth_da_112", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "vits", "ms": 8.190166, "guesses": ["viet", "vits", "vige", "vire", "vita", "vibe", "vide", "vine", "vise", "vive", "rite", "site", "ite", "vie", "vifte", "vigte", "viste", "vitæ"], "lang": "da", "flagged": true}], "id": "synth_da_113", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "svært", "ms": 6.241292, "guesses": ["svært", "skæft"], "lang": "da", "flagged": true}], "id": "synth_da_114", "flags": [], "lang": "", "check_ms": 0.000166}
+{"spans": [{"correction": "skove", "ms": 6.472917, "guesses": ["skove", "skovl", "skovs", "skov", "skover"], "lang": "da", "flagged": true}], "id": "synth_da_115", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "krise", "ms": 4.556541, "guesses": ["krise"], "lang": "da", "flagged": true}], "id": "synth_da_116", "flags": [], "lang": "", "check_ms": 0.000209}
+{"spans": [{"correction": "barn", "ms": 3.614584, "guesses": ["barn", "børn"], "lang": "da", "flagged": true}], "id": "synth_da_117", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "skrive", "ms": 8.329333, "guesses": ["skrive"], "lang": "da", "flagged": true}], "id": "synth_da_118", "flags": [], "lang": "", "check_ms": 8.4e-05}
+{"spans": [{"correction": "reelt", "ms": 4.204542, "guesses": ["reelt", "recept"], "lang": "da", "flagged": true}], "id": "synth_da_119", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "berømt", "ms": 10.002625, "guesses": ["berømt", "berøm"], "lang": "da", "flagged": true}], "id": "synth_da_120", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "hundred", "ms": 6.840542, "guesses": ["hundred"], "lang": "da", "flagged": true}], "id": "synth_da_121", "flags": [], "lang": "", "check_ms": 0.000209}
+{"spans": [{"correction": "fyrste", "ms": 10.073792, "guesses": ["fyrste", "første", "fårets"], "lang": "da", "flagged": true}], "id": "synth_da_122", "flags": [], "lang": "", "check_ms": 0.000209}
+{"spans": [{"correction": "album", "ms": 7.050542, "guesses": ["album"], "lang": "da", "flagged": true}], "id": "synth_da_123", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "bleg", "ms": 4.661583, "guesses": ["bleg", "boet", "bles", "blev", "blot", "biet", "buet", "flet", "ilet", "plet", "blåt", "ålet", "let", "ble", "bilet", "bulet", "blyet", "blegt", "bålet", "b'et", "æblet", "bæet"], "lang": "da", "flagged": true}], "id": "synth_da_124", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "komme", "ms": 5.591792, "guesses": ["komme", "kommede", "kommode"], "lang": "da", "flagged": true}], "id": "synth_da_125", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "dåens", "ms": 8.198458, "guesses": ["dåens", "duens", "dens", "dans", "dagens", "dalens", "damens", "datens", "Aaens", "Dans", "dans'", "dj'ens", "dna'ens"], "lang": "da", "flagged": true}], "id": "synth_da_126", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "blomster", "ms": 7.7535, "guesses": ["blomster"], "lang": "da", "flagged": true}], "id": "synth_da_127", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "hjælpe", "ms": 6.95925, "guesses": ["hjælpe"], "lang": "da", "flagged": true}], "id": "synth_da_128", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "aldre", "ms": 3.693875, "guesses": ["aldre", "aldrig"], "lang": "da", "flagged": true}], "id": "synth_da_129", "flags": [], "lang": "", "check_ms": 0.000333}
+{"spans": [{"correction": "rette", "ms": 7.039416, "guesses": ["rette", "rebet", "redet", "revet", "ratet", "rettet"], "lang": "da", "flagged": true}], "id": "synth_da_130", "flags": [], "lang": "", "check_ms": 0.000291}
+{"spans": [{"correction": "", "ms": 5.518958, "guesses": ["hed", "enhed"], "lang": "da", "flagged": true}], "id": "synth_da_131", "flags": [], "lang": "", "check_ms": 0.000583}
+{"spans": [{"correction": "", "ms": 7.018625, "guesses": ["rapport"], "lang": "da", "flagged": true}], "id": "synth_da_132", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "bord", "ms": 5.545666, "guesses": ["bror", "bord", "bore", "bort", "borg", "bors", "bor", "borer", "borre"], "lang": "da", "flagged": true}], "id": "synth_da_133", "flags": [], "lang": "", "check_ms": 4.1e-05}
+{"spans": [{"correction": "brist", "ms": 7.607417, "guesses": ["biest", "brist", "bedst", "blist", "teist", "best", "bevist"], "lang": "da", "flagged": true}], "id": "synth_da_134", "flags": [], "lang": "", "check_ms": 4.1e-05}
+{"spans": [{"correction": "patient", "ms": 7.456416, "guesses": ["patient"], "lang": "da", "flagged": true}], "id": "synth_da_135", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "fyldt", "ms": 4.114417, "guesses": ["fyldt"], "lang": "da", "flagged": true}], "id": "synth_da_136", "flags": [], "lang": "", "check_ms": 0.000208}
+{"spans": [{"correction": "tjene", "ms": 7.046542, "guesses": ["tjene", "tjent", "tjen", "trjenr", "tjener"], "lang": "da", "flagged": true}], "id": "synth_da_137", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "", "ms": 20.053417, "guesses": ["tennisspiller"], "lang": "da", "flagged": true}], "id": "synth_da_138", "flags": [], "lang": "", "check_ms": 0.000166}
+{"spans": [{"correction": "engelske", "ms": 6.928625, "guesses": ["engelske"], "lang": "da", "flagged": true}], "id": "synth_da_139", "flags": [], "lang": "", "check_ms": 0.000416}
+{"spans": [{"correction": "halvdele", "ms": 11.361625, "guesses": ["halvdele"], "lang": "da", "flagged": true}], "id": "synth_da_140", "flags": [], "lang": "", "check_ms": 0.000333}
+{"spans": [{"correction": "suiter", "ms": 10.053834, "guesses": ["suiter", "sunder", "slider", "smider", "svider", "guider", "sider", "suder"], "lang": "da", "flagged": true}], "id": "synth_da_141", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "", "ms": 6.548375, "guesses": ["kenye", "kejte", "jente", "mente", "kende", "kerte", "kante", "Bente", "dente", "hente", "rente", "vente", "ente", "kendte", "bente", "Kent"], "lang": "da", "flagged": true}], "id": "synth_da_142", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "sart", "ms": 6.633708, "guesses": ["sart", "sort", "surt", "svart", "sært", "svært"], "lang": "da", "flagged": true}], "id": "synth_da_143", "flags": [], "lang": "", "check_ms": 0.000333}
+{"spans": [{"correction": "ører", "ms": 7.854291, "guesses": ["ører", "røre", "reer", "rier", "roer", "køer", "møer", "søer", "råer", "øer", "rør", "frøer", "røber", "røger", "rører", "røser", "røver", "r'er"], "lang": "da", "flagged": true}], "id": "synth_da_144", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "kompleks", "ms": 7.834541, "guesses": ["kompleks", "kompleks'"], "lang": "da", "flagged": true}], "id": "synth_da_145", "flags": [], "lang": "", "check_ms": 0.000209}
+{"spans": [{"correction": "sdr", "ms": 7.072792, "guesses": ["sed", "sdr", "sds", "ede", "sie", "ske", "sne", "soe", "ide", "ode", "ude", "yde", "øde", "eds", "side", "sode", "srde", "syde", "søde", "æde"], "lang": "da", "flagged": true}], "id": "synth_da_146", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "meget", "ms": 7.285125, "guesses": ["meget"], "lang": "da", "flagged": true}], "id": "synth_da_147", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "dollars", "ms": 11.757708, "guesses": ["dollars", "dollars'"], "lang": "da", "flagged": true}], "id": "synth_da_148", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "", "ms": 11.617916, "guesses": ["kartoflen", "kartogleny"], "lang": "da", "flagged": true}], "id": "synth_da_149", "flags": [], "lang": "", "check_ms": 0.000208}
+{"spans": [{"correction": "ferskentræ", "ms": 12.196417, "guesses": ["ferskentræ"], "lang": "da", "flagged": true}], "id": "synth_da_150", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "hvort", "ms": 6.575208, "guesses": ["hvort", "hvori", "hvor"], "lang": "da", "flagged": true}], "id": "synth_da_151", "flags": [], "lang": "", "check_ms": 0.000291}
+{"spans": [{"correction": "sengetøj", "ms": 13.4535, "guesses": ["sengetøj"], "lang": "da", "flagged": true}], "id": "synth_da_152", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "", "ms": 0.230916, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_153", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "øksede", "ms": 7.453541, "guesses": ["øksede", "øsede", "hønsede", "pønsede", "ønskede", "ænsede"], "lang": "da", "flagged": true}], "id": "synth_da_154", "flags": [], "lang": "", "check_ms": 4.2e-05}
+{"spans": [{"correction": "tabe", "ms": 7.082958, "guesses": ["tabe"], "lang": "da", "flagged": true}], "id": "synth_da_155", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 0.399291, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_156", "flags": [], "lang": "", "check_ms": 0.000458}
+{"spans": [{"correction": "fundet", "ms": 4.614583, "guesses": ["fundet", "dyndet", "tyndet", "fyldet", "fondet", "syndet", "yndet"], "lang": "da", "flagged": true}], "id": "synth_da_157", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "juli", "ms": 3.530334, "guesses": ["juli"], "lang": "da", "flagged": true}], "id": "synth_da_158", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "", "ms": 0.198458, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_159", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "penge", "ms": 4.015166, "guesses": ["penge"], "lang": "da", "flagged": true}], "id": "synth_da_160", "flags": [], "lang": "", "check_ms": 4.2e-05}
+{"spans": [{"correction": "siger", "ms": 3.685625, "guesses": ["siger", "sier"], "lang": "da", "flagged": true}], "id": "synth_da_161", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "spise", "ms": 4.049709, "guesses": ["spise", "sippe", "gipse", "nipse", "tipse", "svipse"], "lang": "da", "flagged": true}], "id": "synth_da_162", "flags": [], "lang": "", "check_ms": 8.4e-05}
+{"spans": [{"correction": "", "ms": 5.777791, "guesses": ["passe", "passat", "passet", "passé", "Passat"], "lang": "da", "flagged": true}], "id": "synth_da_163", "flags": [], "lang": "", "check_ms": 8.4e-05}
+{"spans": [{"correction": "rattet", "ms": 9.971542, "guesses": ["rattet"], "lang": "da", "flagged": true}], "id": "synth_da_164", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "børger", "ms": 5.722375, "guesses": ["børger", "bøger"], "lang": "da", "flagged": true}], "id": "synth_da_165", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "", "ms": 36.610958, "guesses": ["baseballspiller"], "lang": "da", "flagged": true}], "id": "synth_da_166", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "sidder", "ms": 8.326334, "guesses": ["sidder", "sidde"], "lang": "da", "flagged": true}], "id": "synth_da_167", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "koædtw", "ms": 5.413292, "guesses": ["koædtw", "klædte"], "lang": "da", "flagged": true}], "id": "synth_da_168", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "fleste", "ms": 6.464375, "guesses": ["fleste"], "lang": "da", "flagged": true}], "id": "synth_da_169", "flags": [], "lang": "", "check_ms": 0.000333}
+{"spans": [{"correction": "siger", "ms": 4.368958, "guesses": ["siger", "sier"], "lang": "da", "flagged": true}], "id": "synth_da_170", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "normtal", "ms": 7.254417, "guesses": ["normtal", "normalt", "normal"], "lang": "da", "flagged": true}], "id": "synth_da_171", "flags": [], "lang": "", "check_ms": 0.000166}
+{"spans": [{"correction": "kørt", "ms": 4.431625, "guesses": ["kørt"], "lang": "da", "flagged": true}], "id": "synth_da_172", "flags": [], "lang": "", "check_ms": 0.000583}
+{"spans": [{"correction": "renere", "ms": 10.04, "guesses": ["renere", "rebede", "ranede", "benede", "senede", "redene", "rende", "grenede", "regnede", "revnede", "rensede"], "lang": "da", "flagged": true}], "id": "synth_da_173", "flags": [], "lang": "", "check_ms": 0.000334}
+{"spans": [{"correction": "", "ms": 29.066375, "guesses": ["skyskrabere"], "lang": "da", "flagged": true}], "id": "synth_da_174", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "blevet", "ms": 5.977583, "guesses": ["blevet"], "lang": "da", "flagged": true}], "id": "synth_da_175", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "lektier", "ms": 5.575125, "guesses": ["lektier"], "lang": "da", "flagged": true}], "id": "synth_da_176", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "halve", "ms": 7.108, "guesses": ["halve", "have"], "lang": "da", "flagged": true}], "id": "synth_da_177", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "løbet", "ms": 6.526792, "guesses": ["løbet"], "lang": "da", "flagged": true}], "id": "synth_da_178", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "medet", "ms": 8.804958, "guesses": ["medet", "meget"], "lang": "da", "flagged": true}], "id": "synth_da_179", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "virkelig", "ms": 9.785625, "guesses": ["virkelig"], "lang": "da", "flagged": true}], "id": "synth_da_180", "flags": [], "lang": "", "check_ms": 4.2e-05}
+{"spans": [{"correction": "bov", "ms": 6.636167, "guesses": ["bov", "ble", "blu", "bly", "elv", "ulv", "blå", "bøv", "blev", "bliv"], "lang": "da", "flagged": true}], "id": "synth_da_181", "flags": [], "lang": "", "check_ms": 0.000291}
+{"spans": [{"correction": "", "ms": 6.324041, "guesses": ["kogt", "togt", "vogt", "noget", "nægt"], "lang": "da", "flagged": true}], "id": "synth_da_182", "flags": [], "lang": "", "check_ms": 0.000209}
+{"spans": [{"correction": "", "ms": 5.883875, "guesses": ["sunt", "dunk", "duns", "duet", "duft", "dugt", "dont", "lunt", "dut", "dun", "dunet", "dunst"], "lang": "da", "flagged": true}], "id": "synth_da_183", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "kunne", "ms": 6.222709, "guesses": ["kunne", "lynne", "nynne", "kønne", "Nynne"], "lang": "da", "flagged": true}], "id": "synth_da_184", "flags": [], "lang": "", "check_ms": 0.000458}
+{"spans": [{"correction": "drak", "ms": 4.423583, "guesses": ["drak"], "lang": "da", "flagged": true}], "id": "synth_da_185", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "mejning", "ms": 6.234292, "guesses": ["mejning", "penning", "mønning", "mening", "Henning"], "lang": "da", "flagged": true}], "id": "synth_da_186", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "side", "ms": 4.3, "guesses": ["side", "sidt", "sier", "sidi", "sids", "sikr", "simr", "sitr", "rids", "sdr", "sid", "sider"], "lang": "da", "flagged": true}], "id": "synth_da_187", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "mange", "ms": 4.779208, "guesses": ["mange"], "lang": "da", "flagged": true}], "id": "synth_da_188", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "brt", "ms": 3.71075, "guesses": ["brt", "beg", "bro", "bag", "bog", "bug", "byg", "arg", "båg", "bøg", "borg", "brag", "brig", "brug", "bryg"], "lang": "da", "flagged": true}], "id": "synth_da_189", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 9.50975, "guesses": ["stingning", "stigning"], "lang": "da", "flagged": true}], "id": "synth_da_190", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "gammelt", "ms": 5.576458, "guesses": ["gammelt"], "lang": "da", "flagged": true}], "id": "synth_da_191", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "spise", "ms": 5.586083, "guesses": ["spirs", "spise", "spist", "spigr", "spir", "spis", "spiser"], "lang": "da", "flagged": true}], "id": "synth_da_192", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 0.278334, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_193", "flags": [], "lang": "", "check_ms": 0.000209}
+{"spans": [{"correction": "revl", "ms": 6.064958, "guesses": ["revl", "tegl", "regi", "regn", "real", "reel", "reol", "hegl", "negl", "segl", "reg", "regel"], "lang": "da", "flagged": true}], "id": "synth_da_194", "flags": [], "lang": "", "check_ms": 0.000209}
+{"spans": [{"correction": "ordbog", "ms": 3.792792, "guesses": ["ordbog"], "lang": "da", "flagged": true}], "id": "synth_da_195", "flags": [], "lang": "", "check_ms": 0.000208}
+{"spans": [{"correction": "", "ms": 8.940958, "guesses": ["drukkent", "drukket"], "lang": "da", "flagged": true}], "id": "synth_da_196", "flags": [], "lang": "", "check_ms": 0.000166}
+{"spans": [{"correction": "sejt", "ms": 4.274584, "guesses": ["sejt", "seng", "sejd", "seje", "sejl", "sejm", "sejr", "sejs", "sej"], "lang": "da", "flagged": true}], "id": "synth_da_197", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "spansks", "ms": 8.141875, "guesses": ["spansks", "spansk"], "lang": "da", "flagged": true}], "id": "synth_da_198", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 0.240334, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_199", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "", "ms": 33.29425, "guesses": [], "lang": "da", "flagged": true}], "id": "synth_da_200", "flags": [], "lang": "", "check_ms": 8.4e-05}
+{"spans": [{"correction": "går", "ms": 5.937625, "guesses": ["går", "gås", "gie", "gåde", "gåen", "gået"], "lang": "da", "flagged": true}], "id": "synth_da_201", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "ofte", "ms": 6.939208, "guesses": ["ofte"], "lang": "da", "flagged": true}], "id": "synth_da_202", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "kilometer", "ms": 13.546333, "guesses": ["kilometer"], "lang": "da", "flagged": true}], "id": "synth_da_203", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "veninde", "ms": 5.674084, "guesses": ["veninde"], "lang": "da", "flagged": true}], "id": "synth_da_204", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "", "ms": 15.124208, "guesses": ["motorcykel"], "lang": "da", "flagged": true}], "id": "synth_da_205", "flags": [], "lang": "", "check_ms": 0.000208}
+{"spans": [{"correction": "", "ms": 14.3785, "guesses": ["mennesker"], "lang": "da", "flagged": true}], "id": "synth_da_206", "flags": [], "lang": "", "check_ms": 0.000334}
+{"spans": [{"correction": "syle", "ms": 5.476292, "guesses": ["stel", "syle", "stue", "sale", "sele", "sile", "sole", "sule", "søle", "stele", "stile", "stole", "style", "Atle"], "lang": "da", "flagged": true}], "id": "synth_da_207", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "vigen", "ms": 7.447458, "guesses": ["vigen", "vågen", "vuggen", "vægen", "væggen"], "lang": "da", "flagged": true}], "id": "synth_da_208", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "eforer", "ms": 7.009542, "guesses": ["eforer", "entrer", "efter"], "lang": "da", "flagged": true}], "id": "synth_da_209", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "vejkanten", "ms": 10.233208, "guesses": ["vejkanten"], "lang": "da", "flagged": true}], "id": "synth_da_210", "flags": [], "lang": "", "check_ms": 0.000166}
+{"spans": [{"correction": "nagel", "ms": 7.009666, "guesses": ["nagel", "magen", "mager", "mages", "maget", "bagel", "mage", "mangel"], "lang": "da", "flagged": true}], "id": "synth_da_211", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "fåhlt", "ms": 5.880291, "guesses": ["fåhlt", "fåmælt"], "lang": "da", "flagged": true}], "id": "synth_da_212", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "træet", "ms": 8.043125, "guesses": ["træet", "tenet", "teet"], "lang": "da", "flagged": true}], "id": "synth_da_213", "flags": [], "lang": "", "check_ms": 8.4e-05}
+{"spans": [{"correction": "sagte", "ms": 6.514417, "guesses": ["sagte", "sagtn", "sagt"], "lang": "da", "flagged": true}], "id": "synth_da_214", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "lied", "ms": 5.235542, "guesses": ["lied", "lier", "lide", "lire", "lien", "lige", "lime", "line", "live", "liere"], "lang": "da", "flagged": true}], "id": "synth_da_215", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "fødselsdag", "ms": 15.935583, "guesses": ["fødselsdag"], "lang": "da", "flagged": true}], "id": "synth_da_216", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "arbejde", "ms": 10.727292, "guesses": ["arbejde"], "lang": "da", "flagged": true}], "id": "synth_da_217", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "barfodet", "ms": 7.28925, "guesses": ["barfodet", "Barfoed"], "lang": "da", "flagged": true}], "id": "synth_da_218", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "siimes", "ms": 7.595917, "guesses": ["siimes", "sitges", "sliges", "smiges", "sniges", "stiges", "sviges", "siges"], "lang": "da", "flagged": true}], "id": "synth_da_219", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "tykn", "ms": 8.090667, "guesses": ["tykn", "tyks", "tykt", "tyrk", "tysk", "tyk", "tykke"], "lang": "da", "flagged": true}], "id": "synth_da_220", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "læet", "ms": 5.252625, "guesses": ["lære", "læet", "laer", "lier", "loer", "luer", "lyer", "ræer", "tæer", "ler", "lær", "læber", "læder", "læger", "læner", "lærer", "læser"], "lang": "da", "flagged": true}], "id": "synth_da_221", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "flets", "ms": 4.470875, "guesses": ["flets", "flere", "flute", "flet", "fleste", "flette"], "lang": "da", "flagged": true}], "id": "synth_da_222", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "berømme", "ms": 5.994958, "guesses": ["berømme", "berømt", "berømmet"], "lang": "da", "flagged": true}], "id": "synth_da_223", "flags": [], "lang": "", "check_ms": 0.000166}
+{"spans": [{"correction": "bundne", "ms": 6.250625, "guesses": ["hunden", "bundne", "hundse", "fundne", "vundne", "hunde", "hundene", "hundneå"], "lang": "da", "flagged": true}], "id": "synth_da_224", "flags": [], "lang": "", "check_ms": 0.000792}
+{"spans": [{"correction": "ved", "ms": 4.6615, "guesses": ["ved", "vdl", "vdu", "vie", "vue", "ede", "ide", "ode", "ude", "yde", "øde", "vade", "vide", "våde", "æde"], "lang": "da", "flagged": true}], "id": "synth_da_225", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "hvilet", "ms": 4.545625, "guesses": ["hvilet", "hvinet", "hvilket", "hvisket"], "lang": "da", "flagged": true}], "id": "synth_da_226", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "kæler", "ms": 4.225459, "guesses": ["kæler", "kløer", "klær", "klæber", "klæder", "klæger"], "lang": "da", "flagged": true}], "id": "synth_da_227", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 8.023792, "guesses": ["ønskede"], "lang": "da", "flagged": true}], "id": "synth_da_228", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "vier", "ms": 5.890792, "guesses": ["vejr", "vier", "vuer", "fjer", "voer", "vyer", "ejer", "øjer", "jer", "vajer", "vejer", "v'er"], "lang": "da", "flagged": true}], "id": "synth_da_229", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "bordet", "ms": 5.685666, "guesses": ["bordet", "borte", "borde"], "lang": "da", "flagged": true}], "id": "synth_da_230", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "", "ms": 10.33925, "guesses": ["vinduet"], "lang": "da", "flagged": true}], "id": "synth_da_231", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "frokost", "ms": 5.357458, "guesses": ["frokost"], "lang": "da", "flagged": true}], "id": "synth_da_232", "flags": [], "lang": "", "check_ms": 0.000459}
+{"spans": [{"correction": "navn", "ms": 3.615666, "guesses": ["navn"], "lang": "da", "flagged": true}], "id": "synth_da_233", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "holdet", "ms": 5.750625, "guesses": ["holdet", "holdt"], "lang": "da", "flagged": true}], "id": "synth_da_234", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "", "ms": 0.204084, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_235", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "sner", "ms": 4.623584, "guesses": ["sner", "snar", "snor", "snur", "undr", "snør", "sdr", "sondr", "snadr", "søndr", "ændr", "snær"], "lang": "da", "flagged": true}], "id": "synth_da_236", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 4.199, "guesses": ["stor", "mor", "motor"], "lang": "da", "flagged": true}], "id": "synth_da_237", "flags": [], "lang": "", "check_ms": 0.000542}
+{"spans": [{"correction": "havde", "ms": 4.65925, "guesses": ["havde", "hade"], "lang": "da", "flagged": true}], "id": "synth_da_238", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "kostalden", "ms": 16.916083, "guesses": ["kostalden"], "lang": "da", "flagged": true}], "id": "synth_da_239", "flags": [], "lang": "", "check_ms": 0.000542}
+{"spans": [{"correction": "", "ms": 4.790792, "guesses": ["kikke", "ikke"], "lang": "da", "flagged": true}], "id": "synth_da_240", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "genoprettet", "ms": 17.548917, "guesses": ["genoprettet"], "lang": "da", "flagged": true}], "id": "synth_da_241", "flags": [], "lang": "", "check_ms": 0.000666}
+{"spans": [{"correction": "ikke", "ms": 6.7765, "guesses": ["ikke"], "lang": "da", "flagged": true}], "id": "synth_da_242", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "lave", "ms": 4.425833, "guesses": ["lave", "laer", "laet", "lev", "lav"], "lang": "da", "flagged": true}], "id": "synth_da_243", "flags": [], "lang": "", "check_ms": 0.000333}
+{"spans": [{"correction": "beden", "ms": 5.703375, "guesses": ["beden", "feden", "geden", "vedel", "vejen", "venen", "vaden", "viden", "heden", "keden", "leden", "meden", "neden", "reden", "seden", "våden", "eden", "hveden", "sveden", "vreden", "venden", "verden", "vedaen", "vedlen", "væden"], "lang": "da", "flagged": true}], "id": "synth_da_244", "flags": [], "lang": "", "check_ms": 0.000333}
+{"spans": [{"correction": "godt", "ms": 4.794125, "guesses": ["godt", "gode", "gong", "god"], "lang": "da", "flagged": true}], "id": "synth_da_245", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "", "ms": 9.371834, "guesses": ["tee", "tie", "tre", "tse", "tue", "age", "ege", "uge", "øge", "tage", "toge", "tåge", "Ege", "Åge"], "lang": "da", "flagged": true}], "id": "synth_da_246", "flags": [], "lang": "", "check_ms": 0.000417}
+{"spans": [{"correction": "forekommende", "ms": 26.850458, "guesses": ["forekommende"], "lang": "da", "flagged": true}], "id": "synth_da_247", "flags": [], "lang": "", "check_ms": 0.000417}
+{"spans": [{"correction": "naboø", "ms": 5.005459, "guesses": ["naboø", "nabos", "nabo"], "lang": "da", "flagged": true}], "id": "synth_da_248", "flags": [], "lang": "", "check_ms": 0.000458}
+{"spans": [{"correction": "spul", "ms": 4.761042, "guesses": ["spul", "svup", "spurv"], "lang": "da", "flagged": true}], "id": "synth_da_249", "flags": [], "lang": "", "check_ms": 0.000333}
+{"spans": [{"correction": "hvo", "ms": 4.944667, "guesses": ["hvo", "had", "hed", "hid", "hud", "dvd", "hvad", "hved", "hvid"], "lang": "da", "flagged": true}], "id": "synth_da_250", "flags": [], "lang": "", "check_ms": 0.000541}
+{"spans": [{"correction": "tekniks", "ms": 10.262875, "guesses": ["tekniks", "teknika", "teknik", "tekniske", "tekniker"], "lang": "da", "flagged": true}], "id": "synth_da_251", "flags": [], "lang": "", "check_ms": 0.000709}
+{"spans": [{"correction": "", "ms": 4.403, "guesses": ["let", "lut", "lyt", "int", "tnt", "lunt", "lånt"], "lang": "da", "flagged": true}], "id": "synth_da_252", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "smidt", "ms": 6.264375, "guesses": ["smidt", "Smidt"], "lang": "da", "flagged": true}], "id": "synth_da_253", "flags": [], "lang": "", "check_ms": 0.000417}
+{"spans": [{"correction": "ikke", "ms": 3.888208, "guesses": ["ikke"], "lang": "da", "flagged": true}], "id": "synth_da_254", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "hved", "ms": 4.48475, "guesses": ["hved", "hade", "hede", "havde", "hvede", "hvide", "hævde"], "lang": "da", "flagged": true}], "id": "synth_da_255", "flags": [], "lang": "", "check_ms": 0.000667}
+{"spans": [{"correction": "planlægge", "ms": 12.891958, "guesses": ["planlægge", "planlægger"], "lang": "da", "flagged": true}], "id": "synth_da_256", "flags": [], "lang": "", "check_ms": 0.000459}
+{"spans": [{"correction": "cykler", "ms": 10.607583, "guesses": ["cykler"], "lang": "da", "flagged": true}], "id": "synth_da_257", "flags": [], "lang": "", "check_ms": 0.000542}
+{"spans": [{"correction": "dennes", "ms": 5.989167, "guesses": ["dennes", "denne"], "lang": "da", "flagged": true}], "id": "synth_da_258", "flags": [], "lang": "", "check_ms": 0.000583}
+{"spans": [{"correction": "", "ms": 6.366, "guesses": ["regn", "Regan"], "lang": "da", "flagged": true}], "id": "synth_da_259", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "", "ms": 22.582208, "guesses": [], "lang": "da", "flagged": true}], "id": "synth_da_260", "flags": [], "lang": "", "check_ms": 0.000833}
+{"spans": [{"correction": "købt", "ms": 5.564584, "guesses": ["købt", "køb"], "lang": "da", "flagged": true}], "id": "synth_da_261", "flags": [], "lang": "", "check_ms": 0.000541}
+{"spans": [{"correction": "behandlede", "ms": 16.074625, "guesses": ["behandlede"], "lang": "da", "flagged": true}], "id": "synth_da_262", "flags": [], "lang": "", "check_ms": 0.000875}
+{"spans": [{"correction": "mugget", "ms": 7.500125, "guesses": ["mugget", "meget"], "lang": "da", "flagged": true}], "id": "synth_da_263", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "rummet", "ms": 6.036291, "guesses": ["rummet", "rumme"], "lang": "da", "flagged": true}], "id": "synth_da_264", "flags": [], "lang": "", "check_ms": 0.000667}
+{"spans": [{"correction": "vigtig", "ms": 6.440958, "guesses": ["vigtig", "vigig"], "lang": "da", "flagged": true}], "id": "synth_da_265", "flags": [], "lang": "", "check_ms": 0.000833}
+{"spans": [{"correction": "trit", "ms": 6.957125, "guesses": ["trit", "tror", "frir", "tril", "trim", "trin", "trio", "trip", "tris", "rir", "tir"], "lang": "da", "flagged": true}], "id": "synth_da_266", "flags": [], "lang": "", "check_ms": 0.000459}
+{"spans": [{"correction": "nemt", "ms": 5.471417, "guesses": ["nemt"], "lang": "da", "flagged": true}], "id": "synth_da_267", "flags": [], "lang": "", "check_ms": 0.000625}
+{"spans": [{"correction": "", "ms": 0.310042, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_268", "flags": [], "lang": "", "check_ms": 0.000583}
+{"spans": [{"correction": "urer", "ms": 9.921292, "guesses": ["duer", "urer", "yder", "uden", "udyr", "uger", "eder", "oder", "øder", "der", "ude", "Duder", "guder", "huder", "Nuder", "puder", "ruder", "suder", "tuder", "ulder", "under", "udler", "udser", "udter", "u'er", "æder"], "lang": "da", "flagged": true}], "id": "synth_da_269", "flags": [], "lang": "", "check_ms": 0.000291}
+{"spans": [{"correction": "", "ms": 41.561417, "guesses": [], "lang": "da", "flagged": true}], "id": "synth_da_270", "flags": [], "lang": "", "check_ms": 0.000666}
+{"spans": [{"correction": "baskerhue", "ms": 24.319875, "guesses": ["baskerhue", "bzaskeyrhue"], "lang": "da", "flagged": true}], "id": "synth_da_271", "flags": [], "lang": "", "check_ms": 0.000583}
+{"spans": [{"correction": "opdatere", "ms": 13.682875, "guesses": ["opdatere"], "lang": "da", "flagged": true}], "id": "synth_da_272", "flags": [], "lang": "", "check_ms": 0.000583}
+{"spans": [{"correction": "", "ms": 8.333666, "guesses": ["voldsom", "voldsomt"], "lang": "da", "flagged": true}], "id": "synth_da_273", "flags": [], "lang": "", "check_ms": 0.000625}
+{"spans": [{"correction": "beter", "ms": 11.124125, "guesses": ["beter", "feter", "vejer", "vener", "vater", "voter", "meter", "teter", "venter", "vester", "vetoer", "Peter", "vent'er", "Vester"], "lang": "da", "flagged": true}], "id": "synth_da_274", "flags": [], "lang": "", "check_ms": 0.000833}
+{"spans": [{"correction": "klokken", "ms": 8.249, "guesses": ["klokken"], "lang": "da", "flagged": true}], "id": "synth_da_275", "flags": [], "lang": "", "check_ms": 0.000625}
+{"spans": [{"correction": "fedt", "ms": 7.523292, "guesses": ["fedt"], "lang": "da", "flagged": true}], "id": "synth_da_276", "flags": [], "lang": "", "check_ms": 0.000541}
+{"spans": [{"correction": "lever", "ms": 7.29375, "guesses": ["lever", "levr"], "lang": "da", "flagged": true}], "id": "synth_da_277", "flags": [], "lang": "", "check_ms": 0.000666}
+{"spans": [{"correction": "foran", "ms": 6.058459, "guesses": ["foran"], "lang": "da", "flagged": true}], "id": "synth_da_278", "flags": [], "lang": "", "check_ms": 0.000625}
+{"spans": [{"correction": "sine", "ms": 7.560416, "guesses": ["sine", "sone", "akne", "skue", "skye", "sene", "syne", "sne", "ske", "skåne", "sæne", "skæne"], "lang": "da", "flagged": true}], "id": "synth_da_279", "flags": [], "lang": "", "check_ms": 0.000709}
+{"spans": [{"correction": "tagger", "ms": 10.464583, "guesses": ["tagger", "tager"], "lang": "da", "flagged": true}], "id": "synth_da_280", "flags": [], "lang": "", "check_ms": 0.000542}
+{"spans": [{"correction": "væd", "ms": 6.524875, "guesses": ["væd", "vær", "væg", "væk", "væn", "væv", "vie", "vue", "væde", "væge", "væne", "være", "væve"], "lang": "da", "flagged": true}], "id": "synth_da_281", "flags": [], "lang": "", "check_ms": 0.000625}
+{"spans": [{"correction": "komet", "ms": 8.809417, "guesses": ["komet", "koner", "kimer", "komes", "koder", "koger", "koter", "khmer", "domer", "homer", "romer", "somer", "tomer", "vomer", "kommer", "Homer"], "lang": "da", "flagged": true}], "id": "synth_da_282", "flags": [], "lang": "", "check_ms": 0.000583}
+{"spans": [{"correction": "", "ms": 0.250375, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_283", "flags": [], "lang": "", "check_ms": 0.00075}
+{"spans": [{"correction": "aidsen", "ms": 6.009583, "guesses": ["aidsen", "avisen", "Davidsen"], "lang": "da", "flagged": true}], "id": "synth_da_284", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "heale", "ms": 4.01725, "guesses": ["hasle", "heale", "sale", "hale", "Hasle"], "lang": "da", "flagged": true}], "id": "synth_da_285", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "", "ms": 6.91525, "guesses": ["igen", "ilen", "isen", "anen", "enen", "ginen", "linen", "minen", "pinen", "vinen", "ionen", "isnen", "inden", "ingen"], "lang": "da", "flagged": true}], "id": "synth_da_286", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 4.672625, "guesses": ["bred", "bede", "brie", "bade", "bide", "bude", "byde", "orde", "srde", "både", "bøde", "barde", "borde", "burde", "byrde", "brede", "brude", "bryde", "brøde"], "lang": "da", "flagged": true}], "id": "synth_da_287", "flags": [], "lang": "", "check_ms": 0.000208}
+{"spans": [{"correction": "hjælpe", "ms": 4.708875, "guesses": ["hjælpe"], "lang": "da", "flagged": true}], "id": "synth_da_288", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "gemal", "ms": 6.485292, "guesses": ["gemal", "genial"], "lang": "da", "flagged": true}], "id": "synth_da_289", "flags": [], "lang": "", "check_ms": 0.00075}
+{"spans": [{"correction": "naturlige", "ms": 9.231459, "guesses": ["naturlige"], "lang": "da", "flagged": true}], "id": "synth_da_290", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "", "ms": 5.007125, "guesses": ["luede", "lunde", "guide", "lide", "lude", "fluide", "Lunde"], "lang": "da", "flagged": true}], "id": "synth_da_291", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "hiken", "ms": 6.133, "guesses": ["hiken", "hulen", "bilen", "nilen", "higen", "hiven", "halen", "helen", "hylen", "filen", "kilen", "milen", "pilen", "silen", "tilen", "ilen", "hvilen", "himlen", "hilsen", "Nilen", "Helen", "hælen"], "lang": "da", "flagged": true}], "id": "synth_da_292", "flags": [], "lang": "", "check_ms": 0.000208}
+{"spans": [{"correction": "esperanto", "ms": 7.934917, "guesses": ["esperanto"], "lang": "da", "flagged": true}], "id": "synth_da_293", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "", "ms": 10.205125, "guesses": ["vedtaget"], "lang": "da", "flagged": true}], "id": "synth_da_294", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "mands", "ms": 4.87075, "guesses": ["mands", "Mads", "mads"], "lang": "da", "flagged": true}], "id": "synth_da_295", "flags": [], "lang": "", "check_ms": 0.000333}
+{"spans": [{"correction": "sirts", "ms": 5.108833, "guesses": ["sitre", "siret", "sirts", "sorte", "sigte", "sarte", "riste", "site", "sire", "Birte"], "lang": "da", "flagged": true}], "id": "synth_da_296", "flags": [], "lang": "", "check_ms": 0.000667}
+{"spans": [{"correction": "sende", "ms": 5.331709, "guesses": ["sener", "sende", "sejre", "senge", "seere", "genre", "rense", "sene", "senere"], "lang": "da", "flagged": true}], "id": "synth_da_297", "flags": [], "lang": "", "check_ms": 0.000666}
+{"spans": [{"correction": "stifte", "ms": 5.134958, "guesses": ["stifte"], "lang": "da", "flagged": true}], "id": "synth_da_298", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "gange", "ms": 6.80725, "guesses": ["gange", "gauge", "galge", "gage"], "lang": "da", "flagged": true}], "id": "synth_da_299", "flags": [], "lang": "", "check_ms": 0.000208}
+{"spans": [{"correction": "efternavn", "ms": 9.684292, "guesses": ["efternavn"], "lang": "da", "flagged": true}], "id": "synth_da_300", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "regningen", "ms": 10.806042, "guesses": ["regningen"], "lang": "da", "flagged": true}], "id": "synth_da_301", "flags": [], "lang": "", "check_ms": 0.000708}
+{"spans": [{"correction": "strandskader", "ms": 18.741208, "guesses": ["strandskader"], "lang": "da", "flagged": true}], "id": "synth_da_302", "flags": [], "lang": "", "check_ms": 0.000416}
+{"spans": [{"correction": "lillebror", "ms": 13.258125, "guesses": ["lillebror"], "lang": "da", "flagged": true}], "id": "synth_da_303", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "historie", "ms": 9.399417, "guesses": ["historie", "histore"], "lang": "da", "flagged": true}], "id": "synth_da_304", "flags": [], "lang": "", "check_ms": 0.000459}
+{"spans": [{"correction": "", "ms": 5.170542, "guesses": ["cirka"], "lang": "da", "flagged": true}], "id": "synth_da_305", "flags": [], "lang": "", "check_ms": 0.000459}
+{"spans": [{"correction": "bukser", "ms": 7.231334, "guesses": ["bukser"], "lang": "da", "flagged": true}], "id": "synth_da_306", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "", "ms": 7.254083, "guesses": ["lovet"], "lang": "da", "flagged": true}], "id": "synth_da_307", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "", "ms": 13.296542, "guesses": ["spøgelser"], "lang": "da", "flagged": true}], "id": "synth_da_308", "flags": [], "lang": "", "check_ms": 0.000458}
+{"spans": [{"correction": "slanger", "ms": 6.974625, "guesses": ["slanger", "slagger", "slager"], "lang": "da", "flagged": true}], "id": "synth_da_309", "flags": [], "lang": "", "check_ms": 0.000417}
+{"spans": [{"correction": "begyndt", "ms": 7.936709, "guesses": ["begyndt"], "lang": "da", "flagged": true}], "id": "synth_da_310", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "sengen", "ms": 8.086541, "guesses": ["sengen"], "lang": "da", "flagged": true}], "id": "synth_da_311", "flags": [], "lang": "", "check_ms": 0.000583}
+{"spans": [{"correction": "treogtyve", "ms": 12.940208, "guesses": ["treogtyve"], "lang": "da", "flagged": true}], "id": "synth_da_312", "flags": [], "lang": "", "check_ms": 0.000583}
+{"spans": [{"correction": "efternavn", "ms": 13.627083, "guesses": ["efternavn"], "lang": "da", "flagged": true}], "id": "synth_da_313", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "", "ms": 0.341958, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_314", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "været", "ms": 6.892, "guesses": ["været"], "lang": "da", "flagged": true}], "id": "synth_da_315", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "æble", "ms": 5.612708, "guesses": ["æble", "ædel", "ækel", "æsel", "bel"], "lang": "da", "flagged": true}], "id": "synth_da_316", "flags": [], "lang": "", "check_ms": 0.000541}
+{"spans": [{"correction": "solgt", "ms": 5.808083, "guesses": ["solgt"], "lang": "da", "flagged": true}], "id": "synth_da_317", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "ikke", "ms": 4.41775, "guesses": ["ikke"], "lang": "da", "flagged": true}], "id": "synth_da_318", "flags": [], "lang": "", "check_ms": 0.000291}
+{"spans": [{"correction": "ønsker", "ms": 6.212792, "guesses": ["ønsker", "ønskes", "ønsket", "ønskeø", "ønske", "ønskede"], "lang": "da", "flagged": true}], "id": "synth_da_319", "flags": [], "lang": "", "check_ms": 0.000667}
+{"spans": [{"correction": "høje", "ms": 7.080375, "guesses": ["høje"], "lang": "da", "flagged": true}], "id": "synth_da_320", "flags": [], "lang": "", "check_ms": 0.000208}
+{"spans": [{"correction": "regne", "ms": 5.696084, "guesses": ["regne"], "lang": "da", "flagged": true}], "id": "synth_da_321", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "", "ms": 0.177167, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_322", "flags": [], "lang": "", "check_ms": 0.000417}
+{"spans": [{"correction": "meget", "ms": 4.884083, "guesses": ["meget", "meldt"], "lang": "da", "flagged": true}], "id": "synth_da_323", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "", "ms": 6.91075, "guesses": ["hjelm", "hjem"], "lang": "da", "flagged": true}], "id": "synth_da_324", "flags": [], "lang": "", "check_ms": 0.000334}
+{"spans": [{"correction": "skrev", "ms": 4.418, "guesses": ["skrev", "skriv"], "lang": "da", "flagged": true}], "id": "synth_da_325", "flags": [], "lang": "", "check_ms": 0.000208}
+{"spans": [{"correction": "hænge", "ms": 7.29325, "guesses": ["hænge"], "lang": "da", "flagged": true}], "id": "synth_da_326", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "hjulpet", "ms": 5.186167, "guesses": ["hjulpet"], "lang": "da", "flagged": true}], "id": "synth_da_327", "flags": [], "lang": "", "check_ms": 0.000209}
+{"spans": [{"correction": "gøre", "ms": 5.895791, "guesses": ["gøre"], "lang": "da", "flagged": true}], "id": "synth_da_328", "flags": [], "lang": "", "check_ms": 0.000459}
+{"spans": [{"correction": "hammere", "ms": 9.73975, "guesses": ["hammere", "hammer", "Hammer"], "lang": "da", "flagged": true}], "id": "synth_da_329", "flags": [], "lang": "", "check_ms": 0.000333}
+{"spans": [{"correction": "hive", "ms": 5.024708, "guesses": ["hvid", "hive", "hivs", "hild", "hind", "hird", "hid", "hiv", "hævd"], "lang": "da", "flagged": true}], "id": "synth_da_330", "flags": [], "lang": "", "check_ms": 0.000792}
+{"spans": [{"correction": "", "ms": 5.870458, "guesses": ["anser", "anger", "anker", "aner", "Anker"], "lang": "da", "flagged": true}], "id": "synth_da_331", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 0.274667, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_332", "flags": [], "lang": "", "check_ms": 0.000792}
+{"spans": [{"correction": "sagde", "ms": 5.498583, "guesses": ["sagde"], "lang": "da", "flagged": true}], "id": "synth_da_333", "flags": [], "lang": "", "check_ms": 4.1e-05}
+{"spans": [{"correction": "mejning", "ms": 5.921417, "guesses": ["mejning", "mening"], "lang": "da", "flagged": true}], "id": "synth_da_334", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "egen", "ms": 5.29575, "guesses": ["egen", "eger", "eges", "eget", "ege"], "lang": "da", "flagged": true}], "id": "synth_da_335", "flags": [], "lang": "", "check_ms": 0.000875}
+{"spans": [{"correction": "hvad", "ms": 4.884375, "guesses": ["hvad", "head", "fad", "had"], "lang": "da", "flagged": true}], "id": "synth_da_336", "flags": [], "lang": "", "check_ms": 0.000417}
+{"spans": [{"correction": "", "ms": 0.473833, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_337", "flags": [], "lang": "", "check_ms": 0.000459}
+{"spans": [{"correction": "grader", "ms": 7.328708, "guesses": ["grader", "gryder", "grøder", "græder"], "lang": "da", "flagged": true}], "id": "synth_da_338", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "sikkert", "ms": 9.8825, "guesses": ["sikkert"], "lang": "da", "flagged": true}], "id": "synth_da_339", "flags": [], "lang": "", "check_ms": 0.000584}
+{"spans": [{"correction": "gnæk", "ms": 6.4435, "guesses": ["bænk", "gnæk", "blæk", "knæk", "bæk"], "lang": "da", "flagged": true}], "id": "synth_da_340", "flags": [], "lang": "", "check_ms": 0.000708}
+{"spans": [{"correction": "", "ms": 11.278417, "guesses": ["allierede", "allerede", "Allierede"], "lang": "da", "flagged": true}], "id": "synth_da_341", "flags": [], "lang": "", "check_ms": 0.000333}
+{"spans": [{"correction": "niøje", "ms": 4.980667, "guesses": ["niøje", "nøje"], "lang": "da", "flagged": true}], "id": "synth_da_342", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "hotellet", "ms": 10.497541, "guesses": ["hotellet"], "lang": "da", "flagged": true}], "id": "synth_da_343", "flags": [], "lang": "", "check_ms": 0.000542}
+{"spans": [{"correction": "måske", "ms": 6.340833, "guesses": ["måske", "måses", "måse"], "lang": "da", "flagged": true}], "id": "synth_da_344", "flags": [], "lang": "", "check_ms": 0.00125}
+{"spans": [{"correction": "", "ms": 7.046166, "guesses": ["fødevarer"], "lang": "da", "flagged": true}], "id": "synth_da_345", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "nullitet", "ms": 7.434375, "guesses": ["nullitet"], "lang": "da", "flagged": true}], "id": "synth_da_346", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "bliver", "ms": 5.246333, "guesses": ["bliver"], "lang": "da", "flagged": true}], "id": "synth_da_347", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "søger", "ms": 7.222625, "guesses": ["søger"], "lang": "da", "flagged": true}], "id": "synth_da_348", "flags": [], "lang": "", "check_ms": 0.000167}
+{"spans": [{"correction": "striden", "ms": 6.114875, "guesses": ["striden", "standen", "stunden", "stranden"], "lang": "da", "flagged": true}], "id": "synth_da_349", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "komme", "ms": 6.791166, "guesses": ["komme"], "lang": "da", "flagged": true}], "id": "synth_da_350", "flags": [], "lang": "", "check_ms": 0.000584}
+{"spans": [{"correction": "mødte", "ms": 5.569125, "guesses": ["mødte"], "lang": "da", "flagged": true}], "id": "synth_da_351", "flags": [], "lang": "", "check_ms": 0.000708}
+{"spans": [{"correction": "pusten", "ms": 5.323167, "guesses": ["pusten"], "lang": "da", "flagged": true}], "id": "synth_da_352", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "", "ms": 0.30175, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_353", "flags": [], "lang": "", "check_ms": 0.000709}
+{"spans": [{"correction": "dagen", "ms": 6.255292, "guesses": ["dagen", "dogen", "dugen"], "lang": "da", "flagged": true}], "id": "synth_da_354", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "arvende", "ms": 7.518917, "guesses": ["arvende", "arbejde", "arvede"], "lang": "da", "flagged": true}], "id": "synth_da_355", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "", "ms": 16.957417, "guesses": ["redelige"], "lang": "da", "flagged": true}], "id": "synth_da_356", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "mine", "ms": 6.430541, "guesses": ["mine", "míne"], "lang": "da", "flagged": true}], "id": "synth_da_357", "flags": [], "lang": "", "check_ms": 0.000708}
+{"spans": [{"correction": "ikke", "ms": 4.849, "guesses": ["ikke"], "lang": "da", "flagged": true}], "id": "synth_da_358", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "", "ms": 7.101334, "guesses": ["rette", "rettede"], "lang": "da", "flagged": true}], "id": "synth_da_359", "flags": [], "lang": "", "check_ms": 0.000625}
+{"spans": [{"correction": "længe", "ms": 5.01525, "guesses": ["længe"], "lang": "da", "flagged": true}], "id": "synth_da_360", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "kør", "ms": 6.089916, "guesses": ["kør", "køb", "kød", "køl", "køn", "køs", "kat", "kit", "skøt", "købt", "kønt", "kørt"], "lang": "da", "flagged": true}], "id": "synth_da_361", "flags": [], "lang": "", "check_ms": 0.000334}
+{"spans": [{"correction": "lysere", "ms": 6.609833, "guesses": ["lysere"], "lang": "da", "flagged": true}], "id": "synth_da_362", "flags": [], "lang": "", "check_ms": 0.000875}
+{"spans": [{"correction": "lifte", "ms": 10.116917, "guesses": ["lifte", "linde", "lide"], "lang": "da", "flagged": true}], "id": "synth_da_363", "flags": [], "lang": "", "check_ms": 0.000542}
+{"spans": [{"correction": "bagefter", "ms": 6.314417, "guesses": ["bagefter"], "lang": "da", "flagged": true}], "id": "synth_da_364", "flags": [], "lang": "", "check_ms": 0.001416}
+{"spans": [{"correction": "aften", "ms": 7.47925, "guesses": ["aften", "aftes"], "lang": "da", "flagged": true}], "id": "synth_da_365", "flags": [], "lang": "", "check_ms": 0.000833}
+{"spans": [{"correction": "bånde", "ms": 5.692458, "guesses": ["bånde", "ånde", "åbne", "åbnede"], "lang": "da", "flagged": true}], "id": "synth_da_366", "flags": [], "lang": "", "check_ms": 0.000584}
+{"spans": [{"correction": "ligge", "ms": 5.028041, "guesses": ["ligge", "liger", "ligger"], "lang": "da", "flagged": true}], "id": "synth_da_367", "flags": [], "lang": "", "check_ms": 0.000541}
+{"spans": [{"correction": "brug", "ms": 3.914625, "guesses": ["brug", "bug"], "lang": "da", "flagged": true}], "id": "synth_da_368", "flags": [], "lang": "", "check_ms": 0.000875}
+{"spans": [{"correction": "", "ms": 12.397208, "guesses": ["måneder"], "lang": "da", "flagged": true}], "id": "synth_da_369", "flags": [], "lang": "", "check_ms": 0.001292}
+{"spans": [{"correction": "ønsker", "ms": 6.618208, "guesses": ["ønsker", "øsnnsker"], "lang": "da", "flagged": true}], "id": "synth_da_370", "flags": [], "lang": "", "check_ms": 0.000542}
+{"spans": [{"correction": "hviie", "ms": 5.507417, "guesses": ["hviie", "hvids", "hvils", "hvins", "hvis"], "lang": "da", "flagged": true}], "id": "synth_da_371", "flags": [], "lang": "", "check_ms": 0.000542}
+{"spans": [{"correction": "natten", "ms": 6.216708, "guesses": ["natten", "netten", "nitten", "nytten"], "lang": "da", "flagged": true}], "id": "synth_da_372", "flags": [], "lang": "", "check_ms": 0.000667}
+{"spans": [{"correction": "beslutter", "ms": 12.264166, "guesses": ["beslutter", "besluttes", "beslutten", "besluttet", "beslutte", "besluttede"], "lang": "da", "flagged": true}], "id": "synth_da_373", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "heller", "ms": 5.548666, "guesses": ["heller", "helmer", "relæer", "heler", "Helmer"], "lang": "da", "flagged": true}], "id": "synth_da_374", "flags": [], "lang": "", "check_ms": 0.000625}
+{"spans": [{"correction": "", "ms": 0.380417, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_375", "flags": [], "lang": "", "check_ms": 0.000333}
+{"spans": [{"correction": "niece", "ms": 4.618416, "guesses": ["niece", "nice", "Nice"], "lang": "da", "flagged": true}], "id": "synth_da_376", "flags": [], "lang": "", "check_ms": 8.4e-05}
+{"spans": [{"correction": "føde", "ms": 4.767208, "guesses": ["føde", "født", "fodr", "før", "fød", "føder"], "lang": "da", "flagged": true}], "id": "synth_da_377", "flags": [], "lang": "", "check_ms": 0.000375}
+{"spans": [{"correction": "fisk", "ms": 5.105625, "guesses": ["fisk"], "lang": "da", "flagged": true}], "id": "synth_da_378", "flags": [], "lang": "", "check_ms": 0.0005}
+{"spans": [{"correction": "", "ms": 10.418458, "guesses": ["ordbøger"], "lang": "da", "flagged": true}], "id": "synth_da_379", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "hev", "ms": 5.452459, "guesses": ["hev", "hvo", "hee", "hue", "ave", "øve", "have", "hive", "hove", "hved", "hvem", "hver", "høve", "Ove"], "lang": "da", "flagged": true}], "id": "synth_da_380", "flags": [], "lang": "", "check_ms": 0.001}
+{"spans": [{"correction": "genkender", "ms": 13.537125, "guesses": ["genkender"], "lang": "da", "flagged": true}], "id": "synth_da_381", "flags": [], "lang": "", "check_ms": 0.000334}
+{"spans": [{"correction": "alle", "ms": 4.18675, "guesses": ["alle", "alen", "ales", "adel", "ale"], "lang": "da", "flagged": true}], "id": "synth_da_382", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "pludselig", "ms": 8.966292, "guesses": ["pludselig"], "lang": "da", "flagged": true}], "id": "synth_da_383", "flags": [], "lang": "", "check_ms": 0.000333}
+{"spans": [{"correction": "dagligstuen", "ms": 14.114083, "guesses": ["dagligstuen"], "lang": "da", "flagged": true}], "id": "synth_da_384", "flags": [], "lang": "", "check_ms": 0.000334}
+{"spans": [{"correction": "", "ms": 0.168541, "guesses": [], "lang": "da", "flagged": false}], "id": "synth_da_385", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "trodse", "ms": 4.899709, "guesses": ["troede", "trodse"], "lang": "da", "flagged": true}], "id": "synth_da_386", "flags": [], "lang": "", "check_ms": 4.2e-05}
+{"spans": [{"correction": "haver", "ms": 4.91925, "guesses": ["haver", "hiver", "hover", "hver", "hæver"], "lang": "da", "flagged": true}], "id": "synth_da_387", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 2.165458, "guesses": ["flik", "film", "folk", "fils", "filt", "fisk", "falk", "fylk", "pilk", "fik", "fil"], "lang": "da", "flagged": true}], "id": "synth_da_388", "flags": [], "lang": "", "check_ms": 4.2e-05}
+{"spans": [{"correction": "væde", "ms": 5.9235, "guesses": ["væde", "væge", "være", "væve", "væne"], "lang": "da", "flagged": true}], "id": "synth_da_389", "flags": [], "lang": "", "check_ms": 4.2e-05}
+{"spans": [{"correction": "synd", "ms": 4.825458, "guesses": ["synd", "stad", "sted", "stod", "stud", "sand", "send", "sind", "sund", "stød", "stand", "stund"], "lang": "da", "flagged": true}], "id": "synth_da_390", "flags": [], "lang": "", "check_ms": 0.000458}
+{"spans": [{"correction": "ikke", "ms": 4.38725, "guesses": ["kile", "ikke", "ikte", "igle", "ile", "vikle"], "lang": "da", "flagged": true}], "id": "synth_da_391", "flags": [], "lang": "", "check_ms": 0.000208}
+{"spans": [{"correction": "bånde", "ms": 5.896459, "guesses": ["bånde", "ånde", "åbne", "åbnede"], "lang": "da", "flagged": true}], "id": "synth_da_392", "flags": [], "lang": "", "check_ms": 8.3e-05}
+{"spans": [{"correction": "penge", "ms": 5.203542, "guesses": ["penge"], "lang": "da", "flagged": true}], "id": "synth_da_393", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "datter", "ms": 5.808583, "guesses": ["datter", "daytar", "dater"], "lang": "da", "flagged": true}], "id": "synth_da_394", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "vidste", "ms": 4.79825, "guesses": ["vidste"], "lang": "da", "flagged": true}], "id": "synth_da_395", "flags": [], "lang": "", "check_ms": 0.000292}
+{"spans": [{"correction": "målte", "ms": 5.353417, "guesses": ["målte", "målt", "måltid"], "lang": "da", "flagged": true}], "id": "synth_da_396", "flags": [], "lang": "", "check_ms": 0.00025}
+{"spans": [{"correction": "bedstefar", "ms": 10.400875, "guesses": ["bedstefar"], "lang": "da", "flagged": true}], "id": "synth_da_397", "flags": [], "lang": "", "check_ms": 0.000125}
+{"spans": [{"correction": "", "ms": 8.461625, "guesses": ["fortalte"], "lang": "da", "flagged": true}], "id": "synth_da_398", "flags": [], "lang": "", "check_ms": 0.000291}
+{"spans": [{"correction": "holder", "ms": 4.956292, "guesses": ["holder"], "lang": "da", "flagged": true}], "id": "synth_da_399", "flags": [], "lang": "", "check_ms": 0.000209}

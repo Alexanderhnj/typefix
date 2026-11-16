@@ -1,0 +1,194 @@
+/* ---------- Words and underlines (the app's look) ---------- */
+.tw-unit { white-space: pre-wrap; }
+.tw {
+  position: relative;
+  display: inline-block;
+  vertical-align: bottom;
+  white-space: pre;
+  border-radius: 0.22em;
+}
+.tw.moving { transition: width 0.5s cubic-bezier(0.3, 1.25, 0.4, 1); }
+.tw-meas { position: absolute; left: 0; top: 0; visibility: hidden; white-space: pre; pointer-events: none; }
+.tw-flow { white-space: pre; }
+.tw-zw { display: inline-block; width: 0; }
+.tw-txt { position: absolute; left: 0; top: 0; white-space: pre; will-change: transform, filter, opacity; }
+.tw::before {
+  content: '';
+  position: absolute;
+  inset: -0.02em -0.14em;
+  border-radius: 0.24em;
+  background: transparent;
+  transition: background-color 0.25s;
+}
+.tw.hot.tw-typo::before { background: rgb(255 59 48 / 0.13); }
+.tw.hot.tw-suspect::before { background: rgb(255 149 0 / 0.14); }
+.tw.hot.tw-grammar::before { background: rgb(242 178 0 / 0.16); }
+.tw.hot.tw-fixed::before { background: var(--accent-soft); }
+
+.ul { position: absolute; left: 0; right: 0; pointer-events: none; }
+.ul-wave {
+  bottom: -0.2em;
+  height: 0.26em;
+  min-height: 3px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4' viewBox='0 0 8 4'%3E%3Cpath d='M0 2.6 Q2 0.4 4 2.2 T8 2' fill='none' stroke='%23ff3b30' stroke-width='1.25' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 50% / auto 100%;
+  opacity: 0.9;
+}
+.ul-wave.grammar {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4' viewBox='0 0 8 4'%3E%3Cpath d='M0 2.6 Q2 0.4 4 2.2 T8 2' fill='none' stroke='%23eaa800' stroke-width='1.25' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.ul-dots {
+  bottom: -0.2em;
+  height: 0.16em;
+  min-height: 2.5px;
+  background: radial-gradient(circle at 50% 50%, var(--suspect) 46%, transparent 52%) repeat-x 0 50% / 0.2em 100%;
+  background-size: max(4px, 0.22em) 100%;
+}
+.ul-fix-wrap { position: absolute; inset: 0; pointer-events: none; }
+.ul-glow { position: absolute; inset: -0.02em -0.14em; border-radius: 0.24em; background: var(--accent-soft); }
+.ul-line {
+  bottom: -0.12em;
+  height: max(2px, 0.09em);
+  border-radius: 9px;
+  background: var(--accent);
+  transform-origin: left center;
+}
+
+.tcaret {
+  display: inline-block;
+  width: max(2px, 0.07em);
+  height: 1.05em;
+  margin-left: 1px;
+  margin-right: -3px;
+  vertical-align: -0.16em;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: tf-blink 1.05s steps(1) infinite;
+}
+.tcaret.off { visibility: hidden; }
+@keyframes tf-blink { 50% { opacity: 0; } }
+
+/* ---------- The app's glass cards ---------- */
+.tf-card {
+  position: absolute;
+  z-index: 20;
+  min-width: 220px;
+  padding: 10px 12px 8px;
+  border-radius: 18px;
+  background: rgb(246 246 248 / 0.78);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  backdrop-filter: blur(22px) saturate(1.8);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.9),
+    0 0 0 0.5px rgb(0 0 0 / 0.12),
+    0 12px 30px -8px rgb(0 0 0 / 0.22),
+    0 2px 6px rgb(0 0 0 / 0.06);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #1d1d1f;
+  white-space: nowrap;
+}
+.tf-card svg { width: 13px; height: 13px; stroke-width: 2; }
+.tf-card-head { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 500; color: rgb(0 0 0 / 0.5); }
+.tf-card-head .sp { flex: 1; min-width: 14px; }
+.tf-card-head .acc { color: var(--accent); }
+.tf-card-word { position: relative; color: rgb(0 0 0 / 0.5); font-size: 12px; }
+.tf-card-word::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='3' viewBox='0 0 6 3'%3E%3Cpath d='M0 2 Q1.5 0.3 3 1.6 T6 1.5' fill='none' stroke='%23ff3b30' stroke-width='1' /%3E%3C/svg%3E") repeat-x; }
+.tf-card-word.suspect::after { background: radial-gradient(circle, var(--suspect) 45%, transparent 55%) repeat-x 0 0 / 4px 3px; }
+.tf-card-word.grammar::after { filter: hue-rotate(45deg) saturate(1.4); }
+.tf-chips { display: flex; gap: 6px; margin-top: 10px; }
+.tf-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 0.06);
+  font-size: 15px;
+  font-weight: 500;
+  color: #1d1d1f;
+}
+.tf-chip.first {
+  background: linear-gradient(180deg, #7470ff, #5d58f5);
+  color: #fff;
+  font-weight: 650;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 3px 8px -2px rgb(102 97 255 / 0.55);
+}
+.tf-card-foot {
+  display: flex;
+  gap: 16px;
+  margin-top: 9px;
+  padding: 8px 4px 2px;
+  border-top: 0.5px solid rgb(0 0 0 / 0.1);
+  font-size: 12.5px;
+  color: rgb(0 0 0 / 0.5);
+}
+.tf-card-foot span { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px; margin: -2px -4px; border-radius: 6px; transition: background-color 0.15s, color 0.15s; }
+.tf-card-foot span.pressed { background: rgb(0 0 0 / 0.07); color: #1d1d1f; }
+.tf-fixrow { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15px; }
+.tf-fixrow s { color: rgb(0 0 0 / 0.45); text-decoration-color: rgb(255 59 48 / 0.7); }
+.tf-fixrow .arr { width: 11px; height: 11px; color: rgb(0 0 0 / 0.3); stroke-width: 2.6; }
+.tf-fixrow b { font-weight: 650; }
+
+.tf-cursor { position: absolute; left: 0; top: 0; z-index: 60; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3)); will-change: transform; pointer-events: none; }
+
+/* ---------- Windows ---------- */
+.tf-win {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.14), 0 22px 50px -18px rgb(30 20 80 / 0.35), 0 4px 12px -4px rgb(0 0 0 / 0.08);
+}
+.tf-win-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-bottom: 0.5px solid rgb(0 0 0 / 0.07);
+  background: rgb(250 250 252 / 0.9);
+}
+.tf-win-bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.12); }
+.tf-win-bar i:nth-child(2) { background: #febc2e; }
+.tf-win-bar i:nth-child(3) { background: #28c840; }
+.tf-win-bar .ttl { position: absolute; left: 0; right: 0; text-align: center; font-size: 11.5px; font-weight: 600; color: rgb(0 0 0 / 0.55); pointer-events: none; }
+
+.tf-stage { position: absolute; inset: 0; overflow: hidden; }
+
+/* The soft colour field from the app's onboarding window. */
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #eef0ff;
+  isolation: isolate;
+}
+.aurora i {
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.8;
+  will-change: transform;
+}
+.aurora i:nth-child(1) { left: -18%; top: -26%; background: #8f9bff; animation: au-a 18s ease-in-out infinite alternate; }
+.aurora i:nth-child(2) { right: -20%; top: -12%; background: #c6a8ff; animation: au-b 22s ease-in-out infinite alternate; }
+.aurora i:nth-child(3) { left: 18%; bottom: -40%; background: #ffc0b3; animation: au-c 20s ease-in-out infinite alternate; }
+.aurora i:nth-child(4) { right: -10%; bottom: -30%; background: #f5a3d2; opacity: 0.6; animation: au-a 24s ease-in-out infinite alternate-reverse; }
+.aurora i:nth-child(5) { left: -14%; bottom: -10%; background: #9fdcf5; opacity: 0.55; animation: au-b 26s ease-in-out infinite alternate-reverse; }
+@keyframes au-a { to { transform: translate(14%, 10%) scale(1.12); } }
+@keyframes au-b { to { transform: translate(-12%, 14%) scale(0.92); } }
+@keyframes au-c { to { transform: translate(10%, -14%) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .aurora i { animation: none; } }
+
+/* Liquid-glass panel for stages */
+.glass {
+  background: rgb(255 255 255 / 0.55);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.8), 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 16px 40px -16px rgb(40 30 120 / 0.3);
+}

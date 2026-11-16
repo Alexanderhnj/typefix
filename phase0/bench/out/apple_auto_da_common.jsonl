@@ -1,0 +1,57 @@
+{"lang": "da", "spans": [{"flagged": false, "lang": "da", "ms": 0.000208, "correction": "", "guesses": []}], "id": "da_common_0", "flags": [], "check_ms": 2.356666}
+{"flags": [], "id": "da_common_1", "lang": "da", "spans": [{"flagged": false, "guesses": [], "lang": "da", "ms": 4.2e-05, "correction": ""}], "check_ms": 1.107875}
+{"id": "da_common_2", "check_ms": 1.828709, "lang": "da", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "da", "ms": 4.1e-05, "guesses": []}]}
+{"id": "da_common_3", "check_ms": 0.61375, "lang": "da", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "da", "ms": 4.1e-05, "guesses": []}]}
+{"id": "da_common_4", "check_ms": 33.371583, "lang": "da", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "da", "ms": 0.000166, "guesses": []}]}
+{"id": "da_common_5", "check_ms": 5.449417, "lang": "sv", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "sv", "ms": 8.3e-05, "guesses": []}]}
+{"id": "da_common_6", "check_ms": 2.726083, "lang": "da", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "da", "ms": 0.000166, "guesses": []}]}
+{"id": "da_common_7", "check_ms": 1.59825, "lang": "da", "flags": [[7, 18]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 20.665458, "guesses": ["selvfølgelig"]}]}
+{"id": "da_common_8", "check_ms": 0.963625, "lang": "da", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "da", "ms": 4.2e-05, "guesses": []}]}
+{"id": "da_common_9", "check_ms": 4.960167, "lang": "da", "flags": [[7, 17]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 15.989708, "guesses": ["efterhånden"]}]}
+{"id": "da_common_10", "check_ms": 0.751875, "lang": "da", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "da", "ms": 0.000209, "guesses": []}]}
+{"id": "da_common_11", "check_ms": 0.732208, "lang": "da", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "da", "ms": 0, "guesses": []}]}
+{"id": "da_common_12", "check_ms": 1.745167, "lang": "da", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "da", "ms": 0.000166, "guesses": []}]}
+{"id": "da_common_13", "check_ms": 2.840583, "lang": "da", "flags": [[12, 21]], "spans": [{"flagged": true, "correction": "parallelle", "lang": "da", "ms": 3.785125, "guesses": ["parallelle"]}]}
+{"id": "da_common_14", "check_ms": 6.366583, "lang": "da", "flags": [[0, 11]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 18.184916, "guesses": ["Konkurrencen"]}]}
+{"id": "da_common_15", "check_ms": 0.950208, "lang": "da", "flags": [[4, 16]], "spans": [{"flagged": true, "correction": "kommunikation", "lang": "da", "ms": 17.039375, "guesses": ["kommunikation"]}]}
+{"id": "da_common_16", "check_ms": 2.050375, "lang": "da", "flags": [[13, 24]], "spans": [{"flagged": true, "correction": "professionel", "lang": "da", "ms": 15.838334, "guesses": ["professionel"]}]}
+{"id": "da_common_17", "check_ms": 0.777, "lang": "da", "flags": [[16, 24]], "spans": [{"flagged": true, "correction": "adresse", "lang": "da", "ms": 4.309333, "guesses": ["adresse", "addresser"]}]}
+{"id": "da_common_18", "check_ms": 54.472875, "lang": "da", "flags": [[20, 26]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 4.451042, "guesses": ["succes's"]}]}
+{"id": "da_common_19", "check_ms": 0.641625, "lang": "da", "flags": [[6, 17]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 15.397834, "guesses": ["interreseret", "interesseret"]}]}
+{"id": "da_common_20", "check_ms": 1.214292, "lang": "da", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "da", "ms": 0.000125, "guesses": []}]}
+{"id": "da_common_21", "check_ms": 19.625458, "lang": "da", "flags": [[12, 21]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 9.374875, "guesses": ["nødvendigt"]}]}
+{"id": "da_common_22", "check_ms": 1.451708, "lang": "da", "flags": [[18, 29]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 15.286125, "guesses": ["fantastisk"]}]}
+{"id": "da_common_23", "check_ms": 0.486709, "lang": "da", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "da", "ms": 0.000167, "guesses": []}]}
+{"id": "da_common_24", "check_ms": 3.415333, "lang": "da", "flags": [[23, 32]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 11.559208, "guesses": ["beslutning"]}]}
+{"id": "da_common_25", "check_ms": 17.078584, "lang": "da", "flags": [[8, 15]], "spans": [{"flagged": true, "correction": "virkelig", "lang": "da", "ms": 7.989042, "guesses": ["virkelig", "virkligt"]}]}
+{"id": "da_common_26", "check_ms": 8.25475, "lang": "da", "flags": [[0, 8]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 8.242, "guesses": ["Undskyld", "Undskyldt"]}]}
+{"id": "da_common_27", "check_ms": 1.291792, "lang": "da", "flags": [[0, 7]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 5.291625, "guesses": ["Uskyld", "Undskyld"]}]}
+{"id": "da_common_28", "check_ms": 2.18975, "lang": "da", "flags": [[10, 18]], "spans": [{"flagged": true, "correction": "tidliges", "lang": "da", "ms": 7.805708, "guesses": ["tidliges", "tidlige", "tidligere"]}]}
+{"id": "da_common_29", "check_ms": 1.021625, "lang": "da", "flags": [[18, 26]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 8.127375, "guesses": ["ansøgning"]}]}
+{"id": "da_common_30", "check_ms": 0.987666, "lang": "da", "flags": [[18, 28]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 13.658458, "guesses": ["information", "infomations"]}]}
+{"id": "da_common_31", "check_ms": 10.289916, "lang": "da", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "da", "ms": 4.1e-05, "guesses": []}]}
+{"id": "da_common_32", "check_ms": 1.298708, "lang": "da", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "da", "ms": 4.2e-05, "guesses": []}]}
+{"id": "da_common_33", "check_ms": 0.546042, "lang": "da", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "da", "ms": 4.2e-05, "guesses": []}]}
+{"id": "da_common_34", "check_ms": 0.412708, "lang": "da", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "da", "ms": 4.2e-05, "guesses": []}]}
+{"id": "da_common_35", "check_ms": 14.561459, "lang": "da", "flags": [[9, 16]], "spans": [{"flagged": true, "correction": "arbejde", "lang": "da", "ms": 6.015791, "guesses": ["arbejde"]}]}
+{"id": "da_common_36", "check_ms": 5.429625, "lang": "da", "flags": [[8, 15]], "spans": [{"flagged": true, "correction": "allerede", "lang": "da", "ms": 2.864375, "guesses": ["allerede", "agerede", "lerede"]}]}
+{"id": "da_common_37", "check_ms": 0.684667, "lang": "da", "flags": [[4, 10]], "spans": [{"flagged": true, "correction": "værste", "lang": "da", "ms": 4.74675, "guesses": ["værste", "kærets", "kærte", "kæreste"]}]}
+{"id": "da_common_38", "check_ms": 0.326375, "lang": "da", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "da", "ms": 4.2e-05, "guesses": []}]}
+{"id": "da_common_39", "check_ms": 0.609083, "lang": "da", "flags": [[7, 12]], "spans": [{"flagged": true, "correction": "nemlig", "lang": "da", "ms": 3.455834, "guesses": ["nemlig"]}]}
+{"id": "da_common_40", "check_ms": 1.043375, "lang": "da", "flags": [[11, 20]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 11.362875, "guesses": ["mærkeligt"]}]}
+{"id": "da_common_41", "check_ms": 1.702541, "lang": "da", "flags": [[6, 12]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 4.289875, "guesses": []}]}
+{"id": "da_common_42", "check_ms": 9.316458, "lang": "da", "flags": [[13, 21]], "spans": [{"flagged": true, "correction": "garagen", "lang": "da", "ms": 7.484833, "guesses": ["garagen"]}]}
+{"id": "da_common_43", "check_ms": 2.001625, "lang": "da", "flags": [[23, 32]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 12.262416, "guesses": ["restaurant"]}]}
+{"id": "da_common_44", "check_ms": 1.236958, "lang": "da", "flags": [[17, 26]], "spans": [{"flagged": true, "correction": "diskussion", "lang": "da", "ms": 3.269208, "guesses": ["diskussion"]}]}
+{"id": "da_common_45", "check_ms": 11.772792, "lang": "da", "flags": [[11, 21]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 3.610083, "guesses": ["disktutere", "diskutere"]}]}
+{"id": "da_common_46", "check_ms": 0.831417, "lang": "da", "flags": [[0, 11]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 18.6965, "guesses": ["Kvaliteten"]}]}
+{"id": "da_common_47", "check_ms": 13.559334, "lang": "da", "flags": [[10, 20]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 15.091584, "guesses": ["personlig"]}]}
+{"id": "da_common_48", "check_ms": 0.871209, "lang": "da", "flags": [[15, 23]], "spans": [{"flagged": true, "correction": "eksempel", "lang": "da", "ms": 9.127125, "guesses": ["eksempel"]}]}
+{"id": "da_common_49", "check_ms": 1.052583, "lang": "da", "flags": [[15, 24]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 10.500459, "guesses": ["chokolade"]}]}
+{"id": "da_common_50", "check_ms": 0.895375, "lang": "da", "flags": [[22, 28]], "spans": [{"flagged": true, "correction": "cykel", "lang": "da", "ms": 4.240792, "guesses": ["cykel"]}]}
+{"id": "da_common_52", "check_ms": 1.117958, "lang": "da", "flags": [[23, 29]], "spans": [{"flagged": true, "correction": "løsning", "lang": "da", "ms": 4.6865, "guesses": ["løsning"]}]}
+{"id": "da_common_53", "check_ms": 0.876291, "lang": "da", "flags": [[28, 32]], "spans": [{"flagged": true, "correction": "går", "lang": "da", "ms": 3.62175, "guesses": ["går"]}]}
+{"id": "da_common_54", "check_ms": 0.453542, "lang": "da", "flags": [[21, 26]], "spans": [{"flagged": true, "correction": "sende", "lang": "da", "ms": 4.206208, "guesses": ["sener", "sende", "sejre", "senge", "seere", "genre", "rense", "sene", "senere"]}]}
+{"id": "da_common_55", "check_ms": 0.89675, "lang": "da", "flags": [[18, 29]], "spans": [{"flagged": true, "correction": "adgangskode", "lang": "da", "ms": 16.262042, "guesses": ["adgangskode"]}]}
+{"id": "da_common_58", "check_ms": 0.936625, "lang": "da", "flags": [[14, 25]], "spans": [{"flagged": true, "correction": "", "lang": "da", "ms": 16.036958, "guesses": ["bexejsteret", "begejstret"]}]}
+{"id": "da_common_59", "check_ms": 0.593417, "lang": "da", "flags": [], "spans": [{"flagged": false, "correction": "", "lang": "da", "ms": 0.000125, "guesses": []}]}

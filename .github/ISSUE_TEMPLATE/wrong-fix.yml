@@ -1,0 +1,41 @@
+name: Wrong fix or missed typo
+description: Typefix fixed a word wrongly, suggested the wrong word, or missed a typo.
+labels: ["accuracy"]
+body:
+  - type: textarea
+    id: sentence
+    attributes:
+      label: The sentence
+      description: As close to what you typed as you are happy to share. Change names and anything private.
+      placeholder: I wnat to go home now.
+    validations:
+      required: true
+  - type: input
+    id: word
+    attributes:
+      label: The word, and what you meant
+      placeholder: wnat -> want
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What Typefix did
+      options:
+        - Nothing (missed it)
+        - Red underline, but the right word was not first
+        - Fixed it automatically to the wrong word
+        - Changed a word that was right
+        - Underlined a word that was right
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App you typed in
+      placeholder: Mail, Slack, Notes...
+  - type: input
+    id: version
+    attributes:
+      label: Typefix version, and whether the AI model was installed
+      placeholder: 0.1.0, model installed

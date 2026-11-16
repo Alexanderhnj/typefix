@@ -1,0 +1,56 @@
+name: Release
+
+# Push a tag like v0.2.0 to build the app and publish it as a GitHub Release.
+# The build is signed ad hoc (no Apple Developer ID yet), so users open it with right-click > Open the first time.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to build and release, e.g. v0.2.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+      - name: Build Typefix.app
+        working-directory: app
+        run: |
+          VERSION="${TAG#v}"
+          xcodebuild -project Typefix.xcodeproj -scheme Typefix -configuration Release \
+            -destination 'platform=macOS,arch=arm64' -derivedDataPath "$RUNNER_TEMP/build" \
+            -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            build
+      - name: Package
+        run: |
+          APP="$RUNNER_TEMP/build/Build/Products/Release/Typefix.app"
+          codesign --verify --deep "$APP"
+          mkdir -p dist
+          ditto -c -k --keepParent "$APP" dist/Typefix.zip
+          hdiutil create -volname Typefix -srcfolder "$APP" -ov -format UDZO dist/Typefix.dmg
+          (cd dist && shasum -a 256 Typefix.zip Typefix.dmg > SHA256SUMS.txt)
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES=$(cat <<'MD'
+          **Install:** download `Typefix.zip`, unzip it and move Typefix to Applications. The build is not signed by
+          Apple yet, so the first time, right-click Typefix and choose **Open**. Then allow it under
+          System Settings > Privacy & Security > Accessibility. For the best fixes, download the AI model (about 335 MB) in Settings.
+          MD
+          )
+          gh release create "$TAG" dist/Typefix.zip dist/Typefix.dmg dist/SHA256SUMS.txt \
+            --title "Typefix ${TAG#v}" --notes "$NOTES" --generate-notes --verify-tag

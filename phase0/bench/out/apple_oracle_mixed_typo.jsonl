@@ -1,0 +1,42 @@
+{"spans": [{"guesses": ["definitely", "defiantly"], "lang": "en", "ms": 14.748916, "flagged": true, "correction": "definitely"}], "check_ms": 0.001959, "flags": [], "id": "mixed_typo_0", "lang": ""}
+{"lang": "", "id": "mixed_typo_1", "flags": [], "spans": [{"guesses": ["latest", "fastest", "vastest"], "ms": 19.504542, "lang": "en", "flagged": true, "correction": "latest"}], "check_ms": 0.000709}
+{"check_ms": 0.000208, "spans": [{"guesses": ["realistic"], "correction": "realistic", "lang": "en", "ms": 9.079208, "flagged": true}], "lang": "", "id": "mixed_typo_2", "flags": []}
+{"check_ms": 8.3e-05, "spans": [{"guesses": ["real", "really", "reply", "relay", "realm", "reals", "realz", "ready", "redly", "mealy", "sealy", "rely", "realty", "Healy"], "correction": "really", "lang": "en", "ms": 10.248208, "flagged": true}], "lang": "", "id": "mixed_typo_3", "flags": []}
+{"check_ms": 0.000292, "spans": [{"guesses": ["quick"], "correction": "quick", "lang": "en", "ms": 9.230834, "flagged": true}], "lang": "", "id": "mixed_typo_4", "flags": []}
+{"check_ms": 4.2e-05, "spans": [{"guesses": ["invitationen"], "correction": "", "lang": "da", "ms": 17.24275, "flagged": true}], "lang": "", "id": "mixed_typo_5", "flags": []}
+{"check_ms": 0.000333, "spans": [{"guesses": ["fakturaen"], "correction": "", "lang": "da", "ms": 9.835833, "flagged": true}], "lang": "", "id": "mixed_typo_6", "flags": []}
+{"check_ms": 0.00025, "spans": [{"guesses": ["arbejdet"], "correction": "arbejdet", "lang": "da", "ms": 6.634041, "flagged": true}], "lang": "", "id": "mixed_typo_7", "flags": []}
+{"check_ms": 0.000167, "spans": [{"guesses": ["because"], "correction": "because", "lang": "en", "ms": 3.483959, "flagged": true}], "lang": "", "id": "mixed_typo_8", "flags": []}
+{"check_ms": 8.4e-05, "spans": [{"guesses": ["positiv"], "correction": "positiv", "lang": "da", "ms": 10.718625, "flagged": true}], "lang": "", "id": "mixed_typo_9", "flags": []}
+{"check_ms": 0.000125, "spans": [{"guesses": ["calendar"], "correction": "calendar", "lang": "en", "ms": 8.871667, "flagged": true}], "lang": "", "id": "mixed_typo_10", "flags": []}
+{"check_ms": 8.3e-05, "spans": [{"guesses": ["fejle", "fejls", "fejl"], "correction": "fejle", "lang": "da", "ms": 5.1445, "flagged": true}], "lang": "", "id": "mixed_typo_11", "flags": []}
+{"check_ms": 0.000125, "spans": [{"guesses": ["together", "tigehter"], "correction": "together", "lang": "en", "ms": 15.131666, "flagged": true}], "lang": "", "id": "mixed_typo_12", "flags": []}
+{"check_ms": 0.000166, "spans": [{"guesses": ["Hvorfår", "Hvornår"], "correction": "", "lang": "da", "ms": 7.073708, "flagged": true}], "lang": "", "id": "mixed_typo_13", "flags": []}
+{"check_ms": 0.000208, "spans": [{"guesses": ["alligevel", "ligevel"], "correction": "alligevel", "lang": "da", "ms": 5.585208, "flagged": true}], "lang": "", "id": "mixed_typo_14", "flags": []}
+{"check_ms": 4.2e-05, "spans": [{"guesses": ["budgettet", "budgetret"], "correction": "budgettet", "lang": "da", "ms": 9.856125, "flagged": true}], "lang": "", "id": "mixed_typo_15", "flags": []}
+{"check_ms": 0.000125, "spans": [{"guesses": ["weekenden"], "correction": "", "lang": "da", "ms": 9.078625, "flagged": true}], "lang": "", "id": "mixed_typo_16", "flags": []}
+{"check_ms": 8.4e-05, "spans": [{"guesses": ["restauranten"], "correction": "restauranten", "lang": "da", "ms": 22.567375, "flagged": true}], "lang": "", "id": "mixed_typo_17", "flags": []}
+{"check_ms": 0.000167, "spans": [{"guesses": ["dokument", "dokumentet"], "correction": "dokument", "lang": "da", "ms": 12.167041, "flagged": true}], "lang": "", "id": "mixed_typo_18", "flags": []}
+{"check_ms": 8.3e-05, "spans": [{"guesses": ["beslutning"], "correction": "", "lang": "da", "ms": 10.027791, "flagged": true}], "lang": "", "id": "mixed_typo_19", "flags": []}
+{"check_ms": 0.000208, "spans": [{"guesses": ["honestly"], "correction": "honestly", "lang": "en", "ms": 11.011208, "flagged": true}], "lang": "", "id": "mixed_typo_20", "flags": []}
+{"check_ms": 8.3e-05, "spans": [{"guesses": ["anywhere", "any were", "any-were"], "correction": "anywhere", "lang": "en", "ms": 19.758042, "flagged": true}], "lang": "", "id": "mixed_typo_21", "flags": []}
+{"check_ms": 0.000583, "spans": [{"guesses": ["basically"], "correction": "basically", "lang": "en", "ms": 10.548125, "flagged": true}], "lang": "", "id": "mixed_typo_22", "flags": []}
+{"check_ms": 8.3e-05, "spans": [{"guesses": ["tomorrow"], "correction": "tomorrow", "lang": "en", "ms": 12.277542, "flagged": true}], "lang": "", "id": "mixed_typo_23", "flags": []}
+{"check_ms": 4.2e-05, "spans": [{"guesses": ["timeline"], "correction": "timeline", "lang": "en", "ms": 6.592209, "flagged": true}], "lang": "", "id": "mixed_typo_24", "flags": []}
+{"check_ms": 0.000125, "spans": [{"guesses": [], "correction": "", "lang": "da", "ms": 0.277792, "flagged": false}], "lang": "", "id": "mixed_typo_25", "flags": []}
+{"check_ms": 4.2e-05, "spans": [{"guesses": ["forklare", "forkarle", "forkalke", "forkamre"], "correction": "", "lang": "da", "ms": 8.612541, "flagged": true}], "lang": "", "id": "mixed_typo_26", "flags": []}
+{"check_ms": 8.3e-05, "spans": [{"guesses": ["kvarte", "kvarts", "kartl", "kvart", "kvartal"], "correction": "kvarte", "lang": "da", "ms": 11.577917, "flagged": true}], "lang": "", "id": "mixed_typo_27", "flags": []}
+{"check_ms": 0.000125, "spans": [{"guesses": ["weird", "wired", "wield"], "correction": "weird", "lang": "en", "ms": 13.076583, "flagged": true}], "lang": "", "id": "mixed_typo_28", "flags": []}
+{"check_ms": 0.000417, "spans": [{"guesses": ["reminder"], "correction": "reminder", "lang": "en", "ms": 10.237125, "flagged": true}], "lang": "", "id": "mixed_typo_29", "flags": []}
+{"check_ms": 8.3e-05, "spans": [{"guesses": ["appreciate"], "correction": "appreciate", "lang": "en", "ms": 11.69475, "flagged": true}], "lang": "", "id": "mixed_typo_30", "flags": []}
+{"check_ms": 4.2e-05, "spans": [{"guesses": ["tidlig"], "correction": "tidlig", "lang": "da", "ms": 6.157917, "flagged": true}], "lang": "", "id": "mixed_typo_31", "flags": []}
+{"check_ms": 8.3e-05, "spans": [{"guesses": ["disappointing"], "correction": "disappointing", "lang": "en", "ms": 15.17575, "flagged": true}], "lang": "", "id": "mixed_typo_32", "flags": []}
+{"check_ms": 8.4e-05, "spans": [{"guesses": ["later"], "correction": "later", "lang": "en", "ms": 5.681167, "flagged": true}], "lang": "", "id": "mixed_typo_33", "flags": []}
+{"check_ms": 8.3e-05, "spans": [{"guesses": ["opdaterer", "opdatere"], "correction": "", "lang": "da", "ms": 9.054834, "flagged": true}], "lang": "", "id": "mixed_typo_34", "flags": []}
+{"check_ms": 8.3e-05, "spans": [{"guesses": ["ansvaret"], "correction": "", "lang": "da", "ms": 9.617291, "flagged": true}], "lang": "", "id": "mixed_typo_35", "flags": []}
+{"check_ms": 4.1e-05, "spans": [{"guesses": ["glad", "glia", "Glad", "glade", "Alda", "Elda"], "correction": "glad", "lang": "en", "ms": 20.408333, "flagged": true}], "lang": "", "id": "mixed_typo_36", "flags": []}
+{"check_ms": 0.000375, "spans": [{"guesses": ["database", "datable"], "correction": "database", "lang": "en", "ms": 15.731708, "flagged": true}], "lang": "", "id": "mixed_typo_37", "flags": []}
+{"check_ms": 0.00025, "spans": [{"guesses": ["Selvfølgelig"], "correction": "", "lang": "da", "ms": 16.673375, "flagged": true}], "lang": "", "id": "mixed_typo_38", "flags": []}
+{"check_ms": 0.000291, "spans": [{"guesses": ["økonomien"], "correction": "", "lang": "da", "ms": 12.808583, "flagged": true}], "lang": "", "id": "mixed_typo_39", "flags": []}
+{"check_ms": 8.3e-05, "spans": [{"guesses": ["important"], "correction": "important", "lang": "en", "ms": 5.765791, "flagged": true}], "lang": "", "id": "mixed_typo_40", "flags": []}
+{"check_ms": 8.4e-05, "spans": [{"guesses": ["work", "woke", "wok", "woks"], "correction": "work", "lang": "en", "ms": 15.609125, "flagged": true}], "lang": "", "id": "mixed_typo_41", "flags": []}

@@ -1,0 +1,4 @@
+module CHunspell {
+    header "hunspell.h"
+    export *
+}

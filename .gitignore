@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Phase 0 data and model weights (large, re-downloadable)
+phase0/data/
+phase0/models/
+phase0/baseline/apple_spell
+
+# App model weights (the app downloads them from Hugging Face at runtime)
+app/Resources/Model/**/*.safetensors
+app/Resources/Model/**/tokenizer.json
+
+# Xcode / SwiftPM
+xcuserdata/
+DerivedData/
+.build/
+*.xcuserstate
+
+# Website (also covered by website/.gitignore)
+node_modules/
+dist/
+.astro/
+

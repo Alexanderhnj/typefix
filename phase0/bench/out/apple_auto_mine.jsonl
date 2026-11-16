@@ -1,0 +1,27 @@
+{"lang": "en", "check_ms": 14.017583, "spans": [{"flagged": true, "lang": "en", "guesses": ["definitely", "defiantly"], "correction": "definitely", "ms": 66.082833}], "flags": [[2, 12]], "id": "mine_0"}
+{"spans": [{"correction": "defiantly", "lang": "en", "flagged": true, "guesses": ["defiantly", "definably"], "ms": 56.4615}], "check_ms": 1.004583, "id": "mine_1", "flags": [[8, 17]], "lang": "en"}
+{"id": "mine_2", "flags": [[10, 19]], "check_ms": 2.009667, "spans": [{"ms": 11.26575, "flagged": true, "lang": "en", "guesses": ["definitely"], "correction": "definitely"}], "lang": "en"}
+{"id": "mine_3", "flags": [[4, 13]], "check_ms": 2.932167, "spans": [{"ms": 12.41575, "flagged": true, "lang": "en", "guesses": ["definitely"], "correction": "definitely"}], "lang": "en"}
+{"id": "mine_4", "flags": [[7, 17]], "check_ms": 3.924917, "spans": [{"ms": 11.374958, "flagged": true, "lang": "en", "guesses": ["definitely"], "correction": "definitely"}], "lang": "en"}
+{"id": "mine_5", "flags": [[10, 20]], "check_ms": 2.914208, "spans": [{"ms": 4.856916, "flagged": true, "lang": "en", "guesses": ["necessary"], "correction": "necessary"}], "lang": "en"}
+{"id": "mine_6", "flags": [[13, 21]], "check_ms": 1.067833, "spans": [{"ms": 4.808333, "flagged": true, "lang": "en", "guesses": ["necessary"], "correction": "necessary"}], "lang": "en"}
+{"id": "mine_7", "flags": [[21, 30]], "check_ms": 0.761291, "spans": [{"ms": 4.85825, "flagged": true, "lang": "en", "guesses": ["necessary"], "correction": "necessary"}], "lang": "en"}
+{"id": "mine_8", "flags": [[16, 25]], "check_ms": 2.201375, "spans": [{"ms": 16.67025, "flagged": true, "lang": "en", "guesses": ["necessary"], "correction": ""}], "lang": "en"}
+{"id": "mine_9", "flags": [[13, 22]], "check_ms": 0.928666, "spans": [{"ms": 10.487833, "flagged": true, "lang": "en", "guesses": ["necessary"], "correction": "necessary"}], "lang": "en"}
+{"id": "mine_10", "flags": [[6, 16]], "check_ms": 3.031167, "spans": [{"ms": 9.216333, "flagged": true, "lang": "en", "guesses": ["anniversary"], "correction": "anniversary"}], "lang": "en"}
+{"id": "mine_11", "flags": [[12, 23]], "check_ms": 3.004708, "spans": [{"ms": 11.481333, "flagged": true, "lang": "en", "guesses": ["anniversary"], "correction": "anniversary"}], "lang": "en"}
+{"id": "mine_12", "flags": [[26, 36]], "check_ms": 0.62525, "spans": [{"ms": 8.631083, "flagged": true, "lang": "en", "guesses": ["anniversary"], "correction": "anniversary"}], "lang": "en"}
+{"id": "mine_13", "flags": [[16, 26]], "check_ms": 0.472958, "spans": [{"ms": 9.657209, "flagged": true, "lang": "en", "guesses": ["anniversary"], "correction": "anniversary"}], "lang": "en"}
+{"id": "mine_14", "flags": [[8, 18]], "check_ms": 22.862875, "spans": [{"ms": 20.704167, "flagged": true, "lang": "da", "guesses": [], "correction": ""}], "lang": "da"}
+{"id": "mine_15", "flags": [[12, 22]], "check_ms": 8.890042, "spans": [{"ms": 7.357625, "flagged": true, "lang": "da", "guesses": [], "correction": ""}], "lang": "da"}
+{"id": "mine_16", "flags": [[16, 26]], "check_ms": 21.566875, "spans": [{"ms": 31.693708, "flagged": true, "lang": "da", "guesses": [], "correction": ""}], "lang": "da"}
+{"id": "mine_17", "flags": [[8, 12]], "check_ms": 0.64825, "spans": [{"ms": 10.562958, "flagged": true, "lang": "en", "guesses": ["the", "thee"], "correction": "the"}], "lang": "en"}
+{"id": "mine_18", "flags": [[14, 19]], "check_ms": 1.078416, "spans": [{"ms": 23.0505, "flagged": true, "lang": "en", "guesses": ["typos", "typo", "typo's"], "correction": "typo"}], "lang": "en"}
+{"id": "mine_19", "flags": [[2, 7]], "check_ms": 0.92125, "spans": [{"ms": 5.704375, "flagged": true, "lang": "en", "guesses": ["really", "ready", "reply", "real", "relay", "realm", "reals", "realz", "redly", "mealy", "sealy", "rely", "realty", "Healy"], "correction": "really"}], "lang": "en"}
+{"id": "mine_20", "flags": [[16, 19]], "check_ms": 0.447375, "spans": [{"ms": 10.08075, "flagged": true, "lang": "en", "guesses": ["the", "ten", "tea", "tech", "feh", "yeh", "ted", "tee", "tel", "tex", "tbh", "heh", "keh", "meh", "het"], "correction": "the"}], "lang": "en"}
+{"id": "mine_21", "flags": [[16, 23]], "check_ms": 0.443458, "spans": [{"ms": 3.572667, "flagged": true, "lang": "en", "guesses": ["tomorrow"], "correction": "tomorrow"}], "lang": "en"}
+{"id": "mine_22", "flags": [[16, 20]], "check_ms": 0.50075, "spans": [{"ms": 10.621792, "flagged": true, "lang": "en", "guesses": ["help", "hep", "shlep"], "correction": "help"}], "lang": "en"}
+{"id": "mine_23", "flags": [[28, 37]], "check_ms": 0.491709, "spans": [{"ms": 31.05225, "flagged": true, "lang": "en", "guesses": ["questions", "question's"], "correction": "questions"}], "lang": "en"}
+{"id": "mine_25", "flags": [[16, 21]], "check_ms": 5.74725, "spans": [{"ms": 14.417708, "flagged": true, "lang": "da", "guesses": ["sener", "sende", "sejre", "senge", "seere", "genre", "rense", "sene", "senere"], "correction": "sende"}], "lang": "da"}
+{"id": "mine_27", "flags": [[22, 33]], "check_ms": 4.0895, "spans": [{"ms": 17.338625, "flagged": true, "lang": "da", "guesses": ["eftermiddag"], "correction": "eftermiddag"}], "lang": "da"}
+{"id": "mine_29", "flags": [], "check_ms": 2.339959, "spans": [{"ms": 0.000125, "flagged": false, "lang": "da", "guesses": [], "correction": ""}], "lang": "da"}

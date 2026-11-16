@@ -1,0 +1,17 @@
+qwen3_06b en_user 42
+qwen3_06b mine 26
+qwen3_06b da_common 57
+qwen3_06b mixed_typo 41
+qwen3_06b synth_en 400
+qwen3_06b synth_da 400
+qwen3_06b wiki_en 3639
+qwen3_06b synth_en_holdout 500
+qwen3_06b synth_da_holdout 498
+qwen3_06b correct_en 38
+qwen3_06b correct_da 15
+qwen3_06b correct_mixed 0
+qwen3_06b correct_en_dev 13
+qwen3_06b correct_da_dev 7
+qwen3_06b correct_en_holdout 34
+qwen3_06b correct_da_holdout 11
+{"tag": "qwen3_06b", "spec": "mlx:models/qwen3-0.6b-base-4bit", "load_s": 2.00662195822224, "rss_model_mb": 646.135808, "rss_peak_mb": 744.6528, "mlx_peak_mb": 1068.677976, "bpc_da": 2.826148625004395, "bpc_en": 1.6051573815062823, "ms_left_p50": 35.2438329719007, "ms_left_p95": 64.41183295100927, "ms_left_mean": 38.02348782825503, "ms_right3_p50": 48.76462509855628, "ms_right3_p95": 64.86379215493798, "ms_right3_mean": 49.298077787958825, "ms_full_p50": 55.22391712293029, "ms_full_p95": 79.02487507089972, "ms_full_mean": 55.1602441015028}

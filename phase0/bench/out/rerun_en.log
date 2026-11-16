@@ -1,0 +1,36 @@
+en_user auto 42
+en_user oracle 42
+engine loaded in 0.6s, lexicon 208102 words
+en_user: 42 rows in 0.1s
+mine: 27 rows in 0.1s
+da_common: 57 rows in 0.2s
+mixed_typo: 42 rows in 0.1s
+synth_en: 400 rows in 1.4s
+synth_da: 400 rows in 2.2s
+wiki_en: 3667 rows in 14.5s
+synth_en_holdout: 500 rows in 1.4s
+synth_da_holdout: 500 rows in 1.6s
+correct_en: 1000 rows in 0.1s
+correct_da: 1000 rows in 0.1s
+correct_mixed: 44 rows in 0.0s
+correct_en_dev: 500 rows in 0.1s
+correct_da_dev: 500 rows in 0.0s
+correct_en_holdout: 1500 rows in 0.1s
+correct_da_holdout: 1500 rows in 0.1s
+qwen3_06b en_user 41
+qwen3_06b mine 26
+qwen3_06b da_common 57
+qwen3_06b mixed_typo 41
+qwen3_06b synth_en 400
+qwen3_06b synth_da 400
+qwen3_06b wiki_en 3639
+qwen3_06b synth_en_holdout 500
+qwen3_06b synth_da_holdout 498
+qwen3_06b correct_en 38
+qwen3_06b correct_da 16
+qwen3_06b correct_mixed 0
+qwen3_06b correct_en_dev 13
+qwen3_06b correct_da_dev 7
+qwen3_06b correct_en_holdout 34
+qwen3_06b correct_da_holdout 12
+{"tag": "qwen3_06b", "spec": "mlx:models/qwen3-0.6b-base-4bit", "load_s": 2.0666195838712156, "rss_model_mb": 644.21888, "rss_peak_mb": 744.964096, "mlx_peak_mb": 1052.115852, "bpc_da": 2.826148625004395, "bpc_en": 1.6051573815062823, "ms_left_p50": 36.12341731786728, "ms_left_p95": 65.7326658256352, "ms_left_mean": 38.4693578307249, "ms_right3_p50": 48.95962495356798, "ms_right3_p95": 65.8025830052793, "ms_right3_mean": 49.37420764502515, "ms_full_p50": 55.27220806106925, "ms_full_p95": 85.1168748922646, "ms_full_mean": 55.42293431857029}

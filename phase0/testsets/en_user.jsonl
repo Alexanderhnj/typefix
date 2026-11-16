@@ -1,0 +1,42 @@
+{"id": "en_user_0", "set": "en_user", "lang": "en", "text": "I hafe to leave a bit early today.", "start": 2, "end": 6, "typo": "hafe", "gold": "have", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_1", "set": "en_user", "lang": "en", "text": "We hafe a meeting at three.", "start": 3, "end": 7, "typo": "hafe", "gold": "have", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_2", "set": "en_user", "lang": "en", "text": "It will eb fine, don't worry.", "start": 8, "end": 10, "typo": "eb", "gold": "be", "split": "test", "typo_is_valid_word": true}
+{"id": "en_user_3", "set": "en_user", "lang": "en", "text": "Can you eb there by six?", "start": 8, "end": 10, "typo": "eb", "gold": "be", "split": "test", "typo_is_valid_word": true}
+{"id": "en_user_4", "set": "en_user", "lang": "en", "text": "Whic one do you prefer?", "start": 0, "end": 4, "typo": "Whic", "gold": "which", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_5", "set": "en_user", "lang": "en", "text": "I am not sure whic file you mean.", "start": 14, "end": 18, "typo": "whic", "gold": "which", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_6", "set": "en_user", "lang": "en", "text": "That makes no sence to me.", "start": 14, "end": 19, "typo": "sence", "gold": "sense", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_7", "set": "en_user", "lang": "en", "text": "It would make sence to wait a week.", "start": 14, "end": 19, "typo": "sence", "gold": "sense", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_8", "set": "en_user", "lang": "en", "text": "I wnat to go home now.", "start": 2, "end": 6, "typo": "wnat", "gold": "want", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_9", "set": "en_user", "lang": "en", "text": "Do you knwo where it is?", "start": 7, "end": 11, "typo": "knwo", "gold": "know", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_10", "set": "en_user", "lang": "en", "text": "I tihnk it works now.", "start": 2, "end": 7, "typo": "tihnk", "gold": "think", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_11", "set": "en_user", "lang": "en", "text": "Waht do you think about it?", "start": 0, "end": 4, "typo": "Waht", "gold": "what", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_12", "set": "en_user", "lang": "en", "text": "Hwo was the trip?", "start": 0, "end": 3, "typo": "Hwo", "gold": "how", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_13", "set": "en_user", "lang": "en", "text": "I jsut sent you the file.", "start": 2, "end": 6, "typo": "jsut", "gold": "just", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_14", "set": "en_user", "lang": "en", "text": "Thanks, I really apreciate it.", "start": 17, "end": 26, "typo": "apreciate", "gold": "appreciate", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_15", "set": "en_user", "lang": "en", "text": "I recieved your email this morning.", "start": 2, "end": 10, "typo": "recieved", "gold": "received", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_16", "set": "en_user", "lang": "en", "text": "I beleive we can do it.", "start": 2, "end": 9, "typo": "beleive", "gold": "believe", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_17", "set": "en_user", "lang": "en", "text": "It was a great experiance overall.", "start": 15, "end": 25, "typo": "experiance", "gold": "experience", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_18", "set": "en_user", "lang": "en", "text": "The resturant was completely full.", "start": 4, "end": 13, "typo": "resturant", "gold": "restaurant", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_19", "set": "en_user", "lang": "en", "text": "We need to finsih this today.", "start": 11, "end": 17, "typo": "finsih", "gold": "finish", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_20", "set": "en_user", "lang": "en", "text": "I'm goign to the gym later.", "start": 4, "end": 9, "typo": "goign", "gold": "going", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_21", "set": "en_user", "lang": "en", "text": "It happend yesterday after lunch.", "start": 3, "end": 10, "typo": "happend", "gold": "happened", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_22", "set": "en_user", "lang": "en", "text": "I am writting the report now.", "start": 5, "end": 13, "typo": "writting", "gold": "writing", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_23", "set": "en_user", "lang": "en", "text": "Can you shcedule a call for Monday?", "start": 8, "end": 16, "typo": "shcedule", "gold": "schedule", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_24", "set": "en_user", "lang": "en", "text": "That is so wierd.", "start": 11, "end": 16, "typo": "wierd", "gold": "weird", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_25", "set": "en_user", "lang": "en", "text": "Thats a really good idea.", "start": 0, "end": 5, "typo": "Thats", "gold": "that's", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_26", "set": "en_user", "lang": "en", "text": "I dont think that will work.", "start": 2, "end": 6, "typo": "dont", "gold": "don't", "split": "test", "typo_is_valid_word": true}
+{"id": "en_user_27", "set": "en_user", "lang": "en", "text": "It doesnt work on my phone.", "start": 3, "end": 9, "typo": "doesnt", "gold": "doesn't", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_28", "set": "en_user", "lang": "en", "text": "Im on my way now.", "start": 0, "end": 2, "typo": "Im", "gold": "I'm", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_29", "set": "en_user", "lang": "en", "text": "You were right, youre always right.", "start": 16, "end": 21, "typo": "youre", "gold": "you're", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_30", "set": "en_user", "lang": "en", "text": "I didnt see your message.", "start": 2, "end": 7, "typo": "didnt", "gold": "didn't", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_31", "set": "en_user", "lang": "en", "text": "I wantto go home now.", "start": 2, "end": 8, "typo": "wantto", "gold": "want to", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_32", "set": "en_user", "lang": "en", "text": "Let me know ifyou need anything.", "start": 12, "end": 17, "typo": "ifyou", "gold": "if you", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_33", "set": "en_user", "lang": "en", "text": "This is oneof the best ideas so far.", "start": 8, "end": 13, "typo": "oneof", "gold": "one of", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_34", "set": "en_user", "lang": "en", "text": "Thanks forthe quick reply.", "start": 7, "end": 13, "typo": "forthe", "gold": "for the", "split": "test", "typo_is_valid_word": true}
+{"id": "en_user_35", "set": "en_user", "lang": "en", "text": "I will sendit later today.", "start": 7, "end": 13, "typo": "sendit", "gold": "send it", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_36", "set": "en_user", "lang": "en", "text": "Can we talkabout it tomorrow?", "start": 7, "end": 16, "typo": "talkabout", "gold": "talk about", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_37", "set": "en_user", "lang": "en", "text": "See you inthe morning.", "start": 8, "end": 13, "typo": "inthe", "gold": "in the", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_38", "set": "en_user", "lang": "en", "text": "That was alot of work.", "start": 9, "end": 13, "typo": "alot", "gold": "a lot", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_39", "set": "en_user", "lang": "en", "text": "Please lookinto this when you can.", "start": 7, "end": 15, "typo": "lookinto", "gold": "look into", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_40", "set": "en_user", "lang": "en", "text": "I think we shouldbe fine.", "start": 11, "end": 19, "typo": "shouldbe", "gold": "should be", "split": "test", "typo_is_valid_word": false}
+{"id": "en_user_41", "set": "en_user", "lang": "en", "text": "Let me checkthe numbers first.", "start": 7, "end": 15, "typo": "checkthe", "gold": "check the", "split": "test", "typo_is_valid_word": true}
