@@ -1,27 +1,41 @@
-<p align="center"><img src="website/public/icon-256.png" width="96" height="96" alt="Typefix icon"></p>
-
-<h1 align="center">Typefix</h1>
-
-<p align="center"><b>Typos fix themselves.</b><br>
-A spell fixer for macOS that works in every app, runs entirely on your Mac, and is free and open source.</p>
-
 <p align="center">
-<a href="https://github.com/Alexanderhnj/typefix/releases/latest">Download</a> ·
-<a href="https://alexanderhnj.github.io/typefix/">Website</a> ·
-<a href="#how-it-works">How it works</a> ·
-<a href="CONTRIBUTING.md">Contribute</a>
+  <img src="docs/images/hero.png" alt="Typefix: typos fix themselves. A spell fixer for macOS that works in every app and runs entirely on your Mac." width="100%">
 </p>
 
----
+<p align="center">
+  <a href="https://github.com/Alexanderhnj/typefix/releases/latest"><img src="https://img.shields.io/badge/download-macOS%2014%2B-6661ff?logo=apple&logoColor=white" alt="Download for macOS 14 or later"></a>
+  <a href="https://github.com/Alexanderhnj/typefix/actions/workflows/test.yml"><img src="https://github.com/Alexanderhnj/typefix/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-34c759" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/Apple%20silicon-only-1d1d1f" alt="Apple silicon">
+  <img src="https://img.shields.io/badge/Swift-6.2-f05138?logo=swift&logoColor=white" alt="Swift 6.2">
+</p>
 
-Typefix sits in the menu bar and watches the text field you are typing in. When you finish a word, it checks it.
-A typo it is sure about is fixed on the spot, with a short blue line under the fix so you can take it back.
-A typo it is less sure about gets a red underline, and hovering it shows the best fixes.
-Real words in the wrong place ("their" for "there") get amber dots, and small grammar slips get a yellow line.
+<p align="center">
+  <b><a href="https://github.com/Alexanderhnj/typefix/releases/latest">Download</a></b> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#build-from-source">Build from source</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-It reads English and Danish, and sentences that mix the two. A small language model (Qwen3 0.6B, 4-bit, about
-335 MB) runs on your Mac to pick the right fix from the sentence around the word. Nothing you type leaves your
-Mac: no account, no server, no analytics.
+## What is Typefix?
+
+Typefix is a free spell fixer for the Mac. It lives in the menu bar and checks each word the moment you finish it,
+in whatever app you are typing in: Mail, Messages, Notes, Slack, your browser and more.
+Clear typos are fixed for you. Anything it is less sure about is underlined, so you stay in charge.
+
+<p align="center"><img src="docs/images/marks.png" alt="The four marks: a blue line under a word Typefix fixed, a red wavy line under a probable typo, amber dots under a real word in the wrong place, and a yellow line under a grammar slip." width="100%"></p>
+
+## Why you might like it
+
+- **Works in every app.** It reads the text field you are in through macOS Accessibility, so it is not tied to one editor.
+- **Private by design.** Everything runs on your Mac. No account, no server, no analytics. Nothing you type leaves your computer.
+- **Smart, not just a dictionary.** A small AI model on your Mac reads the sentence, so "I hafe a car" becomes "I have", not "I hate".
+- **English and Danish,** and sentences that mix the two. A Danish word in an English sentence is not called a typo.
+- **Leaves code alone.** Links, email addresses, `@handles`, `#tags`, file names, camelCase and code in backticks are skipped.
+- **Learns from you.** A fix you pick comes first next time. A fix you undo is never made automatically again. Words you keep using are learned.
+- **Easy to undo.** Point at a fixed word to undo it, or press <kbd>⌃⌥Z</kbd>.
+- **Keyboard shortcuts.** <kbd>⌃⌥F</kbd> fixes the underlined word nearest the cursor, <kbd>⌃⌥S</kbd> fixes the whole sentence you just typed.
+- **Free and open source,** under the MIT license.
 
 ## Install
 
@@ -35,9 +49,20 @@ Mac: no account, no server, no analytics.
    [`mlx-community/Qwen3-0.6B-Base-4bit`](https://huggingface.co/mlx-community/Qwen3-0.6B-Base-4bit), pinned to
    one revision and checked file by file). Without it, Typefix works with its dictionaries alone.
 
-Requires macOS 14 Sonoma or later on Apple silicon.
+Requires macOS 14 Sonoma or later on a Mac with Apple silicon (M1 or newer).
 
 ## How it works
+
+<p align="center"><img src="docs/images/how-it-works.png" alt="How it works in five steps: read the field, check each word, find possible fixes, pick the best fit with the on-device model, then fix it or ask you." width="100%"></p>
+
+In short: when you type a space or a full stop, Typefix reads the word you just finished, looks it up in the
+dictionaries, and if it is not a word, collects the words you most likely meant. A small language model running on
+your Mac (Qwen3 0.6B, 4-bit, about 335 MB) reads the sentence around it and picks the one that fits best. If the
+winner is clearly ahead, the word is fixed. If not, it is underlined and you choose.
+
+<details>
+<summary><b>The full pipeline, step by step</b></summary>
+<br>
 
 ```
  keystroke ─► TextMonitor ─► Checker ─────────────────────────────────────────► Coordinator ─► the field
@@ -80,16 +105,26 @@ dictionary, unless it looks like a typo. Only the words are kept, never the text
 **Grammar.** Fixed rules, not the model, handle repeated words ("the the"), "a" or "an", missing apostrophes,
 pronoun and verb agreement ("I has"), missing capitals, spaces before stops and missing spaces after them.
 
-### Accuracy
+</details>
 
-Measured with `typefix-bench` on held-out test sets that were never used for tuning:
+## Privacy
 
-| | Without the model | With the model |
+- Typefix reads only the text field you are typing in, and only to check it.
+- Checking happens on your Mac. Nothing is sent anywhere, and there are no analytics or crash reporters.
+- The only download is the optional AI model, from Hugging Face, checked against a fixed fingerprint.
+- What it learns (your picks and your own words) stays on your Mac, as words only, never the sentences around them.
+- You can turn Typefix off in any app, or pause it from the menu bar.
+
+## How good is it?
+
+Measured with `typefix-bench` on test sets that were never used for tuning:
+
+| | Dictionaries only | With the AI model |
 |---|---|---|
-| Near-miss typos, right fix first (`near_en` test, 1,541 typos) | 83% | 97% |
-| Fixed automatically, and how often that fix is right | 30% at 99.8% | 88.5% at 99.0% |
-| Danish near-miss typos, right fix first (`near_da` test, 1,497 typos) | | 65% |
-| Words changed in 1,500 correct English sentences | 0 | 0 |
+| Right fix suggested first (English, 1,541 typos) | 83% | **97%** |
+| Typos fixed automatically, and how often that fix is right | 30% at 99.8% | **88.5% at 99.0%** |
+| Right fix suggested first (Danish, 1,497 typos) | | 65% |
+| Words wrongly changed in 1,500 correct English sentences | 0 | **0** |
 | Model time per word (p50 / p95, M-series Mac) | | 39 / 55 ms |
 
 ## Build from source
@@ -124,7 +159,9 @@ The tests run the same `Checker` pipeline as the app, including accuracy floors 
 `phase0/testsets`. CI runs them on every pull request. Set `TYPEFIX_MODEL_TESTS=1` to include the test that needs
 the installed model. The app target and anything that needs Accessibility are not covered, so test those by hand.
 
-### Benchmarks
+<details>
+<summary><b>Benchmarks</b></summary>
+<br>
 
 `typefix-bench` measures the app's pipeline. Build it in Release, because debug timings mean nothing.
 
@@ -152,7 +189,9 @@ cd app/Packages/TypefixEngine && xcodebuild -scheme typefix-bench -configuration
 `--testsets` and `--model` point it at other folders. Tune only on `dev` rows: `near_user_en`, `en_user`,
 `correct_en` and every `*_holdout` set are held out to keep the numbers honest.
 
-## Repository layout
+</details>
+
+### Repository layout
 
 | Folder | What |
 |---|---|
@@ -161,7 +200,6 @@ cd app/Packages/TypefixEngine && xcodebuild -scheme typefix-bench -configuration
 | `app/Packages/TypefixEngine/Sources/typefix-bench/` | The benchmark tool |
 | `phase0/` | The Python harness that chose the approach and the model, and builds the test sets. See `phase0/README.md` |
 | `phase0/testsets/` | Test sets (JSONL), with dev and test splits |
-| `website/` | The website (Astro), deployed to GitHub Pages |
 
 ## Contributing
 

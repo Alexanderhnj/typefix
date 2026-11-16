@@ -1,0 +1,2 @@
+# Hunspell is compiled in unmodified; keep it out of the language stats.
+app/Packages/TypefixEngine/Sources/CHunspell/** linguist-vendored
