@@ -1,0 +1,38 @@
+// text as it is typed in a hurry: stops, capitals and plain misspellings. Read by eye with
+// `typefix-bench scenarios --lm phase0/testsets/typed.txt`; AUTO marks what auto mode would fix.
+this is a test. it should get a capital. and this too
+i think this is good ,but i am not sure .maybe it is
+hello,how are you doing today?i am fine
+it works well.not all the time but sometimes
+we went to the store ,and bought milk , eggs and bread .
+the meeting is on monday. also There is a lot to do
+thanks for the help.see you tomorrow
+i dont know what happend but it didnt work
+there is still alot of mispelled words wich dont get corected
+i hafe to eb there tomorow becuase it makes sence
+please sned me teh file whne you can
+this is realy importnat for the projcet
+i wanted to tell you taht the meetign is cancelled
+what do you think?is it good
+ok.thanks
+can you help me wiht this problme ,i cant figure it out
+hi tom\nthanks for the mail\nsee you on friday
+Hi Tom,\nthanks for the mail.
+she said it was fine.then she left
+I was there yesterday.It was nice
+wait , what ? no way !
+yes ,i can
+the thing is , it does not work .
+i saw it,and it was good
+well...i dont know
+so the price is 3.50 and the size is 10,5 cm
+see e.g. the docs, i.e. the readme
+There seems to be some isues with the cursor jumping back once a word has been fixed. not all the time but sometimes
+Also There is still a lot of words wich does not get corrected automaticaly, for example capital letters or just mispelled words
+there is a bug where if i mispell somthing and then go back a word will get duplicated for some reson
+I realy wnat this to wrok beter then it does now
+the frist thing i noticed was that it dosent alwyas fix the wrod
+its a litle bit anoying when the cursur jumps arround
+i woudl like to knwo if you cna fix it befor friday
+teh quick borwn fox jumsp over the lazy dog
+tomorow we shoudl definetly meet adn talk abuot the plan
