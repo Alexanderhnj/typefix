@@ -568,7 +568,14 @@ extension Coordinator {
                     if tried.count > 1 { self.autoTried[key] = (tried.count - 1, tried.last) } else { self.autoTried[key] = nil }
                 }
                 Log.debug("auto \(list.map { "\($0.word) -> \($0.suggestions.first ?? "")" }.joined(separator: ", ")): \(done.count)/\(list.count) \(ms) ms")
-                guard !placed.isEmpty else { self.monitor.refresh(after: 0.1); return }
+                guard !placed.isEmpty else {
+                    self.monitor.refresh(after: 0.1)
+                    // nothing else looks again while the user pauses, so look once the fix may be retried
+                    DispatchQueue.main.asyncAfter(deadline: .now() + Self.autoRetryAfter + 0.05) { [weak self] in
+                        self?.monitor.refresh(after: 0)
+                    }
+                    return
+                }
                 self.lastEdit = Date()  // our own keys reached the field
                 for ((f, fix, range), rect) in zip(placed, rects) {
                     // neither the typo (should the user bring it back with Undo) nor the fix is changed again here
