@@ -190,6 +190,12 @@ final class TextMonitor: @unchecked Sendable {
     /// The text changed: shift the underlines at once, re-read shortly.
     private func valueChanged() {
         if let el = focused, let count = AX.characterCount(el) {
+            // the field was emptied (a chat message was sent): what was known about the old text, such as
+            // which words were already fixed at which place, says nothing about the next one
+            if count == 0, let last = lastCount, last > 0 {
+                generation += 1
+                DispatchQueue.main.async { self.onReset?() }
+            }
             if let last = lastCount, last != count, let caret = AX.selection(el) {
                 let delta = count - last
                 lastSelection = caret

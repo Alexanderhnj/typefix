@@ -74,18 +74,36 @@ extension SpellEngine {
     public func sentenceStarts(in text: String, atTextStart: Bool) -> Set<Int> {
         let ns = text.replacingOccurrences(of: "\u{2019}", with: "'") as NSString
         let plain = Self.lines(with: Self.codeSigns, in: ns) + Self.lines(with: Self.addressSigns, in: ns)
+        let tokens = WordTokenizer.tokens(in: ns as String)
         var out: Set<Int> = []
-        for t in WordTokenizer.tokens(in: ns as String) where startsSentence(t.range.location, ns, atTextStart)
-            && !plain.contains(where: { NSLocationInRange(t.range.location, $0) }) {
+        for (n, t) in tokens.enumerated() {
+            guard let start = sentenceStart(t.range.location, ns, atTextStart),
+                  !plain.contains(where: { NSLocationInRange(t.range.location, $0) }) else { continue }
+            // a new line is only a new sentence when it reads like one: a list of single words is left alone
+            if start == .line, !Self.wordsFollow(n, tokens, ns) { continue }
             out.insert(t.range.location)
         }
         return out
     }
 
+    /// Two more words follow token `n` on its line.
+    static func wordsFollow(_ n: Int, _ tokens: [Token], _ ns: NSString) -> Bool {
+        let lineEnd = NSMaxRange(ns.lineRange(for: tokens[n].range))
+        return tokens[(n + 1)...].prefix(2).filter { $0.range.location < lineEnd }.count == 2
+    }
+
     private static let openers = Set("\"'“‘«([*-•".utf16)
     private static let closers = Set("\"'”’)]".utf16)
 
+    /// What makes a place the start of a sentence: the start of the text, a new paragraph, a new line, or an
+    /// end mark and a space before it.
+    enum SentenceStart { case text, paragraph, line, mark }
+
     func startsSentence(_ at: Int, _ ns: NSString, _ atTextStart: Bool) -> Bool {
+        sentenceStart(at, ns, atTextStart) != nil
+    }
+
+    func sentenceStart(_ at: Int, _ ns: NSString, _ atTextStart: Bool) -> SentenceStart? {
         var i = at - 1
         // quotes or a bullet just before the word, then spaces
         while i >= 0, Self.openers.contains(ns.character(at: i)) { i -= 1 }
@@ -95,15 +113,19 @@ extension SpellEngine {
             if u == "\n" || u == "\r" || u == "\u{2028}" || u == "\u{2029}" { newlines += 1 }
             i -= 1
         }
-        if i < 0 { return atTextStart }
-        if newlines >= 2 { return true }  // a new paragraph
-        guard sawSpace else { return false }
+        if i < 0 { return atTextStart ? .text : nil }
+        guard sawSpace else { return nil }
         // closing quotes or brackets after the end mark: "Done." Then
-        while i >= 0, Self.closers.contains(ns.character(at: i)) { i -= 1 }
-        guard i >= 0 else { return false }
-        let mark = ns.character(at: i)
-        if mark == 0x21 || mark == 0x3F { return true }  // ! ?
-        return mark == 0x2E && Self.periodEndsSentence(at: i, ns)
+        var m = i
+        while m >= 0, Self.closers.contains(ns.character(at: m)) { m -= 1 }
+        if m >= 0 {
+            let mark = ns.character(at: m)
+            if mark == 0x21 || mark == 0x3F { return .mark }  // ! ?
+            if mark == 0x2E && Self.periodEndsSentence(at: m, ns) { return .mark }
+        }
+        if newlines >= 2 { return .paragraph }
+        // "Hi Tom,\nthanks for the mail": people start a line the way they start a sentence
+        return newlines == 1 ? .line : nil
     }
 
     /// True when the period at `i` ends a sentence. After a number, an abbreviation, an initial or "..." it

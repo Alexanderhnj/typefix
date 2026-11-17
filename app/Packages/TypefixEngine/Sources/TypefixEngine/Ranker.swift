@@ -19,6 +19,8 @@ public struct Tuning: Sendable, Codable, Equatable {
     /// The lead a fix needs over the next best word (and over leaving the word as it is) to go in on its own.
     /// Tuned on the dev sets with `typefix-bench tune`: as precise as 2.0 was before, with more fixes.
     public var autoConfidence = 0.5, autoMargin = 1.5, autoMaxCost = 9.0
+    /// The lead a fix needs over a missing space that would also explain the word ("befor": "before" or "be for").
+    public var splitRivalLead = 3.0
     /// The lead a fix needs when it is more than one slip from what was typed ("tjhe" -> "the").
     public var autoMarginFar = 2.0
     /// Up to this cost a fix counts as one slip away.
@@ -111,8 +113,11 @@ public enum Ranker {
         if best.0.source == .split && best.0.commonPartFreq < SpellEngine.splitAutoFreq {
             auto = false  // missing space: auto only when one half is a very common word ("want to", not "coffee shop")
         }
-        // "agains", "adebatable": as likely a missing space ("a debatable") as a typo: the writer picks
-        if best.0.source != .split, issue.candidates.contains(where: { $0.source == .split && $0.commonPartFreq >= SpellEngine.splitAutoFreq }) {
+        // "agains", "adebatable": as likely a missing space ("a debatable") as a typo: the writer picks. A fix
+        // that reads far better than the split is not in doubt ("befor" -> "before", not "be for").
+        if best.0.source != .split,
+           let rival = ranked.first(where: { $0.0.source == .split && $0.0.commonPartFreq >= SpellEngine.splitAutoFreq }),
+           best.1 - rival.1 < t.splitRivalLead {
             auto = false
         }
         if best.0.source == .merge || (isAllUpper(issue.word) && issue.word.count <= 6) {

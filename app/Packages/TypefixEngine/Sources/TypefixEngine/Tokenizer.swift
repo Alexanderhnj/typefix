@@ -85,7 +85,9 @@ public enum WordTokenizer {
         for cut in cuts + [NSMaxRange(r)] {
             let piece = NSRange(location: start, length: cut - start)
             let text = ns.substring(with: piece)
-            if text.filter(\.isLetter).count < 2 || contractionTails.contains(text) { return [r] }
+            // "today?i am" holds two words too: "i" is the one word of one letter typed without thinking
+            let loneI = text.lowercased() == "i" && cut == NSMaxRange(r) && !out.isEmpty
+            if (text.filter(\.isLetter).count < 2 && !loneI) || contractionTails.contains(text) { return [r] }
             out.append(piece)
             start = cut + 1
         }
