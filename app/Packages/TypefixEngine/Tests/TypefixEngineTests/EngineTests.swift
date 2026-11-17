@@ -13,4 +13,12 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(EditCost.cost(typed: "teh", candidate: "the"), 0.55, accuracy: 1e-9)
         XCTAssertEqual(EditCost.cost(typed: "hafe", candidate: "have"), 0.5, accuracy: 1e-9)
     }
+
+    func testAMixUpInAnotherFormOfTheWord() {
+        XCTAssertTrue(SpellEngine.confusedForms("righting").contains("writing"))
+        XCTAssertTrue(SpellEngine.confusedForms("writing").contains("righting"))
+        XCTAssertTrue(SpellEngine.confusedForms("brakes").contains("breaks"))
+        XCTAssertTrue(SpellEngine.confusedForms("things").contains("thinks"))
+        XCTAssertTrue(SpellEngine.confusedForms("right").isEmpty)
+    }
 }

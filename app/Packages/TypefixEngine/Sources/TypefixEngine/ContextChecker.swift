@@ -96,6 +96,8 @@ extension SpellEngine {
             out.append(Alternative(word: c, cost: cost, freq: f, confusion: confusion))
         }
         for c in Self.confusions[lw] ?? [] { add(c, 0.5, confusion: true) }
+        // the same mix-up in another form of the word, when that form is a common word itself
+        for c in Self.confusedForms(lw) where freq(c) >= Self.contextMinFreq && validEN(c) { add(c, 0.5, confusion: true) }
         for c in Self.agreement[lw] ?? [] { add(c, 0.6) }
         for a in apostropheCandidates(lw) { add(a.word.lowercased(), Self.apostropheCost) }
         for c in symspell.lookup(lw, maxEdit: 1, limit: 40) { add(c, EditCost.cost(typed: lw, candidate: c)) }
@@ -116,6 +118,24 @@ extension SpellEngine {
         for s in ["s", "es", "d", "ed", "ing"] where w.hasSuffix(s) && w.count - s.count >= 2 {
             out.append(String(w.dropLast(s.count)))
             if s == "ing" { out.append(String(w.dropLast(3)) + "e") }
+        }
+        return out
+    }
+
+    /// A mix-up carried over to another form of the word: "righting" -> "writing", "brakes" -> "breaks".
+    /// Spellings only: the caller keeps the ones that are words.
+    static func confusedForms(_ w: String) -> [String] {
+        var out: [String] = []
+        for s in ["s", "es", "d", "ed", "ing"] where w.hasSuffix(s) && w.count - s.count >= 2 {
+            let stem = String(w.dropLast(s.count))
+            let dropsE = s != "s" && s != "d"  // "writing" is "write" without its e
+            for base in dropsE ? [stem, stem + "e"] : [stem] {
+                for other in confusionPairs.compactMap({ $0.0 == base ? $0.1 : $0.1 == base ? $0.0 : nil })
+                where !other.contains("'") {
+                    out.append(other + s)
+                    if dropsE && other.hasSuffix("e") { out.append(String(other.dropLast()) + s) }
+                }
+            }
         }
         return out
     }

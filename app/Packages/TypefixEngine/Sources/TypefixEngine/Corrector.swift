@@ -65,6 +65,10 @@ public final class Corrector: @unchecked Sendable {
         guard let scorer, text != issue.word, settledVerdict(for: issue, in: text) == nil else {
             return Ranker.verdict(issue, tuning: tuning, lm: nil, lmOriginal: nil, capitalisedMidSentence: capitalisedMid)
         }
+        // the other words of its sentence: what the model has to go on
+        let ns = text as NSString
+        let sentence = ns.substring(with: SpellEngine.sentenceRange(around: issue.range, in: ns))
+        let contextWords = WordTokenizer.tokens(in: sentence).filter { $0.kind == .word }.count - 1
         func ranked(_ count: Int) -> Verdict {
             var words = Ranker.lmShortlist(issue, tuning: tuning, count: count).map(\.word)
             let typedLower = issue.word.lowercased()
@@ -74,7 +78,7 @@ public final class Corrector: @unchecked Sendable {
             var d = Dictionary(zip(words, scores), uniquingKeysWith: { a, _ in a })
             let original = d.removeValue(forKey: typedLower)
             return Ranker.verdict(issue, tuning: tuning, lm: d, lmOriginal: original,
-                                  capitalisedMidSentence: capitalisedMid)
+                                  capitalisedMidSentence: capitalisedMid, contextWords: contextWords)
         }
         // nothing one slip away: likely two slips, where the right word is often 5th to 8th in the dictionary's
         // order (`typefix-bench candidates`), so the model reads more from the start
