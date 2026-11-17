@@ -314,12 +314,20 @@ final class Coordinator {
             var local = NSRange(location: spot.range.location - snap.offset, length: spot.range.length)
             guard local.location >= 0, NSMaxRange(local) <= text.length else { continue }
             if spot.changed {
-                // the place is one word: what was typed on after a space is new text, to be checked as usual
+                // the place holds as many words as the typed text had ("the the" is two): what was typed on after
+                // them is new text, to be checked as usual
                 let inside = text.substring(with: local) as NSString
-                let lead = inside.rangeOfCharacter(from: CharacterSet.whitespacesAndNewlines.inverted).location
+                let words = spot.original.split(whereSeparator: \.isWhitespace).count
+                var lead = inside.rangeOfCharacter(from: CharacterSet.whitespacesAndNewlines.inverted).location
+                var gap = NSRange(location: NSNotFound, length: 0)
+                for _ in 0..<max(1, words) where lead != NSNotFound && lead < inside.length {
+                    gap = inside.rangeOfCharacter(from: .whitespacesAndNewlines, options: [],
+                                                  range: NSRange(location: lead, length: inside.length - lead))
+                    guard gap.location != NSNotFound else { break }
+                    lead = inside.rangeOfCharacter(from: CharacterSet.whitespacesAndNewlines.inverted, options: [],
+                                                   range: NSRange(location: gap.location, length: inside.length - gap.location)).location
+                }
                 if lead != NSNotFound {
-                    let gap = inside.rangeOfCharacter(from: .whitespacesAndNewlines, options: [],
-                                                      range: NSRange(location: lead, length: inside.length - lead))
                     if gap.location != NSNotFound {
                         fixedSpots[i].range.length = gap.location
                         spot = fixedSpots[i]
