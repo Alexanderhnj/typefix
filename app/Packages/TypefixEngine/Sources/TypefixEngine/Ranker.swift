@@ -31,6 +31,10 @@ public struct Tuning: Sendable, Codable, Equatable {
     /// Words of up to `shortLength` letters have many close words ("hw": he, how, has): their fix needs this lead.
     /// `tune` on dev: 2.0 is as precise as 2.5 (99.8%) and makes 1.7 points more fixes.
     public var shortLength = 3, autoMarginShort = 2.0
+    /// The model's own lead (in log-probability) at which a one-slip fix goes in although the blended lead is
+    /// small. "Did thi actually fix": "the" is seven times as common as "this" and sounds like "thi", which eats
+    /// the lead of "this" in the blend, yet the model finds "this" several hundred times as likely there.
+    public var modelLead = 5.0
     /// When the model's top two are closer than `widenBelow`, it reads `widenTo` candidates instead of
     /// `lmCandidates`. Only close calls pay for the extra words.
     public var widenBelow = 1.0, widenTo = 8
@@ -133,7 +137,18 @@ public enum Ranker {
         if issue.word.first?.isUppercase == true { maxCost = min(maxCost, 0.6) }
         var needed = best.0.cost <= Tuning.oneSlip ? t.autoMargin : t.autoMarginFar
         if issue.word.count <= t.shortLength { needed = max(needed, t.autoMarginShort) }
-        auto = auto && confidence >= t.autoConfidence && margin >= needed && best.0.cost <= maxCost
+        // the sentence settles it: the model reads the best word far better than every other word one slip away
+        // and than the word as typed, and the words further away trail by the usual lead
+        var settledByModel = false
+        if let lmd, let own = lmd[best.0.word], best.0.cost <= Tuning.oneSlip, best.0.source != .split, best.0.source != .merge {
+            let floor = lmd.values.min()! - 3  // a word the model did not read counts as in `rank`
+            let rest = ranked.dropFirst()
+            let near = rest.filter { $0.0.cost <= Tuning.oneSlip }.map { lmd[$0.0.word] ?? floor }
+            let far = rest.first { $0.0.cost > Tuning.oneSlip }?.1 ?? -1e9
+            let lead = own - max(near.max() ?? -1e9, lmOriginal ?? -1e9)
+            settledByModel = lead >= t.modelLead && best.1 - max(far, keep) >= needed
+        }
+        auto = auto && confidence >= t.autoConfidence && (margin >= needed || settledByModel) && best.0.cost <= maxCost
         // the user picked a fix for this word once: it goes first, and a different one is not made on its own
         if let learned = issue.learnedFix {
             let shown = matchCase(issue.word, learned)
