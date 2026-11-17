@@ -35,6 +35,11 @@ public struct Tuning: Sendable, Codable, Equatable {
     /// small. "Did thi actually fix": "the" is seven times as common as "this" and sounds like "thi", which eats
     /// the lead of "this" in the blend, yet the model finds "this" several hundred times as likely there.
     public var modelLead = 5.0
+    /// That rule needs a sentence to read: at least this many other words around the word. A word on its own
+    /// only tells the model which word is more common ("ganster" -> "hamster").
+    public var modelLeadContext = 2
+    /// And no word further away may read better than the fix by more than this ("terb down" is "torn", not "term").
+    public var modelLeadSlack = 1.0
     /// When the model's top two are closer than `widenBelow`, it reads `widenTo` candidates instead of
     /// `lmCandidates`. Only close calls pay for the extra words.
     public var widenBelow = 1.0, widenTo = 8
@@ -81,8 +86,9 @@ public enum Ranker {
 
     /// `lm`: LM scores of shortlisted candidates; `lmOriginal`: LM score of the word as written.
     /// `capitalisedMidSentence`: the word starts with a capital and is not at a sentence start.
+    /// `contextWords`: how many other words the model read around the word.
     public static func verdict(_ issue: Issue, tuning t: Tuning, lm: [String: Double]?, lmOriginal: Double?,
-                               capitalisedMidSentence: Bool) -> Verdict {
+                               capitalisedMidSentence: Bool, contextWords: Int = 0) -> Verdict {
         // a common misspelling has one right spelling: nothing to rank
         if let known = issue.candidates.first(where: { $0.source == .known }) {
             let rest = rank(issue.candidates.filter { $0.source != .known }, pEn: issue.pEn, t.noLM).map(\.0.word)
@@ -140,7 +146,8 @@ public enum Ranker {
         // the sentence settles it: the model reads the best word far better than every other word one slip away
         // and than the word as typed, and the words further away trail by the usual lead
         var settledByModel = false
-        if let lmd, let own = lmd[best.0.word], best.0.cost <= Tuning.oneSlip, best.0.source != .split, best.0.source != .merge {
+        if let lmd, let own = lmd[best.0.word], best.0.cost <= Tuning.oneSlip, best.0.source != .split, best.0.source != .merge,
+           contextWords >= t.modelLeadContext, own >= lmd.values.max()! - t.modelLeadSlack {
             let floor = lmd.values.min()! - 3  // a word the model did not read counts as in `rank`
             let rest = ranked.dropFirst()
             let near = rest.filter { $0.0.cost <= Tuning.oneSlip }.map { lmd[$0.0.word] ?? floor }
