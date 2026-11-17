@@ -310,13 +310,46 @@ final class Coordinator {
     private func learnRestoredWords(_ snap: TextSnapshot) {
         let text = snap.text as NSString
         for i in fixedSpots.indices where !fixedSpots[i].restored {
-            let spot = fixedSpots[i]
-            let local = NSRange(location: spot.range.location - snap.offset, length: spot.range.length)
-            if !spot.changed {
+            var spot = fixedSpots[i]
+            var local = NSRange(location: spot.range.location - snap.offset, length: spot.range.length)
+            guard local.location >= 0, NSMaxRange(local) <= text.length else { continue }
+            if spot.changed {
+                // the place holds as many words as the typed text had ("the the" is two): what was typed on after
+                // them is new text, to be checked as usual
+                let inside = text.substring(with: local) as NSString
+                let words = spot.original.split(whereSeparator: \.isWhitespace).count
+                var lead = inside.rangeOfCharacter(from: CharacterSet.whitespacesAndNewlines.inverted).location
+                var gap = NSRange(location: NSNotFound, length: 0)
+                for _ in 0..<max(1, words) where lead != NSNotFound && lead < inside.length {
+                    gap = inside.rangeOfCharacter(from: .whitespacesAndNewlines, options: [],
+                                                  range: NSRange(location: lead, length: inside.length - lead))
+                    guard gap.location != NSNotFound else { break }
+                    lead = inside.rangeOfCharacter(from: CharacterSet.whitespacesAndNewlines.inverted, options: [],
+                                                   range: NSRange(location: gap.location, length: inside.length - gap.location)).location
+                }
+                if lead != NSNotFound {
+                    if gap.location != NSNotFound {
+                        fixedSpots[i].range.length = gap.location
+                        spot = fixedSpots[i]
+                        local.length = gap.location
+                    }
+                }
+            } else {
                 // a change made away from the caret (a pick from the card, an undo) is not followed exactly:
                 // find the fixed word again when it has slid a little
-                guard local.location >= 0, NSMaxRange(local) <= text.length else { continue }
                 if text.substring(with: local) == spot.fixed { continue }
+                // the typed word is back at the very place (put there in one go, so no edit was seen)
+                let typed = NSRange(location: local.location, length: (spot.original as NSString).length)
+                if NSMaxRange(typed) <= text.length, text.substring(with: typed).lowercased() == spot.original.lowercased(),
+                   NSMaxRange(typed) == text.length
+                    || !(Unicode.Scalar(text.character(at: NSMaxRange(typed))).map(CharacterSet.letters.contains) ?? false) {
+                    fixedSpots[i].range.length = typed.length
+                    fixedSpots[i].changed = true
+                    spot = fixedSpots[i]
+                    local = typed
+                }
+            }
+            if !spot.changed {
                 let from = max(0, local.location - Self.fixedSpotSlack)
                 let around = NSRange(location: from, length: min(text.length, NSMaxRange(local) + Self.fixedSpotSlack) - from)
                 let found = text.range(of: spot.fixed, options: [], range: around)
@@ -326,8 +359,7 @@ final class Coordinator {
                 }
                 fixedSpots[i].changed = true  // the word was replaced in one go (a paste, the app's Undo)
             }
-            guard local.location >= 0, NSMaxRange(local) <= text.length,
-                  text.substring(with: local).trimmingCharacters(in: .whitespaces).lowercased() == spot.original.lowercased()
+            guard text.substring(with: local).trimmingCharacters(in: .whitespaces).lowercased() == spot.original.lowercased()
             else { continue }
             fixedSpots[i].restored = true
             model.dictionary.neverFixAutomatically(spot.original.lowercased())
