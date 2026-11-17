@@ -34,6 +34,16 @@ final class Coordinator {
     private var autoTried: [String: (count: Int, last: Date)] = [:]
     private static let autoAttempts = 3, autoRetryAfter: TimeInterval = 1.5
     private var autoTimer: Timer?
+    /// Where Typefix changed a word in this field. The place follows the text as it is edited, and a word that
+    /// stands there is never changed on its own again: when the writer goes back and changes a fixed word, by
+    /// hand or with the app's own Undo, what they wrote stays.
+    private struct FixedSpot {
+        var range: NSRange
+        let original: String, fixed: String
+        var changed = false     // the writer edited the place after the fix
+        var restored = false    // they put the typed word back, and that has been learned
+    }
+    private var fixedSpots: [FixedSpot] = []
     private var autoBusy = false
     private var lastTyped = Date.distantPast       // last key that typed text
     private var lastCorrection = Date.distantPast  // last delete, arrow, shortcut or click: the user is editing
@@ -124,6 +134,7 @@ final class Coordinator {
             self.marks = []
             self.autoQueue.removeAll()
             self.autoTried.removeAll()  // keyed by position, so it only means something within one field
+            self.fixedSpots.removeAll()
             self.overlay.clear(animated: true)
             self.panel.hide()
         }
@@ -186,6 +197,7 @@ final class Coordinator {
         else if panel.isVisible && final && panel.mark == nil { panel.hide() }
         // ranked fixes (spelling after the AI's pick, capitals) go as soon as they are known; the slower
         // real-word check does not hold them up
+        if final { learnRestoredWords(snap) }
         if model.autoFix { queueAutoFixes(list, snap) }
 
         // counters
@@ -234,9 +246,11 @@ final class Coordinator {
         if delta > 0 { lastInsert = Date() }
         lastEdit = Date()
         if let element = snapshot?.element { history.textChanged(in: element, caret: caret, delta: delta) }
-        guard !findings.isEmpty || !marks.isEmpty, delta != 0 else { return }
+        guard delta != 0 else { return }
         let start = delta > 0 ? caret - delta : caret
         let end = delta > 0 ? caret : caret - delta
+        if !autoBusy { followFixedSpots(start: start, end: end, delta: delta) }
+        guard !findings.isEmpty || !marks.isEmpty else { return }
         // keeps a range before the edit, shifts one after it, drops one the edit touched
         func shift(_ r: NSRange) -> NSRange? {
             if r.location + r.length < start { return r }
@@ -258,6 +272,68 @@ final class Coordinator {
         if panel.finding.map({ open in !shifted.contains { $0.id == open.id } }) ?? false { panel.hide() }
         if panel.mark.map({ open in !shiftedMarks.contains { $0.id == open.id } }) ?? false { panel.hide() }
         reposition(shifted, marks: shiftedMarks)
+    }
+
+    /// Moves the fixed places along with an edit. An edit inside or right at a place makes it part of the place,
+    /// so the place covers whatever the writer turns the word into.
+    private func followFixedSpots(start: Int, end: Int, delta: Int) {
+        for i in fixedSpots.indices {
+            var r = fixedSpots[i].range
+            if delta > 0 {
+                if start < r.location { r.location += delta }
+                // typing on at the end of the place only counts while it can still be the same word
+                else if start < NSMaxRange(r) || (start == NSMaxRange(r) && r.length < Self.fixedSpotGrowth) {
+                    r.length += delta
+                    fixedSpots[i].changed = true
+                }
+            } else {
+                if end <= r.location { r.location += delta }
+                else if start < NSMaxRange(r) {
+                    let cut = min(end, NSMaxRange(r)) - max(start, r.location)
+                    r = NSRange(location: min(start, r.location), length: r.length - cut)
+                    fixedSpots[i].changed = true
+                }
+            }
+            fixedSpots[i].range = r
+        }
+    }
+
+    private static let fixedSpotGrowth = 30, fixedSpotLimit = 300, fixedSpotSlack = 24
+
+    /// True when the word stands at a place Typefix has fixed before.
+    private func standsOnFixedSpot(_ range: NSRange) -> Bool {
+        fixedSpots.contains { range.location <= NSMaxRange($0.range) && NSMaxRange(range) >= $0.range.location }
+    }
+
+    /// The writer put the typed word back by hand: the same as taking the fix back from its blue line, so the
+    /// word is not fixed on its own anywhere else either.
+    private func learnRestoredWords(_ snap: TextSnapshot) {
+        let text = snap.text as NSString
+        for i in fixedSpots.indices where !fixedSpots[i].restored {
+            let spot = fixedSpots[i]
+            let local = NSRange(location: spot.range.location - snap.offset, length: spot.range.length)
+            if !spot.changed {
+                // a change made away from the caret (a pick from the card, an undo) is not followed exactly:
+                // find the fixed word again when it has slid a little
+                guard local.location >= 0, NSMaxRange(local) <= text.length else { continue }
+                if text.substring(with: local) == spot.fixed { continue }
+                let from = max(0, local.location - Self.fixedSpotSlack)
+                let around = NSRange(location: from, length: min(text.length, NSMaxRange(local) + Self.fixedSpotSlack) - from)
+                let found = text.range(of: spot.fixed, options: [], range: around)
+                if found.location != NSNotFound {
+                    fixedSpots[i].range.location = found.location + snap.offset
+                    continue
+                }
+                fixedSpots[i].changed = true  // the word was replaced in one go (a paste, the app's Undo)
+            }
+            guard local.location >= 0, NSMaxRange(local) <= text.length,
+                  text.substring(with: local).trimmingCharacters(in: .whitespaces).lowercased() == spot.original.lowercased()
+            else { continue }
+            fixedSpots[i].restored = true
+            model.dictionary.neverFixAutomatically(spot.original.lowercased())
+            learner.restored(spot.original)
+            forgetPick(spot.original, spot.fixed)
+        }
     }
 
     // MARK: hover card
@@ -466,6 +542,7 @@ extension Coordinator {
             guard !model.dictionary.neverAuto.contains(f.word.lowercased()), mayTry(f) else { continue }
             // never undo our own fix: a word Typefix just changed stays as it is
             guard !marks.contains(where: { NSIntersectionRange($0.range, f.range).length > 0 }) else { continue }
+            guard !standsOnFixedSpot(f.range) else { continue }
             if autoQueue[f.id] == nil { autoQueue[f.id] = Date() }
         }
         guard !autoQueue.isEmpty, autoTimer == nil else { return }
@@ -487,7 +564,7 @@ extension Coordinator {
         // only what is sure right now: a word waiting for the model again (the sentence grew) is not fixed on
         // the dictionary's guess, and stays queued until the model has answered
         let queued = findings.filter { autoQueue[$0.id] != nil && !$0.suggestions.isEmpty }
-        let due = queued.filter { $0.autoFixable && $0.ranked }
+        let due = queued.filter { $0.autoFixable && $0.ranked && !standsOnFixedSpot($0.range) }
         guard !due.isEmpty else {
             if queued.isEmpty { autoQueue.removeAll() }
             return
@@ -577,10 +654,19 @@ extension Coordinator {
                     return
                 }
                 self.lastEdit = Date()  // our own keys reached the field
+                // places after a fix slide by what the fix added or took away
+                for (f, fix) in done {
+                    let grew = (fix as NSString).length - f.range.length
+                    for i in self.fixedSpots.indices where grew != 0 && self.fixedSpots[i].range.location > f.range.location {
+                        self.fixedSpots[i].range.location += grew
+                    }
+                }
                 for ((f, fix, range), rect) in zip(placed, rects) {
                     // neither the typo (should the user bring it back with Undo) nor the fix is changed again here
                     self.settle(f.word, at: f.range.location)
                     self.settle(fix, at: range.location)
+                    self.fixedSpots.append(FixedSpot(range: range, original: f.word, fixed: fix))
+                    if self.fixedSpots.count > Self.fixedSpotLimit { self.fixedSpots.removeFirst() }
                     self.findings.removeAll { $0.id == f.id }
                     self.learner.corrected(f.word)
                     let mark = AutoMark(id: UUID().uuidString, range: range, original: f.word, fixed: fix,
