@@ -277,8 +277,9 @@ final class TypedApps: @unchecked Sendable {
 
     func contains(_ pid: pid_t) -> Bool {
         lock.lock()
-        if pids.contains(pid) || looked.contains(pid) { defer { lock.unlock() }; return pids.contains(pid) }
+        let typing = pids.contains(pid), seen = looked.contains(pid)
         lock.unlock()
+        if typing || seen { return typing }
         let known = Self.isKnown(pid)
         lock.lock(); defer { lock.unlock() }
         looked.insert(pid)

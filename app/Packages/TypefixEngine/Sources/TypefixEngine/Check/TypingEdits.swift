@@ -32,7 +32,7 @@ public struct RetypePlan: Equatable, Sendable {
         // one backspace takes one character: only characters that are one UTF-16 unit, never a new line
         guard typed.allSatisfy({ $0.utf16.count == 1 && !$0.isNewline }) else { return nil }
         let tail = ns.substring(from: word.length)
-        guard tail.unicodeScalars.allSatisfy(tailCharacters.contains) else { return nil }
+        guard tail.unicodeScalars.allSatisfy({ tailCharacters.contains($0) }) else { return nil }
         guard !replacement.contains(where: { $0.isNewline || $0 == "\t" }) else { return nil }
         return RetypePlan(deletes: ns.length, text: replacement + tail)
     }
