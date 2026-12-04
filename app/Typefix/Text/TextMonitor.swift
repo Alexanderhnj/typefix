@@ -208,17 +208,32 @@ final class TextMonitor: @unchecked Sendable {
             }
             if let last = lastCount, last != count, let caret = AX.selection(el) {
                 let delta = count - last
+                let before = lastSelection
                 lastSelection = caret
-                let start = delta > 0 ? caret.location - delta : caret.location
-                editSeq += 1
-                edits.append((editSeq, start, delta > 0 ? caret.location : caret.location - delta, delta))
-                if edits.count > 300 { edits.removeFirst(edits.count - 300) }
-                forgetPlaces(from: start)
-                DispatchQueue.main.async { self.onEdit?(caret.location, delta) }
+                if let before, before.length > 0, caret.length == 0, caret.location >= before.location,
+                   caret.location - NSMaxRange(before) == delta {
+                    // typed or pasted over a selection: it was taken out and the new text put in its place
+                    noteEdit(caret: before.location, delta: -before.length)
+                    noteEdit(caret: caret.location, delta: caret.location - before.location)
+                } else {
+                    noteEdit(caret: caret.location, delta: delta)
+                }
             }
             lastCount = count
         }
         scheduleSnapshot(after: 0.18)
+    }
+
+    /// One edit, as the caret after it and the change in length: `delta` characters put in before the caret,
+    /// or `-delta` taken out from the caret on.
+    private func noteEdit(caret: Int, delta: Int) {
+        guard delta != 0 else { return }
+        let start = delta > 0 ? caret - delta : caret
+        editSeq += 1
+        edits.append((editSeq, start, delta > 0 ? caret : caret - delta, delta))
+        if edits.count > 300 { edits.removeFirst(edits.count - 300) }
+        forgetPlaces(from: start)
+        DispatchQueue.main.async { self.onEdit?(caret, delta) }
     }
 
     // MARK: watching the focused field itself
@@ -566,6 +581,8 @@ final class TextMonitor: @unchecked Sendable {
         guard let last = lastRead, CFEqual(last.element, element) else { return }
         if let at = TextChange.first(old: (last.offset, last.text), new: (offset, text), lengthChanged: last.count != count) {
             forgetPlaces(from: at)
+            // the pieces hold their own text and may have been rebuilt, even when the length stayed the same
+            runsCache = nil
         }
     }
 
