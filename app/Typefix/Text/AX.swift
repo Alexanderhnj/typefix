@@ -142,17 +142,20 @@ enum AX {
             runs = found
         }
 
-        /// Screen rectangle of a range of the field's text, in Accessibility coordinates.
-        func bounds(for range: NSRange) -> CGRect? {
+        /// Screen rectangle of a range of the field's text, in Accessibility coordinates, and the piece it starts in.
+        func locate(_ range: NSRange) -> (CGRect, AXUIElement)? {
             var union: CGRect?
+            var anchor: AXUIElement?
             for run in runs where run.start < range.location + range.length && range.location < run.start + run.length {
                 let lo = max(range.location, run.start), hi = min(range.location + range.length, run.start + run.length)
                 let local = NSRange(location: lo - run.start, length: hi - lo)
                 guard let r = AX.plainBounds(run.element, local).flatMap({ $0.width > 0 ? $0 : nil })
                         ?? estimate(run, local) else { return nil }
                 union = union.map { $0.union(r) } ?? r
+                if anchor == nil { anchor = run.element }
             }
-            return union
+            guard let union, let anchor else { return nil }
+            return (union, anchor)
         }
 
         /// No character geometry at all (Codex): work it out from the piece's frame.

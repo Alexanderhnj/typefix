@@ -183,6 +183,7 @@ cd app/Packages/TypefixEngine && xcodebuild -scheme typefix-bench -configuration
 | `missingspace` | Missing spaces between words |
 | `scenarios [--lm] [file]` | What happens to the sentences in `phase0/testsets/scenarios.txt` |
 | `speed [--lm]` | Time per check while typing |
+| `paste [--lm]` | A long text pasted in at once, then typed on: how long the first check and the next ones take |
 | `load` | Start-up time and memory, without the model |
 | `memory` | Memory with the model, including under memory pressure |
 

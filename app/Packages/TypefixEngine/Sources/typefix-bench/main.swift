@@ -463,6 +463,31 @@ case "speed":
         }
         print("\(n)-word sentence: next dictionary result while the model is busy p50 \(Int(quantile(waits, 0.5))) ms, max \(Int(waits.max() ?? 0)) ms")
     }
+case "paste":
+    // a long text pasted in at once, with a slip every twenty words, then typed on: how long the first check
+    // takes, and the next ones while the user types after it
+    let pipeline = Pipeline(model: useLM)
+    let words = plainSentences().joined(separator: " ").split(separator: " ").map(String.init)
+    for n in [150, 400, 900] {
+        let slipped = words.prefix(n).enumerated().map { i, w -> String in
+            guard i % 20 == 7, w.count >= 5, w.allSatisfy(\.isLetter) else { return w }
+            var c = Array(w)
+            c.swapAt(1, 2)
+            return String(c)
+        }
+        let text = slipped.joined(separator: " ")
+        let pasted = pipeline.run(text + " ")
+        var typed: [Double] = []
+        var typedDone: [Double] = []
+        for tail in ["and", "and then", "and then we", "and then we wnet", "and then we wnet home"] {
+            let r = pipeline.run(text + " " + tail + " ")
+            typed.append(r.partial)
+            typedDone.append(r.done)
+        }
+        print("\((text as NSString).length) characters, \(pasted.findings.count) findings: first check \(Int(pasted.partial)) ms "
+              + "(all \(Int(pasted.done)) ms); typing after it p50 \(Int(quantile(typed, 0.5))) max \(Int(typed.max() ?? 0)) ms "
+              + "(all p50 \(Int(quantile(typedDone, 0.5))) max \(Int(typedDone.max() ?? 0)) ms)")
+    }
 case "load":
     let base = footprintMB()
     let start = now()

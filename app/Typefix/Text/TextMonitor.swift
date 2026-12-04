@@ -13,13 +13,15 @@ struct TextSnapshot {
     let offset: Int
     let text: String
     /// Selection in the field's full text; the word touching the caret is never checked.
-    let selection: NSRange?
+    var selection: NSRange?
     /// The field's frame in Accessibility coordinates, used to clip underlines while scrolling.
     let frame: CGRect?
     var fieldKind: FieldKind = .text
     /// When the read started, and how long reading the field took (ms).
     var taken = Date()
     var readMs: Double = 0
+    /// How many edits the monitor had seen when the field was read (see `TextMonitor.current`).
+    var edits = 0
 
     var input: CheckInput {
         CheckInput(generation: generation, offset: offset, text: text, selection: selection, fieldKind: fieldKind)
@@ -61,6 +63,12 @@ final class TextMonitor: @unchecked Sendable {
     private var readTimes: [Double] = []
     private var slowApp = false
     static let slowReadMs = 60.0
+    /// The last reading, to tell what changed since.
+    private var lastRead: (element: AXUIElement, offset: Int, text: NSString, count: Int)?
+    /// The edits seen in this field, newest last, so a reading can be brought up to date with what was typed
+    /// while it was being checked.
+    private var edits: [(seq: Int, start: Int, end: Int, delta: Int)] = []
+    private(set) var editSeq = 0
 
     static let textRoles: Set<String> = [kAXTextAreaRole, kAXTextFieldRole, kAXComboBoxRole, "AXSearchField"]
 
@@ -162,6 +170,7 @@ final class TextMonitor: @unchecked Sendable {
         stopPolling()
         generation += 1
         pending?.cancel()
+        resetField()
         DispatchQueue.main.async { self.onReset?() }
     }
 
@@ -181,6 +190,7 @@ final class TextMonitor: @unchecked Sendable {
             case kAXSelectedTextChangedNotification:
                 self.scheduleSnapshot(after: 0.12)
             case kAXWindowMovedNotification, kAXWindowResizedNotification:
+                self.forgetPlaces()
                 DispatchQueue.main.async { self.onGeometryChange?() }
             default: break
             }
@@ -199,6 +209,11 @@ final class TextMonitor: @unchecked Sendable {
             if let last = lastCount, last != count, let caret = AX.selection(el) {
                 let delta = count - last
                 lastSelection = caret
+                let start = delta > 0 ? caret.location - delta : caret.location
+                editSeq += 1
+                edits.append((editSeq, start, delta > 0 ? caret.location : caret.location - delta, delta))
+                if edits.count > 300 { edits.removeFirst(edits.count - 300) }
+                forgetPlaces(from: start)
                 DispatchQueue.main.async { self.onEdit?(caret.location, delta) }
             }
             lastCount = count
@@ -274,6 +289,7 @@ final class TextMonitor: @unchecked Sendable {
         Log.debug("focus \(bundleID ?? "?") role=\(el.flatMap { AX.attribute($0, kAXRoleAttribute) as String? } ?? "none") checkable=\(focused != nil)")
         lastCount = focused.flatMap { AX.characterCount($0) }
         generation += 1
+        resetField()
         DispatchQueue.main.async { self.onReset?() }
         scheduleSnapshot(after: 0.05)
     }
@@ -381,8 +397,10 @@ final class TextMonitor: @unchecked Sendable {
         }
         guard let text, !text.isEmpty else { DispatchQueue.main.async { self.onReset?() }; return }
         Log.debug("snapshot gen=\(gen) offset=\(window.location) len=\((text as NSString).length) sel=\(selection.map { "\($0.location),\($0.length)" } ?? "-")")
+        noteChanges(el, offset: window.location, text: text as NSString, count: count)
         var snap = TextSnapshot(generation: gen, pid: pid, bundleID: bundleID, element: el, offset: window.location,
                                 text: text, selection: selection, frame: AX.frame(el), fieldKind: focusedKind)
+        snap.edits = editSeq
         snap.taken = started
         snap.readMs = Date().timeIntervalSince(started) * 1000
         noteReadTime(snap.readMs)
@@ -406,28 +424,159 @@ final class TextMonitor: @unchecked Sendable {
     /// True while `snap` is still the newest reading of the field.
     func isCurrent(_ snap: TextSnapshot) -> Bool { snap.generation == generation }
 
-    /// Screen rectangles (AppKit coordinates) for ranges in the field. Runs on the AX queue.
-    /// Words covered by another app's window get nil, like words scrolled out of view.
-    func rects(for ranges: [NSRange], in element: AXUIElement) -> [CGRect?] {
-        let occlusion = AX.pid(element).map { Occlusion(target: $0) }
+    // MARK: where the words are on screen
+
+    /// A word's box as last measured (Accessibility coordinates). A box found through the field's text pieces
+    /// keeps that piece (`anchor`) and where it was, so it can be checked with one call.
+    private struct Measured { let rect: CGRect; let anchor: AXUIElement?; let anchorFrame: CGRect? }
+    /// Boxes are kept until the text before the word changes, the field scrolls or the window moves. Without
+    /// this every key asked the app again where every underlined word is: after a big paste, hundreds of calls
+    /// per key, which also made the app itself slow to type in.
+    private var measured: [NSRange: Measured] = [:]
+    private var measuredIn: AXUIElement?
+    private var lineHeight: CGFloat?
+    /// Whether the field measures character ranges itself; nil until known. Chromium and Electron fields do not,
+    /// and asking them first costs several calls for every word.
+    private var fieldMeasures: Bool?
+    private var fieldMisses = 0
+    /// Measuring a word here is costly (text pieces, or an app slow to answer): while the user types, a word
+    /// that moved is hidden until the next reading rather than measured again on every key.
+    private var piecesUsed = false
+    var costly: Bool { piecesUsed || slowApp }
+
+    /// Where the caret is now, for a reading taken before the latest edits. Runs on the AX queue.
+    func selection(since snap: TextSnapshot) -> NSRange? { editSeq == snap.edits ? snap.selection : lastSelection }
+
+    /// The edit seen by this monitor since `seq` moved these ranges: where they are now, or nil for a range an
+    /// edit touched. Runs on the AX queue.
+    func current(_ ranges: [NSRange], since seq: Int) -> [NSRange?] {
+        let later = edits.filter { $0.seq > seq }
+        guard !later.isEmpty else { return ranges }
+        guard let first = edits.first, first.seq <= seq + 1 else { return ranges.map { _ in nil } }
         return ranges.map { r in
-            guard let rect = AX.bounds(element, for: r).flatMap({ $0.width > 0.5 ? $0 : nil })
-                    ?? textRuns(element)?.bounds(for: r),
-                  rect.width > 0.5, rect.height > 2, rect.height < 400,
-                  occlusion?.isVisible(rect) ?? true
-            else { return nil }
+            later.reduce(Optional(r)) { r, e in r.flatMap { EditShift.follow($0, start: e.start, end: e.end, delta: e.delta) } }
+        }
+    }
+
+    /// Screen rectangles (AppKit coordinates) for ranges in the field. Runs on the AX queue. Words covered by
+    /// another app's window get nil, like words scrolled out of view, and so does a box that cannot be a word's.
+    /// `measure` false: only boxes already known are given (typing in a field where measuring is costly).
+    func rects(for ranges: [NSRange], in element: AXUIElement, measure: Bool = true) -> [CGRect?] {
+        if measuredIn.map({ !CFEqual($0, element) }) ?? true {
+            resetPlaces()
+            measuredIn = element
+        }
+        if measure { checkPlaces(element, ranges) }
+        var frames: [(AXUIElement, CGRect?)] = []
+        let raw: [CGRect?] = ranges.map { r in
+            if let m = measured[r] { return m.rect }
+            guard measure, let m = self.measure(r, in: element, frames: &frames) else { return nil }
+            if measured.count > 800 { measured.removeAll() }
+            measured[r] = m
+            return m.rect
+        }
+        guard raw.contains(where: { $0 != nil }) else { return raw }
+        let height = WordRects.lineHeight(raw.compactMap { $0 }, known: lineHeight)
+        lineHeight = height
+        let occlusion = AX.pid(element).map { Occlusion(target: $0) }
+        return zip(ranges, raw).map { r, rect in
+            guard let rect else { return nil }
+            guard WordRects.plausible(rect, length: r.length, lineHeight: height) else {
+                Log.debug("not a word's box: \(r.location),\(r.length) \(Int(rect.width))x\(Int(rect.height))")
+                return nil
+            }
+            guard occlusion?.isVisible(rect) ?? true else { return nil }
             return rect.flippedToCocoa
         }
     }
 
+    private func measure(_ r: NSRange, in element: AXUIElement, frames: inout [(AXUIElement, CGRect?)]) -> Measured? {
+        if fieldMeasures != false, let rect = AX.bounds(element, for: r), rect.width > 0.5 {
+            fieldMeasures = true
+            return Measured(rect: rect, anchor: nil, anchorFrame: nil)
+        }
+        guard let (rect, anchor) = textRuns(element)?.locate(r) else { return nil }
+        piecesUsed = true
+        if fieldMeasures == nil {
+            fieldMisses += 1
+            if fieldMisses >= 3 { fieldMeasures = false }
+        }
+        let frame: CGRect?
+        if let known = frames.first(where: { CFEqual($0.0, anchor) }) {
+            frame = known.1
+        } else {
+            frame = AX.frame(anchor)
+            frames.append((anchor, frame))
+        }
+        return Measured(rect: rect, anchor: anchor, anchorFrame: frame)
+    }
+
+    /// The field may have scrolled, or its lines moved, without the text changing: one known word (or the text
+    /// piece it is in) is measured again, and if it moved every box is measured afresh.
+    private func checkPlaces(_ element: AXUIElement, _ ranges: [NSRange]) {
+        guard let r = ranges.first(where: { measured[$0] != nil }), let m = measured[r] else { return }
+        let still: Bool
+        if let anchor = m.anchor {
+            // only where the piece starts: a paragraph that grows by a line has not moved
+            let now = AX.frame(anchor)
+            still = now.map { n in m.anchorFrame.map { abs(n.minX - $0.minX) < 1 && abs(n.minY - $0.minY) < 1 } ?? false } ?? false
+        } else {
+            let now = AX.bounds(element, for: r)
+            still = now.map { n in abs(n.minX - m.rect.minX) < 1 && abs(n.minY - m.rect.minY) < 1 && abs(n.width - m.rect.width) < 1 } ?? false
+        }
+        if !still {
+            Log.debug("words moved: measuring again")
+            forgetPlaces()
+        }
+    }
+
+    /// Every measured box goes (the field scrolled, the window moved). On the AX queue.
+    private func forgetPlaces() { measured.removeAll() }
+
+    /// From the main thread: the user scrolled.
+    func placesMoved() { queue.async { self.forgetPlaces() } }
+
+    /// The text changed from `location` on, so words from there on may have moved.
+    private func forgetPlaces(from location: Int) {
+        guard !measured.isEmpty else { return }
+        measured = measured.filter { NSMaxRange($0.key) < location }
+    }
+
+    /// Another field: nothing about the old one's geometry holds.
+    private func resetPlaces() {
+        measured.removeAll()
+        measuredIn = nil
+        lineHeight = nil
+        fieldMeasures = nil
+        fieldMisses = 0
+        piecesUsed = false
+        runsCache = nil
+    }
+
+    /// Focus moved: forget the old field's geometry, readings and edits.
+    private func resetField() {
+        resetPlaces()
+        lastRead = nil
+        edits.removeAll()
+    }
+
+    /// Compares a reading with the last one, so boxes after a change nobody reported are measured again.
+    private func noteChanges(_ element: AXUIElement, offset: Int, text: NSString, count: Int) {
+        defer { lastRead = (element, offset, text, count) }
+        guard let last = lastRead, CFEqual(last.element, element) else { return }
+        if let at = TextChange.first(old: (last.offset, last.text), new: (offset, text), lengthChanged: last.count != count) {
+            forgetPlaces(from: at)
+        }
+    }
+
     /// Text pieces of a field without geometry of its own, kept until its text changes.
-    private var runsCache: (element: AXUIElement, generation: Int, count: Int?, runs: AX.TextRuns?)?
+    private var runsCache: (element: AXUIElement, count: Int?, runs: AX.TextRuns?)?
 
     private func textRuns(_ element: AXUIElement) -> AX.TextRuns? {
         let count = AX.characterCount(element)
-        if let c = runsCache, c.generation == generation, c.count == count, CFEqual(c.element, element) { return c.runs }
+        if let c = runsCache, c.count == count, CFEqual(c.element, element) { return c.runs }
         let runs = AX.TextRuns(element)
-        runsCache = (element, generation, count, runs)
+        runsCache = (element, count, runs)
         return runs
     }
 }

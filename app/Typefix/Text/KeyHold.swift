@@ -17,6 +17,7 @@ final class KeyHold: @unchecked Sendable {
     private var tap: CFMachPort?
     private var holding = false
     private var held: [CGEvent] = []
+    private var heldDowns = 0
     private var started = Date.distantPast
     private var thread: Thread?
 
@@ -28,10 +29,16 @@ final class KeyHold: @unchecked Sendable {
         return holding && Date().timeIntervalSince(started) < Self.limit
     }
 
+    /// How many keys the user pressed since the hold began: they are typing again, so a batch of fixes stops.
+    var heldKeys: Int {
+        lock.lock(); defer { lock.unlock() }
+        return heldDowns
+    }
+
     /// Runs `body` with the user's keys held back. Falls back to running it plainly if the tap can't be made.
     func during<T>(_ body: () -> T) -> T {
         guard ensureTap() else { return body() }
-        lock.lock(); holding = true; held.removeAll(); started = Date(); lock.unlock()
+        lock.lock(); holding = true; held.removeAll(); heldDowns = 0; started = Date(); lock.unlock()
         if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
         let result = body()
         release()
@@ -66,6 +73,7 @@ final class KeyHold: @unchecked Sendable {
             return Unmanaged.passUnretained(event)
         }
         held.append(copy)
+        if type == .keyDown { heldDowns += 1 }
         return nil
     }
 
@@ -107,22 +115,30 @@ private func keyHoldCallback(_ proxy: CGEventTapProxy, _ type: CGEventType, _ ev
 final class KeyClock: @unchecked Sendable {
     static let shared = KeyClock()
     private let lock = NSLock()
-    private var last = Date.distantPast
+    /// When the last key was pressed, in seconds since the Mac started (the clock of event timestamps).
+    private var last: TimeInterval = -.infinity
     /// The last gaps between keys while typing on (pauses longer than a second are not typing).
     private var gaps: [Double] = []
 
-    func pressed() {
+    /// `time`: the key's own timestamp, so a key handled late (the main thread was busy) still counts from
+    /// when it was pressed.
+    func pressed(at stamp: TimeInterval = ProcessInfo.processInfo.systemUptime) {
+        let now = ProcessInfo.processInfo.systemUptime
+        let time = abs(stamp - now) < 5 ? min(stamp, now) : now  // a stamp on another clock is not trusted
         lock.lock()
-        let gap = Date().timeIntervalSince(last)
-        if gap < 1 {
+        let gap = time - last
+        if gap < 1, gap >= 0 {
             gaps.append(gap)
             if gaps.count > 60 { gaps.removeFirst(gaps.count - 60) }
         }
-        last = Date()
+        last = max(last, time)
         lock.unlock()
     }
 
-    var idle: Double { lock.lock(); defer { lock.unlock() }; return Date().timeIntervalSince(last) }
+    var idle: Double {
+        lock.lock(); defer { lock.unlock() }
+        return ProcessInfo.processInfo.systemUptime - last
+    }
 
     /// The usual gap between this user's keys (the median of the last 60), or nil before there are enough.
     var typicalGap: Double? {
