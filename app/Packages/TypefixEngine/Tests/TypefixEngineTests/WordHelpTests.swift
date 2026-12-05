@@ -109,7 +109,8 @@ final class WordHelpTests: XCTestCase {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["TYPEFIX_MODEL_TESTS"] != nil, "set TYPEFIX_MODEL_TESTS to run")
         try XCTSkipUnless(FileManager.default.fileExists(atPath: model.path), "no model installed")
         let scorer = try awaitScorer(model)
-        let text = "She studied sycology at the university for three years."
+        // (a subject studied at a university could as well be sociology: "child ... and the mind" is not)
+        let text = "He read a book on child sycology and the mind."
         let p = try plan(text, "sycology")
         XCTAssertEqual(Self.helper.ranked(p, text: text, scorer: scorer).first, "psychology")
         let car = "He drove his car to the office."

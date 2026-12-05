@@ -7,7 +7,7 @@ extension SpellEngine {
     /// Ways to write a sound, tried one or two at a time on the typed word before it is encoded: "f" may be
     /// "ph" or "gh", "k" may be "ch" or "c", "shus" may be "cious".
     static let soundRespellings: [(String, String)] = [
-        ("ph", "f"), ("f", "ph"), ("f", "gh"), ("gh", "f"), ("k", "ch"), ("ch", "k"), ("k", "c"), ("c", "k"),
+        ("ph", "f"), ("f", "ph"), ("f", "gh"), ("gh", "f"), ("k", "ch"), ("ch", "k"), ("k", "c"), ("c", "k"), ("c", "ch"),
         ("s", "c"), ("c", "s"), ("s", "ps"), ("sh", "ti"), ("sh", "ci"), ("sh", "ch"), ("ch", "sh"), ("j", "g"),
         ("g", "j"), ("j", "dg"), ("z", "s"), ("s", "z"), ("ks", "x"), ("x", "ks"), ("kw", "qu"), ("qu", "kw"),
         ("er", "ur"), ("er", "or"), ("i", "y"), ("y", "i"), ("n", "kn"), ("n", "pn"), ("r", "wr"), ("w", "wh"),
