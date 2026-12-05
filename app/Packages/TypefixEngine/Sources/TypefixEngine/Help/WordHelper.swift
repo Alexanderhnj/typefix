@@ -55,11 +55,13 @@ final class WordHelper: @unchecked Sendable {
         guard word.contains(where: \.isLetter) else { return nil }
         let lw = word.lowercased()
         let known = engine.isValid(word, pDa: 0) != nil || engine.isValid(lw, pDa: 0) != nil
+        // a Danish word that is not English ("fotograf") may be an English word spelled by ear
+        let danishOnly = known && !engine.validEN(lw) && engine.validDA(lw)
 
         if known {
             let alternatives = Thesaurus.bundled?.alternatives(for: word, limit: Self.synonymReads,
                                                                valid: { self.engine.validEN($0) }) ?? []
-            if !alternatives.isEmpty || !atCaret {
+            if !alternatives.isEmpty || (!atCaret && !danishOnly) {
                 // a meaning further down the list is less likely to be the one meant
                 let options = alternatives.enumerated().map { (i, a) in
                     (word: matchCase(word, a.word), prior: -0.15 * Double(a.sense) - 0.01 * Double(i), sense: a.sense)
@@ -81,7 +83,7 @@ final class WordHelper: @unchecked Sendable {
         func logFreq(_ f: Double) -> Double { 0.5 * log10(1 + f) }
         for (i, s) in keep.enumerated() { add(s, 3 - 0.1 * Double(i)) }
         if let fix = engine.knownMisspelling(lw) { add(fix, 10) }
-        if !known {
+        if !known || danishOnly {
             for c in engine.candidates(for: word).filter({ $0.ve }).prefix(6) {
                 add(c.word, -2 * c.cost + logFreq(c.fe))
             }

@@ -129,6 +129,17 @@ final class PrefixIndex: @unchecked Sendable {
 }
 
 extension SpellEngine {
+    /// `w` with one of its single consonants doubled.
+    static func doublings(_ w: String) -> Set<String> {
+        let chars = Array(w)
+        var out: Set<String> = []
+        for i in chars.indices where !"aeiouy".contains(chars[i])
+            && (i == 0 || chars[i - 1] != chars[i]) && (i + 1 == chars.count || chars[i + 1] != chars[i]) {
+            out.insert(String(chars[...i] + chars[i...]))
+        }
+        return out
+    }
+
     /// Words that start like `prefix`: as typed, with one slip in it, or spelled another way by sound ("burocr"
     /// -> bureaucracy). `cost` says how far the start had to be changed, 0 when it was typed right.
     func completions(for prefix: String, in index: PrefixIndex, limit: Int = 8) -> [Candidate] {
@@ -137,6 +148,11 @@ extension SpellEngine {
         var starts: [String: Double] = [lp: 0]
         if lp.count >= 4 {
             for r in Self.respellings(lp) where r != lp { starts[r] = min(starts[r] ?? 9, 0.6) }
+            // a letter written once that is doubled, or two of them ("acomod" -> accommodate)
+            for d in Self.doublings(lp) {
+                starts[d] = min(starts[d] ?? 9, 0.6)
+                for dd in Self.doublings(d) { starts[dd] = min(starts[dd] ?? 9, 0.8) }
+            }
             let chars = Array(lp), letters = Array("abcdefghijklmnopqrstuvwxyz")
             func add(_ s: [Character]) { let k = String(s); starts[k] = min(starts[k] ?? 9, 1.0) }
             for i in chars.indices {
