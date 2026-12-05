@@ -16,6 +16,11 @@ final class Coordinator {
     private let wordCard = WordCardController()
     /// The field the word card's word is in.
     private var wordCardField: AXUIElement?
+    /// The "Other words" button under a double-clicked word, and the word card it opened (to bring it the model's
+    /// order when that comes after the click).
+    private let wordPill = WordPillController()
+    private var pillField: AXUIElement?
+    private var pillCard: (range: NSRange, word: String, ticket: Int)?
     private var snapshot: TextSnapshot?
     private var findings: [Finding] = []
     private let ignored = LockedSet()
@@ -128,6 +133,7 @@ final class Coordinator {
         model.shortcutTaken = model.enabled && model.shortcuts && fixKeys.contains { !hotKeys.holds($0) }
         model.wordHelpTaken = model.enabled && model.wordHelp && !hotKeys.holds(.wordHelp)
         if !model.enabled || !model.wordHelp { wordCard.hide() }
+        if !model.enabled || !model.wordHelp || !model.wordPill { wordPill.hide() }
     }
 
     private func trackFrontApp() {
@@ -159,6 +165,7 @@ final class Coordinator {
             self.overlay.clear(animated: true)
             self.panel.hide()
             self.wordCard.hide()
+            self.wordPill.hide()
         }
         monitor.onGeometryChange = { [weak self] in self?.reposition(typing: false) }
         monitor.onEdit = { [weak self] caret, delta in self?.edited(caret: caret, delta: delta) }
@@ -436,6 +443,7 @@ final class Coordinator {
         panel.onUndo = { [weak self] m in self?.undo(m, keep: false) }
         panel.onKeepOriginal = { [weak self] m in self?.undo(m, keep: true) }
         wordCard.onPick = { [weak self] help, word in self?.applyWordHelp(help, word) }
+        wordPill.onOpen = { [weak self] help, rect in self?.openPillCard(help, under: rect) }
     }
 
     private func dismiss(word: String) {
@@ -488,6 +496,10 @@ final class Coordinator {
                 if e.type != .keyDown, self.wordCard.isVisible, !self.wordCard.frame.contains(NSEvent.mouseLocation) {
                     self.wordCard.hide()
                 }
+                // the "Other words" button goes at the next key, or a click anywhere else
+                if self.wordPill.isVisible, e.type == .keyDown || !self.wordPill.frame.contains(NSEvent.mouseLocation) {
+                    self.wordPill.hide()
+                }
                 guard self.panel.isVisible, !self.panel.frame.contains(NSEvent.mouseLocation) else { return }
                 self.panel.hide()
             }
@@ -515,6 +527,13 @@ final class Coordinator {
         if let m = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .keyDown], handler: pressed) {
             monitors.append(m)
         }
+        // a double-click in a text field selects a word: offer other words for it
+        if let m = NSEvent.addGlobalMonitorForEvents(matching: .leftMouseUp, handler: { [weak self] e in
+            guard e.clickCount == 2 else { return }
+            MainActor.assumeIsolated {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { self?.offerWordPill() }
+            }
+        }) { monitors.append(m) }
         // our own windows (the onboarding demo field)
         if let m = NSEvent.addLocalMonitorForEvents(matching: [.mouseMoved, .scrollWheel], handler: { e in
             if e.type == .scrollWheel { scrolled(e) } else { moved(e) }
@@ -574,6 +593,7 @@ final class Coordinator {
         overlay.hideForScroll()
         panel.hide()
         wordCard.hide()
+        wordPill.hide()
         scrollWork?.cancel()
         let work = DispatchWorkItem { [weak self] in self?.monitor.refresh(after: 0) }
         scrollWork = work
@@ -1027,6 +1047,41 @@ extension Coordinator {
                 DispatchQueue.main.async { self?.wordCard.show(help, ticket: ticket) }
             })
         }
+    }
+
+    /// After a double-click: when the selected word has other words, a small "Other words" button appears under
+    /// it. They are worked out now, so the card opens with them at once when the button is clicked.
+    private func offerWordPill() {
+        guard model.enabled, model.wordHelp, model.wordPill, !wordCard.isVisible else { return }
+        monitor.caretWord { [weak self] found in
+            guard let self, let found, found.selected, let rect = found.rect else { return }
+            let local = NSRange(location: found.range.location - found.offset, length: found.range.length)
+            self.pillField = found.element
+            self.checker.help(text: found.text, offset: found.offset, range: local, atCaret: false, partial: { [weak self] help in
+                DispatchQueue.main.async {
+                    guard let self, let help, help.kind == .synonyms, !help.options.isEmpty, !self.wordCard.isVisible,
+                          NSEvent.pressedMouseButtons == 0 else { return }
+                    self.wordPill.show(help, under: rect)
+                }
+            }, done: { [weak self] help in
+                DispatchQueue.main.async {
+                    guard let self else { return }
+                    self.wordPill.update(help)
+                    // the card was opened from the button before the model had finished: it gets the new order
+                    if let card = self.pillCard, card.range == help.range, card.word == help.word {
+                        self.wordCard.show(help, ticket: card.ticket)
+                    }
+                }
+            })
+        }
+    }
+
+    private func openPillCard(_ help: WordHelp, under rect: CGRect) {
+        guard let field = pillField else { return }
+        wordCardField = field
+        let ticket = wordCard.open(word: help.word, under: rect)
+        wordCard.show(help, ticket: ticket)
+        pillCard = (help.range, help.word, ticket)
     }
 
     /// Puts the word picked on the word card in place of the word. It goes into the fix history, so ⌃⌥Z and the

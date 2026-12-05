@@ -452,6 +452,8 @@ final class TextMonitor: @unchecked Sendable {
         let range: NSRange
         /// The caret is right after the word with nothing selected: the word may not be finished yet.
         let atEnd: Bool
+        /// The word was selected (double-clicked, or picked out by hand), not just touched by the caret.
+        let selected: Bool
         /// Where the word is on screen (AppKit coordinates), or nil when the app will not say.
         let rect: CGRect?
         let fieldKind: FieldKind
@@ -487,8 +489,8 @@ final class TextMonitor: @unchecked Sendable {
         let range = NSRange(location: window.location + local.location, length: local.length)
         let atEnd = sel.length == 0 && sel.location == NSMaxRange(range)
         let rect = rects(for: [range], in: el).first ?? nil
-        return CaretWord(element: el, text: text, offset: window.location, range: range, atEnd: atEnd, rect: rect,
-                         fieldKind: focusedKind)
+        return CaretWord(element: el, text: text, offset: window.location, range: range, atEnd: atEnd,
+                         selected: sel.length > 0, rect: rect, fieldKind: focusedKind)
     }
 
     /// Letters, and the apostrophes and hyphens inside a word ("don't", "well-known").

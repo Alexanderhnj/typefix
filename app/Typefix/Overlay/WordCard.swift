@@ -334,6 +334,109 @@ private struct Shimmer: ViewModifier {
     }
 }
 
+/// The small glass button that appears under a word the user double-clicks in a text field: "Other words". It
+/// only shows when there are other words to offer, never takes focus, and goes as soon as the user types,
+/// clicks elsewhere or scrolls, or after a few seconds.
+@MainActor
+final class WordPillController {
+    var onOpen: ((WordHelp, CGRect) -> Void)?
+    private let panel: SuggestionPanel
+    private let host: FirstClickHostingView<WordPillView>
+    private let state = WordPillState()
+    private var help: WordHelp?
+    private var anchor: CGRect = .zero
+    private var hideWork: DispatchWorkItem?
+
+    init() {
+        host = FirstClickHostingView(rootView: WordPillView(state: state))
+        panel = SuggestionPanel(contentRect: NSRect(x: 0, y: 0, width: 140, height: 40))
+        panel.contentView = host
+        state.open = { [weak self] in
+            guard let self, let help = self.help else { return }
+            let rect = self.anchor
+            self.hide()
+            self.onOpen?(help, rect)
+        }
+    }
+
+    var isVisible: Bool { panel.isVisible }
+    var frame: CGRect { panel.frame }
+
+    func show(_ h: WordHelp, under rect: CGRect) {
+        help = h
+        anchor = rect
+        host.layoutSubtreeIfNeeded()
+        let size = host.fittingSize
+        let screen = NSScreen.screens.first { $0.frame.contains(CGPoint(x: rect.midX, y: rect.midY)) } ?? NSScreen.main
+        let visible = screen?.visibleFrame ?? .zero
+        var origin = CGPoint(x: rect.minX - 12, y: rect.minY + 8 - size.height)
+        if origin.y < visible.minY { origin.y = rect.maxY - 8 }
+        origin.x = min(max(origin.x, visible.minX + 6), visible.maxX - size.width - 6)
+        panel.setFrame(CGRect(origin: origin, size: size), display: true)
+        state.appeared = false
+        panel.orderFrontRegardless()
+        withAnimation(.spring(response: 0.32, dampingFraction: 0.8)) { state.appeared = true }
+        hideWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            guard let self, !self.panel.frame.contains(NSEvent.mouseLocation) else { return }
+            self.hide()
+        }
+        hideWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5, execute: work)
+    }
+
+    /// Brings the model's order once it is ready, for when the pill is clicked.
+    func update(_ h: WordHelp) {
+        guard let old = help, old.range == h.range, old.word == h.word else { return }
+        help = h
+    }
+
+    func hide() {
+        hideWork?.cancel()
+        hideWork = nil
+        help = nil
+        guard panel.isVisible else { return }
+        withAnimation(.easeOut(duration: 0.12)) { state.appeared = false }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.13) { [weak self] in
+            guard let self, !self.state.appeared else { return }
+            self.panel.orderOut(nil)
+        }
+    }
+}
+
+@MainActor
+final class WordPillState: ObservableObject {
+    @Published var appeared = false
+    var open: () -> Void = {}
+}
+
+struct WordPillView: View {
+    @ObservedObject var state: WordPillState
+    @State private var hover = false
+
+    var body: some View {
+        Button { state.open() } label: {
+            HStack(spacing: 5) {
+                Image(systemName: "book.closed").symbolRenderingMode(.hierarchical).foregroundStyle(Color.accentColor)
+                Text("Other words")
+            }
+            .font(.system(size: 12, weight: .medium))
+            .padding(.horizontal, 11)
+            .padding(.vertical, 6)
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .glassCapsule(interactive: true)
+        .shadow(color: .black.opacity(hover ? 0.2 : 0.14), radius: hover ? 10 : 8, y: 4)
+        .scaleEffect(hover ? 1.04 : 1)
+        .onHover { h in withAnimation(.snappy(duration: 0.16)) { hover = h } }
+        .padding(12)  // room for the shadow inside the transparent panel
+        .scaleEffect(state.appeared ? 1 : 0.85, anchor: .top)
+        .opacity(state.appeared ? 1 : 0)
+        .offset(y: state.appeared ? 0 : -3)
+    }
+}
+
 /// The keys the word card listens to while it is open, taken before the app sees them: the arrows, Return, Tab
 /// and Escape. Every other key closes the card and goes on to the app untouched, so typing is never held up.
 /// The tap is only on while the card is open.
