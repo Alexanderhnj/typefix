@@ -41,6 +41,8 @@ final class WordHelper: @unchecked Sendable {
     /// How much better (log-probability) a newly found spelling must read than the card's first suggestion to go
     /// before it.
     static let rescueMargin = 2.0
+    /// And this much more for each unit of edit cost it is further from what was typed than the card's first.
+    static let rescuePerCost = 2.0
 
     init(engine: SpellEngine) { self.engine = engine }
 
@@ -51,6 +53,8 @@ final class WordHelper: @unchecked Sendable {
         let word: String
         let range: NSRange           // in the text that was given
         var options: [(word: String, prior: Double, sense: Int)]
+        /// Spellings that sound like what was typed (its own sound code, or a respelling's), lowercased.
+        var heard: Set<String> = []
     }
 
     /// `range`: the word, in `text`. `atCaret`: the caret is at its end, so it may be only the start of a word.
@@ -78,6 +82,7 @@ final class WordHelper: @unchecked Sendable {
             // a real word with no other words, at the caret: it may be the start of a longer one ("bureau")
         }
 
+        var heard: Set<String> = []
         // `far`: only found as a spelling more than a slip or two away
         var best: [String: (prior: Double, order: Int, far: Bool)] = [:]
         var order = 0
@@ -101,6 +106,7 @@ final class WordHelper: @unchecked Sendable {
             }
             for c in engine.soundAlikes(for: word, limit: 8) {
                 add(c.word, -1.2 * c.cost + logFreq(c.fe) - 0.3, far: c.cost > Self.farCost)
+                if c.phon { heard.insert(c.word.lowercased()) }
             }
         }
         var startsWords = false
@@ -123,7 +129,7 @@ final class WordHelper: @unchecked Sendable {
         let options = best.sorted { $0.value.prior != $1.value.prior ? $0.value.prior > $1.value.prior : $0.value.order < $1.value.order }
             .prefix(Self.spellingReads)
             .map { (word: matchCase(word, $0.key), prior: $0.value.prior, sense: 0) }
-        return Plan(kind: .spelling, word: word, range: range, options: Array(options))
+        return Plan(kind: .spelling, word: word, range: range, options: Array(options), heard: heard)
     }
 
     /// The options in the dictionary's order, as many as the card shows.
@@ -132,9 +138,10 @@ final class WordHelper: @unchecked Sendable {
     }
 
     /// For an underlined word's card: its own suggestions, which the checker already ordered, stay in their order.
-    /// A spelling found here that is not among them goes first only when it reads clearly better in the sentence
-    /// than the card's first ("yatch": yacht before hatch), and otherwise fills the card up to `count` after them.
-    /// Nil when nothing changes.
+    /// A word that sounds like what was typed and is not among them goes first only when it reads clearly better
+    /// in the sentence than the card's first ("yatch": yacht before hatch), the more so the further it is from what
+    /// was typed. Words from the everyday search were already weighed by the checker and never go first. Otherwise
+    /// what was found fills the card up to `count` after them. Nil when nothing changes.
     func rescue(_ plan: Plan, kept: [String], text: String, scorer: LMScorer, count: Int = 3) -> [String]? {
         let keptKeys = Set(kept.map { $0.lowercased() })
         let fresh = plan.options.indices.filter { !keptKeys.contains(plan.options[$0].word.lowercased()) }
@@ -148,11 +155,14 @@ final class WordHelper: @unchecked Sendable {
         }
         // a card with nothing on it ("fotograf") gets what was found
         guard let top = kept.first else { return order.prefix(count).map { words[$0] } }
-        guard let best = order.first else { return nil }
         let first = plan.options.first { $0.word.lowercased() == top.lowercased() }?.prior ?? 0
         let topScore = scores[words.count] + 0.5 * first
-        let bestScore = scores[best] + 0.5 * plan.options[fresh[best]].prior
-        if bestScore > topScore + Self.rescueMargin { return [words[best]] + kept }
+        let topCost = EditCost.cost(typed: plan.word, candidate: top)
+        if let best = order.first(where: { plan.heard.contains(words[$0].lowercased()) }) {
+            let bestScore = scores[best] + 0.5 * plan.options[fresh[best]].prior
+            let further = max(0, EditCost.cost(typed: plan.word, candidate: words[best]) - topCost)
+            if bestScore > topScore + Self.rescueMargin + Self.rescuePerCost * further { return [words[best]] + kept }
+        }
         guard kept.count < count else { return nil }
         return Array((kept + order.map { words[$0] }).prefix(count))
     }

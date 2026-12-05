@@ -87,7 +87,7 @@ extension SpellEngine {
                 let score = cost + penalty - 0.35 * log10(max(f, 1))
                 if let old = found[c], old.score <= score { continue }
                 found[c] = (score, Candidate(word: extra[c] ?? c, cost: cost, fe: f, ve: true, vd: validDA(c),
-                                             source: .phonetic, phon: penalty == 0))
+                                             source: .phonetic, phon: penalty < 0.5))
             }
         }
         return found.values.sorted { $0.score < $1.score }.prefix(limit).map { $0.candidate }
