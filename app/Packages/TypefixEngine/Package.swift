@@ -29,7 +29,7 @@ let package = Package(
                 .product(name: "MLXLMCommon", package: "mlx-swift-lm"),
                 .product(name: "Tokenizers", package: "swift-transformers"),
             ],
-            resources: [.copy("Resources/Dictionaries"), .copy("Resources/lexicon_en.tsv"), .copy("Resources/words_en.txt"), .copy("Resources/misspellings_en.txt"), .copy("Resources/misspellings_da.txt")],
+            resources: [.copy("Resources/Dictionaries"), .copy("Resources/lexicon_en.tsv"), .copy("Resources/words_en.txt"), .copy("Resources/misspellings_en.txt"), .copy("Resources/misspellings_da.txt"), .copy("Resources/thesaurus_en.txt")],
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
         .executableTarget(

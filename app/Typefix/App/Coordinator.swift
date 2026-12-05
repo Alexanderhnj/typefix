@@ -12,6 +12,10 @@ final class Coordinator {
     private let checker = Checker()
     private let overlay = OverlayController()
     private let panel = SuggestionPanelController()
+    /// The word card (⌃⌥W): spellings, or other words, for the word at the caret.
+    private let wordCard = WordCardController()
+    /// The field the word card's word is in.
+    private var wordCardField: AXUIElement?
     private var snapshot: TextSnapshot?
     private var findings: [Finding] = []
     private let ignored = LockedSet()
@@ -88,6 +92,7 @@ final class Coordinator {
             case .fixNearest: self?.fixNearest()
             case .undoLast: self?.undoLast()
             case .fixSentence: self?.fixSentence()
+            case .wordHelp: self?.wordHelp()
             }
         }
         if model.trusted { start() } else { model.watchTrust() }
@@ -113,9 +118,16 @@ final class Coordinator {
             checker.setOptions(options)
             monitor.refresh()
         }
-        if !model.enabled { overlay.clear(); panel.hide(); marks = [] }
+        if !model.enabled { overlay.clear(); panel.hide(); wordCard.hide(); marks = [] }
         if !model.autoFix { autoQueue.removeAll() }
-        model.shortcutTaken = !hotKeys.setEnabled(model.shortcuts && model.enabled)
+        let fixKeys: Set<HotKeys.Action> = [.fixNearest, .undoLast, .fixSentence]
+        var keys: Set<HotKeys.Action> = []
+        if model.enabled && model.shortcuts { keys.formUnion(fixKeys) }
+        if model.enabled && model.wordHelp { keys.insert(.wordHelp) }
+        hotKeys.setEnabled(keys)
+        model.shortcutTaken = model.enabled && model.shortcuts && fixKeys.contains { !hotKeys.holds($0) }
+        model.wordHelpTaken = model.enabled && model.wordHelp && !hotKeys.holds(.wordHelp)
+        if !model.enabled || !model.wordHelp { wordCard.hide() }
     }
 
     private func trackFrontApp() {
@@ -146,6 +158,7 @@ final class Coordinator {
             self.pasted.removeAll()
             self.overlay.clear(animated: true)
             self.panel.hide()
+            self.wordCard.hide()
         }
         monitor.onGeometryChange = { [weak self] in self?.reposition(typing: false) }
         monitor.onEdit = { [weak self] caret, delta in self?.edited(caret: caret, delta: delta) }
@@ -422,6 +435,7 @@ final class Coordinator {
         }
         panel.onUndo = { [weak self] m in self?.undo(m, keep: false) }
         panel.onKeepOriginal = { [weak self] m in self?.undo(m, keep: true) }
+        wordCard.onPick = { [weak self] help, word in self?.applyWordHelp(help, word) }
     }
 
     private func dismiss(word: String) {
@@ -467,9 +481,14 @@ final class Coordinator {
     private func installEventMonitors() {
         let moved: (NSEvent) -> Void = { [weak self] _ in MainActor.assumeIsolated { self?.mouseMoved() } }
         let scrolled: (NSEvent) -> Void = { [weak self] _ in MainActor.assumeIsolated { self?.scrolled() } }
-        let clicked: (NSEvent) -> Void = { [weak self] _ in
+        let clicked: (NSEvent) -> Void = { [weak self] e in
             MainActor.assumeIsolated {
-                guard let self, self.panel.isVisible, !self.panel.frame.contains(NSEvent.mouseLocation) else { return }
+                guard let self else { return }
+                // a click anywhere but on the word card closes it (its own keys close it from the key tap)
+                if e.type != .keyDown, self.wordCard.isVisible, !self.wordCard.frame.contains(NSEvent.mouseLocation) {
+                    self.wordCard.hide()
+                }
+                guard self.panel.isVisible, !self.panel.frame.contains(NSEvent.mouseLocation) else { return }
                 self.panel.hide()
             }
         }
@@ -554,6 +573,7 @@ final class Coordinator {
         guard !findings.isEmpty || !marks.isEmpty else { return }
         overlay.hideForScroll()
         panel.hide()
+        wordCard.hide()
         scrollWork?.cancel()
         let work = DispatchWorkItem { [weak self] in self?.monitor.refresh(after: 0) }
         scrollWork = work
@@ -971,6 +991,73 @@ extension Coordinator {
                 }
                 guard !batch.isEmpty else { NSSound.beep(); return }
                 self.autoFix(batch)
+            }
+        }
+    }
+
+    /// The shortcut (⌃⌥W): opens the word card for the word at the caret, or the selected word. The card shows up
+    /// at once with the word; the spellings or other words follow from the dictionary a moment later, and the
+    /// model's order after that.
+    fileprivate func wordHelp() {
+        guard model.enabled, model.wordHelp else { return }
+        panel.hide()
+        if wordCard.isVisible { wordCard.hide(); return }  // the shortcut again closes it
+        monitor.caretWord { [weak self] found in
+            guard let self else { return }
+            let mouse = NSEvent.mouseLocation
+            guard let found else {
+                // no field, or no word at the caret: say so where the user is looking
+                let t = self.wordCard.open(word: "", under: CGRect(x: mouse.x, y: mouse.y - 8, width: 1, height: 16))
+                self.wordCard.nothing(ticket: t)
+                return
+            }
+            let local = NSRange(location: found.range.location - found.offset, length: found.range.length)
+            let word = (found.text as NSString).substring(with: local)
+            // an app that will not say where its words are: the card opens at the pointer
+            let rect = found.rect ?? CGRect(x: mouse.x, y: mouse.y - 8, width: 1, height: 16)
+            let ticket = self.wordCard.open(word: word, under: rect)
+            self.wordCardField = found.element
+            Log.debug("word help \(word) atEnd=\(found.atEnd)")
+            self.checker.help(text: found.text, offset: found.offset, range: local, atCaret: found.atEnd, partial: { [weak self] help in
+                DispatchQueue.main.async {
+                    guard let self else { return }
+                    if let help { self.wordCard.show(help, ticket: ticket) } else { self.wordCard.nothing(ticket: ticket) }
+                }
+            }, done: { [weak self] help in
+                DispatchQueue.main.async { self?.wordCard.show(help, ticket: ticket) }
+            })
+        }
+    }
+
+    /// Puts the word picked on the word card in place of the word. It goes into the fix history, so ⌃⌥Z and the
+    /// menu can put the old word back.
+    private func applyWordHelp(_ help: WordHelp, _ choice: String) {
+        guard let element = wordCardField else { return }
+        let monitor = self.monitor
+        monitor.queue.async {
+            let before = AX.selection(element)
+            let ok = KeyHold.shared.during {
+                TextReplacer.replace(in: element, range: help.range, expected: help.word, with: choice, keysReachField: true)
+            }
+            // the word was selected: the caret goes after the new word, as after typing it
+            if ok, let before, before.length > 0, NSIntersectionRange(before, help.range).length == help.range.length {
+                AX.setSelection(element, NSRange(location: help.range.location + (choice as NSString).length, length: 0))
+            }
+            DispatchQueue.main.async {
+                Log.debug("word help \(help.word) -> \(choice): \(ok)")
+                if ok {
+                    self.lastEdit = Date()
+                    self.record(original: help.word, fixed: choice, automatic: false, element: element,
+                                location: help.range.location)
+                    // the chosen word is the writer's: auto mode leaves it alone, and a spelling they asked for
+                    // tells the learner the typed word was a slip
+                    self.settle(choice, at: help.range.location)
+                    if help.kind == .spelling { self.learner.corrected(help.word) }
+                    self.model.count(fixed: help.kind == .spelling ? 1 : 0)
+                } else {
+                    NSSound.beep()
+                }
+                self.monitor.refresh(after: 0.12)
             }
         }
     }

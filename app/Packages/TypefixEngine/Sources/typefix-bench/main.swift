@@ -4,6 +4,7 @@
 //   swift run -c release typefix-bench missingspace [--sample N]      missing-space recall against wrong splits
 //   swift run -c release typefix-bench scenarios [--lm] [file]        what each line of a file gets, to read by eye
 //   swift run -c release typefix-bench speed [--lm]                   time per pause while typing
+//   swift run -c release typefix-bench help [--lm] [--synonyms]       words spelled by ear (hard_en), and other words
 //   swift run -c release typefix-bench load                           start time and memory
 //   swift run -c release typefix-bench memory                         memory with the model through long sentences
 //
@@ -27,6 +28,7 @@ func option(_ name: String) -> String? {
     return args[i + 1]
 }
 let useLM = flag("--lm")
+let showSynonyms = flag("--synonyms")
 if let d = option("--drop").flatMap(Double.init) { EditCost.setDropCost(d) }
 let sampleSize = Int(option("--sample") ?? "0") ?? 0
 let repository = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
@@ -487,6 +489,70 @@ case "paste":
         print("\((text as NSString).length) characters, \(pasted.findings.count) findings: first check \(Int(pasted.partial)) ms "
               + "(all \(Int(pasted.done)) ms); typing after it p50 \(Int(quantile(typed, 0.5))) max \(Int(typed.max() ?? 0)) ms "
               + "(all p50 \(Int(quantile(typedDone, 0.5))) max \(Int(typedDone.max() ?? 0)) ms)")
+    }
+case "help":
+    // Words spelled by ear (hard_en): is the right word on the red underline's card, and on the word card, and
+    // how long the word card takes. --synonyms also prints the other words offered for a few sentences.
+    let pipeline = Pipeline(model: useLM)
+    func ask(_ text: String, _ range: NSRange, atCaret: Bool = false) -> (WordHelp?, Double) {
+        let finished = DispatchSemaphore(value: 0)
+        let start = now()
+        nonisolated(unsafe) var out: WordHelp?
+        nonisolated(unsafe) var waiting = true
+        pipeline.checker.help(text: text, offset: 0, range: range, atCaret: atCaret, partial: { help in
+            out = help
+            // without the model, or with nothing to order, the dictionary's answer is the last
+            if help == nil || !useLM || (help?.options.count ?? 0) <= 1 { waiting = false; finished.signal() }
+        }, done: { help in
+            out = help
+            if waiting { waiting = false; finished.signal() }
+        })
+        finished.wait()
+        return (out, now() - start)
+    }
+    var n = 0, card1 = 0, card3 = 0, help1 = 0, help3 = 0, help5 = 0
+    var times: [Double] = []
+    var misses: [String] = []
+    for r in rows("hard_en") {
+        guard let text = r["text"] as? String, let start = r["start"] as? Int, let end = r["end"] as? Int,
+              let gold = (r["gold"] as? String)?.lowercased() else { continue }
+        let range = utf16Range(text, start, end)
+        n += 1
+        let found = pipeline.run(text).findings.first { $0.range.location == range.location }
+        let card = found?.suggestions.map { $0.lowercased() } ?? []
+        if card.first == gold { card1 += 1 }
+        if card.prefix(3).contains(gold) { card3 += 1 }
+        let (help, ms) = ask(text, range)
+        times.append(ms)
+        let options = help?.options.map { $0.lowercased() } ?? []
+        if options.first == gold { help1 += 1 }
+        if options.prefix(3).contains(gold) { help3 += 1 }
+        if options.prefix(5).contains(gold) { help5 += 1 }
+        if !options.prefix(5).contains(gold) || card.first != gold {
+            misses.append("\(r["typo"] ?? "") -> \(gold): card \(card.prefix(3).joined(separator: "/")), word card \(options.prefix(5).joined(separator: "/"))")
+        }
+    }
+    print("hard_en \(n) words spelled by ear\(useLM ? " (with the model)" : "")")
+    print("  underline card: right word first \(percent(card1, n)), in the 3 shown \(percent(card3, n))")
+    print("  word card:      right word first \(percent(help1, n)), in the first 3 \(percent(help3, n)), in the 5 shown \(percent(help5, n))")
+    print(String(format: "  word card time p50 %.0f ms, p95 %.0f ms", quantile(times, 0.5), quantile(times, 0.95)))
+    misses.forEach { print("   ", $0) }
+    // half-typed words, at the caret
+    for (text, part) in [("There is so much bureauc", "bureauc"), ("I need to acomod", "acomod"), ("It was absolut", "absolut"),
+                         ("The restaur", "restaur"), ("We should definit", "definit")] {
+        let (help, ms) = ask(text, (text as NSString).range(of: part, options: .backwards), atCaret: true)
+        print(String(format: "  %@ -> %@ (%.0f ms)", part, help?.options.joined(separator: " / ") ?? "-", ms))
+    }
+    if showSynonyms {
+        for (text, word) in [("I walked home after work.", "walked"), ("She is a very smart student.", "smart"),
+                             ("He wore a smart suit to the wedding.", "smart"), ("It was a big mistake.", "big"),
+                             ("We need a quick answer.", "quick"), ("The results were very important.", "important"),
+                             ("I think we should leave.", "think"), ("She said she was happy.", "happy"),
+                             ("He drove his car to the office.", "car"), ("Can you help me with this?", "help"),
+                             ("The bright light hurt my eyes.", "bright"), ("She is a bright student.", "bright")] {
+            let (help, ms) = ask(text, (text as NSString).range(of: word))
+            print(String(format: "  %@ [%@] -> %@ (%.0f ms)", text, word, help?.options.joined(separator: ", ") ?? "-", ms))
+        }
     }
 case "load":
     let base = footprintMB()
