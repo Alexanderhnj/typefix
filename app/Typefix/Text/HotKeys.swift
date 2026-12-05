@@ -2,45 +2,52 @@ import Carbon.HIToolbox
 import Foundation
 import TypefixEngine
 
-/// The global keyboard shortcuts, off unless the user turns them on. While on they claim these three key
-/// combinations in every app. They read no other key and need no extra permission.
+/// The global keyboard shortcuts. The fix shortcuts are off unless the user turns them on; word help is on unless
+/// they turn it off. While on, each claims its key combination in every app. They read no other key and need no
+/// extra permission.
 @MainActor
 final class HotKeys {
-    enum Action: UInt32 { case fixNearest = 1, undoLast = 2, fixSentence = 3 }
+    enum Action: UInt32, CaseIterable { case fixNearest = 1, undoLast = 2, fixSentence = 3, wordHelp = 4 }
 
     /// Only the right labels for the keys on QWERTY keyboards: the codes are positions, not letters.
     static let fixLabel = "\u{2303}\u{2325}F"
     static let undoLabel = "\u{2303}\u{2325}Z"
     static let sentenceLabel = "\u{2303}\u{2325}S"
+    static let wordLabel = "\u{2303}\u{2325}W"
 
     var onPress: ((Action) -> Void)?
-    private var refs: [EventHotKeyRef] = []
+    private var refs: [Action: EventHotKeyRef] = [:]
     private var handler: EventHandlerRef?
-    private var isOn = false
+    private var on: Set<Action> = []
 
-    /// Turns the shortcuts on or off. False when another app already holds one of them.
+    /// Claims exactly these shortcuts. False when another app already holds one of them.
     @discardableResult
-    func setEnabled(_ on: Bool) -> Bool {
-        guard on != isOn else { return !on || refs.count == Self.keys.count }
-        isOn = on
-        guard on else { unregister(); return true }
+    func setEnabled(_ actions: Set<Action>) -> Bool {
+        guard actions != on else { return Set(refs.keys) == on }
+        unregister()
+        on = actions
+        guard !actions.isEmpty else { return true }
         installHandler()
         let modifiers = UInt32(controlKey | optionKey)
-        for (action, key) in Self.keys {
+        for (action, key) in Self.keys where actions.contains(action) {
             var ref: EventHotKeyRef?
             let id = EventHotKeyID(signature: Self.signature, id: action.rawValue)
             let status = RegisterEventHotKey(UInt32(key), modifiers, id, GetApplicationEventTarget(), 0, &ref)
-            if status == noErr, let ref { refs.append(ref) } else { Log.debug("hot key \(action) not free: \(status)") }
+            if status == noErr, let ref { refs[action] = ref } else { Log.debug("hot key \(action) not free: \(status)") }
         }
-        return refs.count == Self.keys.count
+        return Set(refs.keys) == on
     }
 
-    private static let keys: [(Action, Int)] = [(.fixNearest, kVK_ANSI_F), (.undoLast, kVK_ANSI_Z), (.fixSentence, kVK_ANSI_S)]
+    /// True when this shortcut is claimed and works.
+    func holds(_ action: Action) -> Bool { refs[action] != nil }
+
+    private static let keys: [(Action, Int)] = [(.fixNearest, kVK_ANSI_F), (.undoLast, kVK_ANSI_Z), (.fixSentence, kVK_ANSI_S),
+                                                (.wordHelp, kVK_ANSI_W)]
 
     nonisolated private static let signature: OSType = 0x5459_4658  // "TYFX"
 
     private func unregister() {
-        refs.forEach { UnregisterEventHotKey($0) }
+        refs.values.forEach { UnregisterEventHotKey($0) }
         refs.removeAll()
     }
 

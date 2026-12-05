@@ -22,6 +22,7 @@
 		A1F477D76A0EF0AEFFD8FE14 /* Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = F81AB2321F674C6A5943490A /* Onboarding.swift */; };
 		D130DEA5B26604C0FECCFBCA /* OverlayController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F64AE4774A261AEE42F4C905 /* OverlayController.swift */; };
 		DAABCBE63736DCDD0E6022C3 /* SuggestionPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29CD41417CF53AE858A74B3D /* SuggestionPanel.swift */; };
+		7C1D2E3F4A5B6C7D8E9F0A1B /* WordCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D2E3F4A5B6C7D8E9F0A1B2C /* WordCard.swift */; };
 		E574960EC6545F50D3392205 /* ModelStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40F4C9C931088AFA1561F1D5 /* ModelStore.swift */; };
 		E98F7AEA5CB0F6465E597936 /* TypefixEngine in Frameworks */ = {isa = PBXBuildFile; productRef = E7C072B44BB8CD246B42C2A5 /* TypefixEngine */; };
 		F77CF98932B548707C824BAB /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC2FB65D27CA2F50C03C404F /* MenuView.swift */; };
@@ -34,6 +35,7 @@
 		0DCFE96CAE44854C5713251B /* Coordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coordinator.swift; sourceTree = "<group>"; };
 		1F5E394714BCBF9FF151355A /* Typefix.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Typefix.entitlements; sourceTree = "<group>"; };
 		29CD41417CF53AE858A74B3D /* SuggestionPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggestionPanel.swift; sourceTree = "<group>"; };
+		8D2E3F4A5B6C7D8E9F0A1B2C /* WordCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordCard.swift; sourceTree = "<group>"; };
 		2C023D160CBCF6372ADE3F67 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		405146DC44AFCE574939CB95 /* Glass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glass.swift; sourceTree = "<group>"; };
 		40F4C9C931088AFA1561F1D5 /* ModelStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelStore.swift; sourceTree = "<group>"; };
@@ -100,6 +102,7 @@
 				9E80FE2CE5152BDC8493E5D2 /* Occlusion.swift */,
 				F64AE4774A261AEE42F4C905 /* OverlayController.swift */,
 				29CD41417CF53AE858A74B3D /* SuggestionPanel.swift */,
+				8D2E3F4A5B6C7D8E9F0A1B2C /* WordCard.swift */,
 			);
 			path = Overlay;
 			sourceTree = "<group>";
@@ -242,6 +245,7 @@
 				D130DEA5B26604C0FECCFBCA /* OverlayController.swift in Sources */,
 				7C63A8DBA0721BA180DE0D5D /* SettingsView.swift in Sources */,
 				DAABCBE63736DCDD0E6022C3 /* SuggestionPanel.swift in Sources */,
+				7C1D2E3F4A5B6C7D8E9F0A1B /* WordCard.swift in Sources */,
 				94AB19254609B5C49802D4C6 /* TextEstimate.swift in Sources */,
 				9B6BB9EF1EEB4F5CECB55467 /* TextMonitor.swift in Sources */,
 				806EC4007A9C129C48674EC3 /* TextReplacer.swift in Sources */,

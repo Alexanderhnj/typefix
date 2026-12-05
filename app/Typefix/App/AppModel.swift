@@ -72,6 +72,11 @@ final class AppModel: ObservableObject {
     /// Global shortcuts: fix the typo nearest the caret, undo the last fix.
     @Published var shortcuts: Bool { didSet { defaults.set(shortcuts, forKey: "shortcuts"); onChange?() } }
     @Published var shortcutTaken = false
+    /// Word help (⌃⌥W): spellings, or other words, for the word at the caret. On unless turned off.
+    @Published var wordHelp: Bool { didSet { defaults.set(wordHelp, forKey: "wordHelp"); onChange?() } }
+    @Published var wordHelpTaken = false
+    /// An "Other words" button under a word the user double-clicks.
+    @Published var wordPill: Bool { didSet { defaults.set(wordPill, forKey: "wordPill"); onChange?() } }
     @Published var launchAtLogin: Bool = SMAppService.mainApp.status == .enabled {
         didSet {
             do {
@@ -90,7 +95,8 @@ final class AppModel: ObservableObject {
 
     init() {
         defaults.register(defaults: ["enabled": true, "showSuspicious": true, "autoFix": true, "capitals": true,
-                                      "grammar": true, "learnWords": true])
+                                      "grammar": true, "learnWords": true, "wordHelp": true,
+                                      "wordPill": true])
         enabled = defaults.bool(forKey: "enabled")
         showSuspicious = defaults.bool(forKey: "showSuspicious")
         autoFix = defaults.bool(forKey: "autoFix")
@@ -99,6 +105,8 @@ final class AppModel: ObservableObject {
         learnWords = defaults.bool(forKey: "learnWords")
         keepTypos = defaults.bool(forKey: "keepTypos")
         shortcuts = defaults.bool(forKey: "shortcuts")
+        wordHelp = defaults.bool(forKey: "wordHelp")
+        wordPill = defaults.bool(forKey: "wordPill")
         mainLanguage = defaults.string(forKey: "mainLanguage") ?? "en"
         otherLanguages = defaults.stringArray(forKey: "otherLanguages") ?? ["da"]
         let apps = ExcludedApps.merged(stored: defaults.stringArray(forKey: "excluded"),

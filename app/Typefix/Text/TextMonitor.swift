@@ -439,6 +439,95 @@ final class TextMonitor: @unchecked Sendable {
     /// True while `snap` is still the newest reading of the field.
     func isCurrent(_ snap: TextSnapshot) -> Bool { snap.generation == generation }
 
+    // MARK: the word at the caret (word help)
+
+    /// The word word help is about, read fresh from the field: the selected word, or the word the caret is in or
+    /// has just finished.
+    struct CaretWord {
+        let element: AXUIElement
+        /// A stretch of the field around the word, and where it starts in the field (UTF-16).
+        let text: String
+        let offset: Int
+        /// The word, in the field's full text.
+        let range: NSRange
+        /// The caret is right after the word with nothing selected: the word may not be finished yet.
+        let atEnd: Bool
+        /// The word was selected (double-clicked, or picked out by hand), not just touched by the caret.
+        let selected: Bool
+        /// Where the word is on screen (AppKit coordinates), or nil when the app will not say.
+        let rect: CGRect?
+        let fieldKind: FieldKind
+    }
+
+    /// Reads the word at the caret on the AX queue and hands it to `done` on the main thread (nil: no word there,
+    /// no field, or a field Typefix does not read).
+    func caretWord(_ done: @escaping @MainActor (CaretWord?) -> Void) {
+        queue.async {
+            let word = self.readCaretWord()
+            DispatchQueue.main.async { MainActor.assumeIsolated { done(word) } }
+        }
+    }
+
+    private func readCaretWord() -> CaretWord? {
+        guard enabled, let el = focused, !IsSecureEventInputEnabled() else { return nil }
+        if let b = bundleID, excluded.contains(b) { return nil }
+        guard let sel = AX.selection(el) else { return nil }
+        let count = AX.characterCount(el)
+        let start = max(0, sel.location - 400)
+        var end = sel.location + sel.length + 200
+        if let count { end = min(end, count) }
+        guard end > start else { return nil }
+        var window = NSRange(location: start, length: end - start)
+        var text = AX.string(el, in: window)
+        if text == nil, let value: String = AX.attribute(el, kAXValueAttribute) {
+            let ns = value as NSString
+            window = NSIntersectionRange(window, NSRange(location: 0, length: ns.length))
+            text = ns.substring(with: window)
+        }
+        guard let text, let local = Self.wordRange(in: text as NSString, selection: NSRange(location: sel.location - window.location, length: sel.length))
+        else { return nil }
+        let range = NSRange(location: window.location + local.location, length: local.length)
+        let atEnd = sel.length == 0 && sel.location == NSMaxRange(range)
+        let rect = rects(for: [range], in: el).first ?? nil
+        return CaretWord(element: el, text: text, offset: window.location, range: range, atEnd: atEnd,
+                         selected: sel.length > 0, rect: rect, fieldKind: focusedKind)
+    }
+
+    /// Letters, and the apostrophes and hyphens inside a word ("don't", "well-known").
+    private static let wordInside = CharacterSet.letters.union(CharacterSet(charactersIn: "'\u{2019}-"))
+
+    /// The word for word help in `text`, given the selection there: a selected word (one word, spaces around it
+    /// trimmed), else the word the caret is in or right after ("walked|", "wal|ked", "walked |").
+    static func wordRange(in text: NSString, selection sel: NSRange) -> NSRange? {
+        func isWord(_ i: Int) -> Bool {
+            i >= 0 && i < text.length && (Unicode.Scalar(text.character(at: i)).map(wordInside.contains) ?? false)
+        }
+        guard sel.location >= 0, NSMaxRange(sel) <= text.length else { return nil }
+        var lo: Int, hi: Int
+        if sel.length > 0 {
+            lo = sel.location; hi = NSMaxRange(sel)
+            while lo < hi, !isWord(lo) { lo += 1 }
+            while hi > lo, !isWord(hi - 1) { hi -= 1 }
+            guard hi > lo, (lo..<hi).allSatisfy(isWord), hi - lo <= 40 else { return nil }
+        } else {
+            var caret = sel.location
+            // just after a word and a space: the word just finished
+            if !isWord(caret - 1), !isWord(caret), caret > 0,
+               let c = Unicode.Scalar(text.character(at: caret - 1)), c == " " {
+                caret -= 1
+            }
+            lo = caret; hi = caret
+            while isWord(lo - 1) { lo -= 1 }
+            while isWord(hi) { hi += 1 }
+        }
+        // apostrophes and hyphens at the edges are quotes and dashes, not part of the word
+        let edge = CharacterSet(charactersIn: "'\u{2019}-")
+        while lo < hi, let c = Unicode.Scalar(text.character(at: lo)), edge.contains(c) { lo += 1 }
+        while hi > lo, let c = Unicode.Scalar(text.character(at: hi - 1)), edge.contains(c) { hi -= 1 }
+        guard hi > lo, hi - lo <= 40 else { return nil }
+        return NSRange(location: lo, length: hi - lo)
+    }
+
     // MARK: where the words are on screen
 
     /// A word's box as last measured (Accessibility coordinates). A box found through the field's text pieces

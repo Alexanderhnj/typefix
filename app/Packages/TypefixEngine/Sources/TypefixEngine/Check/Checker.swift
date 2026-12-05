@@ -87,7 +87,7 @@ public struct CheckInput: Sendable {
 public final class Checker: @unchecked Sendable {
     let queue = DispatchQueue(label: "dk.typefix.check", qos: .userInitiated)
     /// The model's work. A newer snapshot stops the running job at its next word.
-    private let modelQueue = DispatchQueue(label: "dk.typefix.model", qos: .userInitiated)
+    let modelQueue = DispatchQueue(label: "dk.typefix.model", qos: .userInitiated)
     private(set) var corrector: Corrector?
     /// Capital letters, grammar rules and languages, from Settings (the queue's copy).
     private var options = CheckOptions()
@@ -104,6 +104,10 @@ public final class Checker: @unchecked Sendable {
     /// Danish fixes per word in its sentence, with ("lm") and without the model.
     private var danishVerdicts: [String: DanishVerdict] = [:]
     private var verdictOrder: [String] = []
+    /// Spelling help for words far from any word, by the word and what comes before it.
+    private var helpCache: [String: [String]] = [:]
+    /// Spellings and other words for the word card, and for words far from any word. Set once the engine loads.
+    private(set) var wordHelper: WordHelper?
     private let lock = NSLock()
     private var latest = 0
 
@@ -122,6 +126,7 @@ public final class Checker: @unchecked Sendable {
                 engine.setPersonalWords(personal)
                 engine.setLearnedFixes(self.learnedFixes)
                 self.corrector = Corrector(engine: engine)
+                self.wordHelper = WordHelper(engine: engine)
                 state(.dictionaryReady)
             } catch {
                 state(.failed("Could not load the dictionaries."))
@@ -259,6 +264,7 @@ public final class Checker: @unchecked Sendable {
         withCaches {
             cacheEpoch += 1
             verdicts.removeAll(); verdictOrder.removeAll(); contextCache.removeAll(); danishVerdicts.removeAll()
+            helpCache.removeAll()
         }
     }
 
@@ -354,6 +360,7 @@ public final class Checker: @unchecked Sendable {
                     if !settled { pendingLM.append((issue, key)) }
                 }
             }
+            if hasLM { quick = quick.map { self.knownBetterSpelling($0, snap, plan) } }
             Log.debug("partial \(quick.map { "\($0.word)->\($0.suggestions.first ?? "-")" }) pendingLM=\(pendingLM.count)")
             let contextChecker = self.withCaches { self.context }
             let danishPending = hasLM && others.contains { $0.danish }
@@ -396,6 +403,8 @@ public final class Checker: @unchecked Sendable {
                 ?? (job.hasLM ? corrector.settledVerdict(for: issue, in: snap.text) : corrector.verdictWithoutLM(for: issue, in: snap.text))
             return v.flatMap { Self.spellingFinding(issue, $0, ranked: true, snap, job.starts, &counts) }
         }
+        // a word far from every word ("nesesery", "fenomenon"): the words that sound like it are read too
+        final = final.map { betterSpelling($0, job) }
         // ranked spelling fixes go out now, so the real-word check below does not hold them up
         if !job.pending.isEmpty, job.context != nil, isLatest(snap.generation) { partial(final) }
 
@@ -411,6 +420,61 @@ public final class Checker: @unchecked Sendable {
         final += context
         Log.debug("final \(final.map { "\($0.word)->\($0.suggestions.joined(separator: "/"))\($0.context ? "*" : "")" })")
         if isLatest(snap.generation) { done(final) }
+    }
+
+    /// Spelling help for an underlined word with nothing within one slip of it, which is what a word spelled by
+    /// ear looks like: the words that sound like it join the dictionary's, and the model orders them for the
+    /// sentence. Only the card's suggestions change; such a word is never fixed on its own.
+    private func betterSpelling(_ f: Finding, _ job: ModelJob) -> Finding {
+        guard let place = helpKey(f, job.snap, job.plan), let helper = wordHelper,
+              let scorer = job.corrector.scorer, isLatest(job.snap.generation) else { return f }
+        let key = place.key, local = place.local, capital = place.capital
+        var options = withCaches { helpCache[key] }
+        if options == nil {
+            guard let plan = helper.plan(text: job.snap.text, range: local, atCaret: false, keep: f.suggestions),
+                  plan.kind == .spelling, plan.options.count > 1 else { return f }
+            let found = Array(helper.ranked(plan, text: job.snap.text, scorer: scorer).prefix(3))
+            withCaches {
+                guard job.epoch == cacheEpoch else { return }
+                if helpCache.count > 400 { helpCache.removeAll() }
+                helpCache[key] = found
+            }
+            options = found
+        }
+        guard let options, !options.isEmpty else { return f }
+        var g = f
+        g.suggestions = options.map { capital ? Self.capitalised($0) : $0 }
+        return g
+    }
+
+    /// The suggestions `betterSpelling` found for this word before, so the quick result shows them too and the
+    /// card does not switch back and forth while the sentence is read again.
+    private func knownBetterSpelling(_ f: Finding, _ snap: CheckInput, _ plan: [(range: NSRange, language: SentenceLanguage)]) -> Finding {
+        guard let place = helpKey(f, snap, plan), let options = withCaches({ helpCache[place.key] }), !options.isEmpty
+        else { return f }
+        var g = f
+        g.suggestions = options.map { place.capital ? Self.capitalised($0) : $0 }
+        return g
+    }
+
+    /// Which underlined words get spelling help, and the key their help is kept under: the word and what comes
+    /// before it. Also where the word is in the text, and whether its suggestions carry a sentence start's capital.
+    private func helpKey(_ f: Finding, _ snap: CheckInput, _ plan: [(range: NSRange, language: SentenceLanguage)])
+        -> (key: String, local: NSRange, capital: Bool)? {
+        guard f.flag == .unknown, f.ranked, !f.autoFixable, !f.closeFix, !f.danish, !f.capital, f.title == nil,
+              !f.context, f.word.count >= 4 else { return nil }
+        let ns = snap.text as NSString
+        let local = NSRange(location: f.range.location - snap.offset, length: f.range.length)
+        guard local.location >= 0, NSMaxRange(local) <= ns.length,
+              Self.language(at: local.location, plan) == .english else { return nil }
+        // a capital in the middle of a sentence may be a name
+        let before = ns.substring(to: local.location).trimmingCharacters(in: .whitespacesAndNewlines)
+        if f.word.first?.isUppercase == true, let last = before.last, !".!?".contains(last) { return nil }
+        // at a sentence start the suggestions carry its capital ("Nesesary" for "nesesary"), and so do these
+        let capital = f.word.first?.isLowercase == true && f.suggestions.first?.first?.isUppercase == true
+        let from = max(0, local.location - 80)
+        let key = f.word + "\u{1}" + ns.substring(with: NSRange(location: from, length: local.location - from))
+        return (key: key, local: local, capital: capital)
     }
 
     private static func language(at location: Int, _ plan: [(range: NSRange, language: SentenceLanguage)]) -> SentenceLanguage {

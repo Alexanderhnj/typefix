@@ -157,6 +157,32 @@ struct GeneralSettings: View {
                     }
                 }
                 .disabled(!model.enabled)
+                Toggle(isOn: $model.wordHelp) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Word help")
+                        Text("Press \(HotKeys.wordLabel) in a word for other ways to spell it, or other words that mean the same and fit the sentence. Use the arrow keys and Return to pick one, or click it.")
+                            .font(.system(size: 11))
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if model.wordHelpTaken {
+                            Text("Another app is using \(HotKeys.wordLabel), so it will not work until that app lets it go.")
+                                .font(.system(size: 11))
+                                .foregroundStyle(.orange)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+                .disabled(!model.enabled)
+                Toggle(isOn: $model.wordPill) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Other words on double-click")
+                        Text("Double-click a word in a text field and an \u{201C}Other words\u{201D} button appears under it. It goes as soon as you type.")
+                            .font(.system(size: 11))
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .disabled(!model.enabled || !model.wordHelp)
                 Toggle(isOn: $model.shortcuts) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Keyboard shortcuts")
