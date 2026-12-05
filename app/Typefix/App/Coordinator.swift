@@ -44,6 +44,14 @@ final class Coordinator {
         var restored = false    // they put the typed word back, and that has been learned
     }
     private var fixedSpots: [FixedSpot] = []
+    /// Text pasted into this field (or put in by another app, or by dictation): underlined like any other, but
+    /// never changed on its own. Auto mode is for what the user types.
+    private var pasted = TextSpans()
+    private var lastPasteKey = Date.distantPast
+    /// One measuring of the underlines at a time; edits made meanwhile are measured once it is done (true when
+    /// all of those came from typing).
+    private var repositioning = false
+    private var repositionAgain: Bool?
     private var autoBusy = false
     private var lastTyped = Date.distantPast       // last key that typed text
     private var lastCorrection = Date.distantPast  // last delete, arrow, shortcut or click: the user is editing
@@ -135,25 +143,39 @@ final class Coordinator {
             self.autoQueue.removeAll()
             self.autoTried.removeAll()  // keyed by position, so it only means something within one field
             self.fixedSpots.removeAll()
+            self.pasted.removeAll()
             self.overlay.clear(animated: true)
             self.panel.hide()
         }
-        monitor.onGeometryChange = { [weak self] in self?.reposition() }
+        monitor.onGeometryChange = { [weak self] in self?.reposition(typing: false) }
         monitor.onEdit = { [weak self] caret, delta in self?.edited(caret: caret, delta: delta) }
         let monitor = self.monitor, checker = self.checker, ignored = self.ignored
         // Looks up where each finding is on screen (AX queue), then draws (main).
         let place: @Sendable ([Finding], TextSnapshot, Bool) -> Void = { [weak self] found, snap, final in
             monitor.queue.async {
                 guard monitor.isCurrent(snap) else { return }
-                let rects = monitor.rects(for: found.map(\.range), in: snap.element)
-                let placed = zip(found, rects).compactMap { f, r -> Finding? in
-                    guard let r else { return nil }
+                // what was typed while the text was checked moves the words after it, and drops a word it touched
+                var snap = snap
+                let fresh = monitor.editSeq == snap.edits
+                snap.selection = monitor.selection(since: snap)
+                var moved: [Finding] = []
+                for (f, range) in zip(found, monitor.current(found.map(\.range), since: snap.edits)) {
+                    guard let range else { continue }
                     var f = f
-                    f.rect = r
-                    return f
+                    f.range = range
+                    f.rect = .zero
+                    moved.append(f)
                 }
+                // only the words nearest the caret are measured: after a big paste the rest wait their turn. A word
+                // without a box is still fixed, it just has no underline.
+                let caret = snap.selection?.location ?? snap.offset
+                let near = moved.indices.sorted {
+                    abs(moved[$0].range.location - caret) < abs(moved[$1].range.location - caret)
+                }.prefix(Coordinator.measuredLimit)
+                let rects = monitor.rects(for: near.map { moved[$0].range }, in: snap.element)
+                for (i, rect) in zip(near, rects) { moved[i].rect = rect ?? .zero }
                 let clip = snap.frame?.flippedToCocoa
-                DispatchQueue.main.async { self?.show(placed, snap, clip: clip, final: final) }
+                DispatchQueue.main.async { self?.show(moved, snap, clip: clip, final: final, fresh: fresh) }
             }
         }
         monitor.onSnapshot = { snap in
@@ -162,7 +184,8 @@ final class Coordinator {
         }
     }
 
-    private func show(_ placed: [Finding], _ snap: TextSnapshot, clip: CGRect?, final: Bool) {
+    /// `fresh`: nothing was typed since the field was read, so `snap.text` is the field's text as it is now.
+    private func show(_ placed: [Finding], _ snap: TextSnapshot, clip: CGRect?, final: Bool, fresh: Bool) {
         guard model.enabled else { return }
         var list = placed
         if !final {
@@ -197,7 +220,7 @@ final class Coordinator {
         else if panel.isVisible && final && panel.mark == nil { panel.hide() }
         // ranked fixes (spelling after the AI's pick, capitals) go as soon as they are known; the slower
         // real-word check does not hold them up
-        if final { learnRestoredWords(snap) }
+        if final && fresh { learnRestoredWords(snap) }
         if model.autoFix { queueAutoFixes(list, snap) }
 
         // counters
@@ -210,32 +233,42 @@ final class Coordinator {
         if newWords > 0 || !newFinds.isEmpty { model.count(checked: newWords, caught: final ? newFinds.count : 0) }
     }
 
-    /// Window moved, resized or scrolled: same words, new positions.
-    private func reposition(_ list: [Finding]? = nil, marks markList: [AutoMark]? = nil) {
+    /// How many underlines are measured after a reading, nearest the caret first.
+    nonisolated static let measuredLimit = 60
+
+    /// Window moved, resized or scrolled, or the text moved under the words: same words, new positions. `typing`:
+    /// after a key, where a field that is costly to measure only keeps the boxes it knows (words that moved are
+    /// hidden until the next reading).
+    private func reposition(typing: Bool) {
         guard let snap = snapshot else { return }
-        let current = list ?? findings
-        let currentMarks = markList ?? marks
-        guard !current.isEmpty || list != nil || !currentMarks.isEmpty else { return }
+        if repositioning {
+            repositionAgain = (repositionAgain ?? true) && typing
+            return
+        }
+        // words without a box (out of view, or past the nearest few) wait for the next reading
+        let ranges = findings.filter { $0.rect.width > 0 }.map(\.range) + marks.map(\.range)
+        guard !ranges.isEmpty else { return }
+        repositioning = true
         let monitor = self.monitor
         monitor.queue.async {
-            let rects = monitor.rects(for: current.map(\.range) + currentMarks.map(\.range), in: snap.element)
+            let rects = monitor.rects(for: ranges, in: snap.element, measure: !(typing && monitor.costly))
             let clip = AX.frame(snap.element)?.flippedToCocoa
             DispatchQueue.main.async {
-                let moved = zip(current, rects).compactMap { f, r -> Finding? in
-                    guard let r else { return nil }
-                    var f = f
-                    f.rect = r
-                    return f
+                self.repositioning = false
+                // the words are where they were when this was asked; a later edit asks again
+                let places = Dictionary(zip(ranges, rects), uniquingKeysWith: { a, _ in a })
+                for i in self.findings.indices {
+                    if let rect = places[self.findings[i].range] { self.findings[i].rect = rect ?? .zero }
                 }
-                let movedMarks = zip(currentMarks, rects.dropFirst(current.count)).map { m, r -> AutoMark in
-                    var m = m
-                    m.rect = r ?? .zero
-                    return m
+                for i in self.marks.indices {
+                    if let rect = places[self.marks[i].range] { self.marks[i].rect = rect ?? .zero }
                 }
-                self.findings = moved
-                self.marks = movedMarks
-                self.overlay.update(moved, clip: clip, animated: false)
-                self.overlay.updateMarks(movedMarks)
+                self.overlay.update(self.findings, clip: clip, animated: false)
+                self.overlay.updateMarks(self.marks)
+                if let again = self.repositionAgain {
+                    self.repositionAgain = nil
+                    self.reposition(typing: again)
+                }
             }
         }
     }
@@ -250,29 +283,33 @@ final class Coordinator {
         let start = delta > 0 ? caret - delta : caret
         let end = delta > 0 ? caret : caret - delta
         if !autoBusy { followFixedSpots(start: start, end: end, delta: delta) }
-        guard !findings.isEmpty || !marks.isEmpty else { return }
-        // keeps a range before the edit, shifts one after it, drops one the edit touched
-        func shift(_ r: NSRange) -> NSRange? {
-            if r.location + r.length < start { return r }
-            if r.location > (delta > 0 ? start : end) { return NSRange(location: r.location + delta, length: r.length) }
-            return nil
+        pasted.edit(at: start, delta: delta)
+        // more than a key's worth at once: a paste, dictation, or another app putting text in
+        if delta > 0, !autoBusy,
+           delta >= Self.pastedLength || (delta >= 2 && Date().timeIntervalSince(lastPasteKey) < 2) {
+            pasted.add(NSRange(location: start, length: delta))
+            Log.debug("pasted \(delta) characters at \(start)")
         }
-        let shifted = findings.compactMap { f -> Finding? in
-            guard let r = shift(f.range) else { return nil }
+        guard !findings.isEmpty || !marks.isEmpty else { return }
+        findings = findings.compactMap { f in
+            guard let r = EditShift.follow(f.range, start: start, end: end, delta: delta) else { return nil }
             var f = f
             f.range = r
             return f
         }
-        let shiftedMarks = marks.compactMap { m -> AutoMark? in
-            guard let r = shift(m.range) else { return nil }
+        marks = marks.compactMap { m in
+            guard let r = EditShift.follow(m.range, start: start, end: end, delta: delta) else { return nil }
             var m = m
             m.range = r
             return m
         }
-        if panel.finding.map({ open in !shifted.contains { $0.id == open.id } }) ?? false { panel.hide() }
-        if panel.mark.map({ open in !shiftedMarks.contains { $0.id == open.id } }) ?? false { panel.hide() }
-        reposition(shifted, marks: shiftedMarks)
+        if panel.finding.map({ open in !findings.contains { $0.id == open.id } }) ?? false { panel.hide() }
+        if panel.mark.map({ open in !marks.contains { $0.id == open.id } }) ?? false { panel.hide() }
+        reposition(typing: true)
     }
+
+    /// Text put in at once that is this long cannot have been typed between two readings of the field.
+    nonisolated static let pastedLength = 25
 
     /// Moves the fixed places along with an edit. An edit inside or right at a place makes it part of the place,
     /// so the place covers whatever the writer turns the word into.
@@ -441,7 +478,9 @@ final class Coordinator {
         let pressed: (NSEvent) -> Void = { [weak self] e in
             // Typefix's own typed fixes are not the user typing
             if e.type == .keyDown, e.cgEvent?.getIntegerValueField(.eventSourceUserData) == KeyHold.ownMarker { return }
-            if e.type == .keyDown { KeyClock.shared.pressed() }
+            if e.type == .keyDown { KeyClock.shared.pressed(at: e.timestamp) }
+            let paste = e.type == .keyDown && e.modifierFlags.contains(.command)
+                && (e.charactersIgnoringModifiers?.lowercased() == "v" || e.keyCode == 9)
             // option alone still types (on a Danish keyboard, @ is option-2)
             let editing = e.type != .keyDown || Self.editingKeys.contains(e.keyCode)
                 || !e.modifierFlags.intersection([.command, .control]).isEmpty
@@ -449,6 +488,7 @@ final class Coordinator {
             MainActor.assumeIsolated {
                 guard let self else { return }
                 if editing { self.lastCorrection = Date() } else { self.lastTyped = Date() }
+                if paste { self.lastPasteKey = Date() }
                 if finishesWord, self.model.enabled { self.monitor.wordFinished() }
             }
             clicked(e)
@@ -510,7 +550,8 @@ final class Coordinator {
     }
 
     private func scrolled() {
-        guard !findings.isEmpty else { return }
+        monitor.placesMoved()
+        guard !findings.isEmpty || !marks.isEmpty else { return }
         overlay.hideForScroll()
         panel.hide()
         scrollWork?.cancel()
@@ -572,6 +613,7 @@ extension Coordinator {
             let end = f.range.location + f.range.length
             guard end < caret, caret - end <= 160 else { continue }
             guard !model.dictionary.neverAuto.contains(f.word.lowercased()), mayTry(f) else { continue }
+            guard !pasted.intersects(f.range) else { continue }
             // never undo our own fix: a word Typefix just changed stays as it is
             guard !marks.contains(where: { NSIntersectionRange($0.range, f.range).length > 0 }) else { continue }
             guard !standsOnFixedSpot(f.range) else { continue }
@@ -596,7 +638,7 @@ extension Coordinator {
         // only what is sure right now: a word waiting for the model again (the sentence grew) is not fixed on
         // the dictionary's guess, and stays queued until the model has answered
         let queued = findings.filter { autoQueue[$0.id] != nil && !$0.suggestions.isEmpty }
-        let due = queued.filter { $0.autoFixable && $0.ranked && !standsOnFixedSpot($0.range) }
+        let due = queued.filter { $0.autoFixable && $0.ranked && !standsOnFixedSpot($0.range) && !pasted.intersects($0.range) }
         guard !due.isEmpty else {
             if queued.isEmpty { autoQueue.removeAll() }
             return
@@ -608,7 +650,7 @@ extension Coordinator {
         where !batch.contains(where: { NSIntersectionRange($0.range, f.range).length > 0 || NSMaxRange($0.range) == f.range.location }) {
             batch.append(f)
         }
-        autoFix(batch)
+        autoFix(batch, inPause: true)
     }
 
     private func triedKey(_ word: String, _ location: Int) -> String { "\(word)@\(location)" }
@@ -630,8 +672,11 @@ extension Coordinator {
         return lastEdit >= lastKey.addingTimeInterval(-0.02) && Date().timeIntervalSince(lastEdit) < 120
     }
 
-    /// Fixes words in the watched field, last word first so the earlier words keep their place.
-    private func autoFix(_ list: [Finding]) {
+    /// Fixes words in the watched field, last word first so the earlier words keep their place. `inPause`: auto
+    /// mode, which only writes while the user has stopped typing. The fix may have waited its turn behind a
+    /// reading of the field; if typing started again meanwhile, nothing is touched now and the words go in the
+    /// next pause, so a fix never lands between the user's keys.
+    private func autoFix(_ list: [Finding], inPause: Bool = false) {
         guard let snap = snapshot, !list.isEmpty else { return }
         autoBusy = true
         for f in list {
@@ -643,6 +688,7 @@ extension Coordinator {
         let monitor = self.monitor
         let keysHere = lastKeyReachedField()
         let queued = Date()
+        let pause = max(Self.autoIdle * 0.6, 0.05)
         monitor.queue.async {
             let started = Date()
             var done: [(Finding, String)] = []
@@ -651,12 +697,19 @@ extension Coordinator {
             // keys pressed during the fix wait and follow it, so they land where the caret was. The hold
             // lets keys go after a moment, so a long batch stops early and the rest follow in the next one.
             KeyHold.shared.during {
-                for f in list.sorted(by: { $0.range.location > $1.range.location }) {
+                for (n, f) in list.sorted(by: { $0.range.location > $1.range.location }).enumerated() {
                     guard let fix = f.suggestions.first else { continue }
                     if Date().timeIntervalSince(started) > 0.5 { break }
+                    // the user typed again: before the first word, since this was asked for; after it, a key
+                    // now held back. Either way the rest waits for the next pause.
+                    if inPause, (n == 0 ? Self.keyboardIdle < pause : KeyHold.shared.heldKeys > 0) {
+                        Log.debug("auto: typing again, waiting for the next pause")
+                        break
+                    }
                     attempted.insert(f.id)
                     let ok = TextReplacer.replace(in: element, range: f.range, expected: f.word, with: fix,
                                                   keysReachField: keysHere || !done.isEmpty, caretAfterWord: true,
+                                                  retype: true,
                                                   canType: { KeyHold.shared.isHolding || Self.keyboardIdle >= 0.3 })
                     if ok { done.append((f, fix)) } else { break }  // something changed: stop, look again
                 }
@@ -673,8 +726,18 @@ extension Coordinator {
                 self.autoBusy = false
                 for f in list where !attempted.contains(f.id) {
                     let key = self.triedKey(f.word, f.range.location)
-                    guard let tried = self.autoTried[key] else { continue }
-                    if tried.count > 1 { self.autoTried[key] = (tried.count - 1, tried.last) } else { self.autoTried[key] = nil }
+                    if let tried = self.autoTried[key] {
+                        if tried.count > 1 { self.autoTried[key] = (tried.count - 1, tried.last) } else { self.autoTried[key] = nil }
+                    }
+                    // not tried yet: it goes in the next pause, where it is now
+                    if inPause, let now = self.findings.first(where: { $0.id == f.id }), now.word == f.word {
+                        self.autoQueue[f.id] = self.autoQueue[f.id] ?? Date()
+                    }
+                }
+                if inPause, !self.autoQueue.isEmpty, self.autoTimer == nil {
+                    self.autoTimer = Timer.scheduledTimer(withTimeInterval: 0.04, repeats: true) { [weak self] _ in
+                        MainActor.assumeIsolated { self?.autoTick() }
+                    }
                 }
                 Log.debug("auto \(list.map { "\($0.word) -> \($0.suggestions.first ?? "")" }.joined(separator: ", ")): \(done.count)/\(list.count) \(ms) ms")
                 guard !placed.isEmpty else {

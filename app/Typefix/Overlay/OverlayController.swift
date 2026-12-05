@@ -85,7 +85,8 @@ final class OverlayController {
         if let item = items.removeValue(forKey: findingID) { item.remove(animated: true) }
         findings.removeAll { $0.id == findingID }
         if hovered == findingID { hovered = nil }
-        guard let window = window(for: mark.rect) else { return }
+        // a word Typefix could not find on screen is fixed without the animation
+        guard mark.rect.width > 0, let window = window(for: mark.rect) else { return }
         MorphEffect.play(in: window, from: old.width > 0 ? old : mark.rect, to: mark.rect, original: mark.original)
         markItems[mark.id]?.removeImmediately()
         markItems[mark.id] = MarkItem(in: window, rect: mark.rect, delay: 0.35)

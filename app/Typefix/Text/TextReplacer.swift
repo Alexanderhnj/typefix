@@ -1,17 +1,21 @@
 import ApplicationServices
+import Carbon.HIToolbox
 import Cocoa
 import TypefixEngine
 
 /// Replaces one word in the focused field when the user picks a fix. It first checks that the word is
 /// still there, then tries the clean Accessibility route (the app records it in its own undo), and only
 /// if the app does not support that, types the fix over the selected word. The caret goes back where it was.
+/// In apps that only take typed keys, a word just behind the caret is fixed at the caret instead (`RetypePlan`).
 enum TextReplacer {
     /// `canType`: asked right before falling back to typing (auto mode only types while the user is not).
     /// `keysReachField`: the user's last key press changed this field, so typed keys land there.
     /// `caretAfterWord`: only go ahead while the caret sits after the word with nothing selected (auto mode:
     /// the user is typing on, not editing that word or a selection).
+    /// `retype`: in an app that only takes typed keys, a word close behind the caret may be fixed by deleting
+    /// back to it and typing it again, which never moves the caret.
     static func replace(in element: AXUIElement, range: NSRange, expected: String, with replacement: String,
-                        keysReachField: Bool = false, caretAfterWord: Bool = false,
+                        keysReachField: Bool = false, caretAfterWord: Bool = false, retype: Bool = false,
                         canType: () -> Bool = { true }) -> Bool {
         let t0 = Date()
         guard stillThere(element, range, expected) else { return false }
@@ -20,6 +24,25 @@ enum TextReplacer {
             guard let saved, saved.length == 0, saved.location >= range.location + range.length else { return false }
         }
         let delta = (replacement as NSString).length - range.length
+        let pid = AX.pid(element)
+        // apps known to ignore the Accessibility write (Electron, Chromium, Word) go straight to typing
+        let typesOnly = pid.map(TypedApps.shared.contains) ?? false
+
+        if retype, typesOnly, let caret = saved, caret.length == 0, count != nil {
+            let span = NSRange(location: range.location, length: caret.location - range.location)
+            if let typed = AX.string(element, in: span) ?? fullText(element, span),
+               let plan = RetypePlan.make(word: range, expected: expected, replacement: replacement,
+                                          caret: caret.location, typed: typed) {
+                guard holdsKeyboard(element, keysReachField), canType() else { return false }
+                deleteBack(plan.deletes)
+                type(plan.text)
+                let ok = waitFor(element, at: range.location, length: (plan.text as NSString).length) {
+                    plan.landed(as: $0, replacement: replacement)
+                }
+                Log.debug("replace retyped ok=\(ok) \(Int(Date().timeIntervalSince(t0) * 1000)) ms")
+                return ok
+            }
+        }
 
         guard select(element, range) else {
             // the app did not take the selection: nothing is written, since it would land at the caret
@@ -29,9 +52,6 @@ enum TextReplacer {
         }
         var ok = false
         var typed = false
-        let pid = AX.pid(element)
-        // apps known to ignore the Accessibility write (Electron, Chromium, Word) go straight to typing
-        let typesOnly = pid.map(TypedApps.shared.contains) ?? false
         if !typesOnly, AX.set(element, kAXSelectedTextAttribute, replacement as CFString) {
             ok = settled(element, range.location, replacement)
         }
@@ -46,7 +66,9 @@ enum TextReplacer {
            select(element, range) {
             type(replacement)
             typed = true
-            ok = waitFor(element, at: range.location, replacement)
+            ok = waitFor(element, at: range.location, length: (replacement as NSString).length) {
+                normalise($0) == normalise(replacement)
+            }
             if ok, let pid { TypedApps.shared.insert(pid) }
         }
         if let saved {
@@ -132,10 +154,11 @@ enum TextReplacer {
     }
 
     /// Typed keys arrive asynchronously in some apps: wait up to about half a second for them to show.
-    private static func waitFor(_ element: AXUIElement, at location: Int, _ text: String) -> Bool {
+    private static func waitFor(_ element: AXUIElement, at location: Int, length: Int, _ matches: (String) -> Bool) -> Bool {
+        let r = NSRange(location: location, length: length)
         for _ in 0..<40 {
-            usleep(12_000)
-            if verify(element, at: location, text) { return true }
+            usleep(8_000)
+            if let now = AX.string(element, in: r) ?? fullText(element, r), matches(now) { return true }
         }
         return false
     }
@@ -155,12 +178,17 @@ enum TextReplacer {
         return keysReachField || !anotherAppHoldsKeyboard(than: pid)
     }
 
-    /// Asks every other app with a window on screen whether one of its windows is the key window.
+    /// Asks the other apps with a panel on screen whether one of its windows is the key window. While another
+    /// app is active, only a panel that floats can hold the keyboard; ordinary windows, the Dock and the menu bar
+    /// cannot, so their apps are not asked (each question can wait on a busy app while keys are held).
     private static func anotherAppHoldsKeyboard(than pid: pid_t) -> Bool {
         let info = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID)
             as? [[String: Any]] ?? []
-        let owners = Set(info.compactMap { $0[kCGWindowOwnerPID as String] as? pid_t })
-            .subtracting([pid, getpid()])
+        let quiet: Set<Int> = [0, 20, 24, 25]  // normal windows, the Dock, the menu bar and its icons
+        let owners = Set(info.compactMap { w -> pid_t? in
+            guard let layer = w[kCGWindowLayer as String] as? Int, !quiet.contains(layer) else { return nil }
+            return w[kCGWindowOwnerPID as String] as? pid_t
+        }).subtracting([pid, getpid()])
         for owner in owners {
             let app = AXUIElementCreateApplication(owner)
             AXUIElementSetMessagingTimeout(app, 0.1)
@@ -200,6 +228,19 @@ enum TextReplacer {
         return (AX.string(element, in: r) ?? fullText(element, r)) == text
     }
 
+    /// Presses Delete (backspace) `count` times.
+    private static func deleteBack(_ count: Int) {
+        let source = CGEventSource(stateID: .combinedSessionState)
+        for _ in 0..<count {
+            for down in [true, false] {
+                guard let e = CGEvent(keyboardEventSource: source, virtualKey: CGKeyCode(kVK_Delete), keyDown: down) else { continue }
+                e.flags = []  // never Option-Delete (a whole word) while a modifier is held
+                e.setIntegerValueField(.eventSourceUserData, value: KeyHold.ownMarker)
+                e.post(tap: .cghidEventTap)
+            }
+        }
+    }
+
     /// Types text as keyboard events (Unicode, so the keyboard layout does not matter).
     private static func type(_ text: String) {
         let source = CGEventSource(stateID: .combinedSessionState)
@@ -219,11 +260,39 @@ enum TextReplacer {
     }
 }
 
-/// Apps where the Accessibility write did not take but typing did, remembered while they run.
+/// Apps that only take typed keys: the Accessibility write does nothing there. Electron apps and Chromium
+/// browsers are known from the start; any other app joins once its write did not take but typing did.
 final class TypedApps: @unchecked Sendable {
     static let shared = TypedApps()
     private let lock = NSLock()
     private var pids: Set<pid_t> = []
-    func contains(_ pid: pid_t) -> Bool { lock.lock(); defer { lock.unlock() }; return pids.contains(pid) }
+    private var looked: Set<pid_t> = []
+
+    /// Chromium browsers, and Word, which shows its text but does not let it be written.
+    static let knownBundles: Set<String> = [
+        "com.google.Chrome", "com.google.Chrome.beta", "com.google.Chrome.canary", "org.chromium.Chromium",
+        "com.brave.Browser", "com.microsoft.edgemac", "company.thebrowser.Browser", "company.thebrowser.dia",
+        "com.vivaldi.Vivaldi", "com.operasoftware.Opera", "ai.perplexity.comet", "com.microsoft.Word",
+    ]
+
+    func contains(_ pid: pid_t) -> Bool {
+        lock.lock()
+        let typing = pids.contains(pid), seen = looked.contains(pid)
+        lock.unlock()
+        if typing || seen { return typing }
+        let known = Self.isKnown(pid)
+        lock.lock(); defer { lock.unlock() }
+        looked.insert(pid)
+        if known { pids.insert(pid) }
+        return known
+    }
+
     func insert(_ pid: pid_t) { lock.lock(); pids.insert(pid); lock.unlock() }
+
+    private static func isKnown(_ pid: pid_t) -> Bool {
+        guard let app = NSRunningApplication(processIdentifier: pid) else { return false }
+        if let id = app.bundleIdentifier, knownBundles.contains(id) { return true }
+        guard let url = app.bundleURL else { return false }
+        return FileManager.default.fileExists(atPath: url.appendingPathComponent("Contents/Frameworks/Electron Framework.framework").path)
+    }
 }
