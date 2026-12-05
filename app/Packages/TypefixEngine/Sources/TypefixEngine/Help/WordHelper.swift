@@ -34,6 +34,10 @@ final class WordHelper: @unchecked Sendable {
     /// Other words that read this much worse than the word itself (log-probability) do not fit the sentence and
     /// are left out, as long as a few are left.
     static let synonymSlack = 9.0, synonymMinimum = 3
+    /// A spelling this far from what was typed (keyboard edit cost) is more than a slip or two away.
+    static let farCost = 1.5
+    /// How much less likely a word is when only its start was typed, than a whole word typed in full.
+    static let unfinished = 0.2
 
     init(engine: SpellEngine) { self.engine = engine }
 
@@ -71,13 +75,18 @@ final class WordHelper: @unchecked Sendable {
             // a real word with no other words, at the caret: it may be the start of a longer one ("bureau")
         }
 
-        var best: [String: (prior: Double, order: Int)] = [:]
+        // `far`: only found as a spelling more than a slip or two away
+        var best: [String: (prior: Double, order: Int, far: Bool)] = [:]
         var order = 0
-        func add(_ w: String, _ prior: Double) {
+        func add(_ w: String, _ prior: Double, far: Bool = false) {
             let k = w.lowercased()
             guard k != lw else { return }
-            if let old = best[k], old.prior >= prior { return }
-            best[k] = (prior, best[k]?.order ?? order)
+            let wasFar = best[k]?.far ?? true
+            if let old = best[k], old.prior >= prior {
+                best[k]?.far = old.far && far
+                return
+            }
+            best[k] = (prior, best[k]?.order ?? order, wasFar && far)
             order += 1
         }
         func logFreq(_ f: Double) -> Double { 0.5 * log10(1 + f) }
@@ -85,21 +94,29 @@ final class WordHelper: @unchecked Sendable {
         if let fix = engine.knownMisspelling(lw) { add(fix, 10) }
         if !known || danishOnly {
             for c in engine.candidates(for: word).filter({ $0.ve }).prefix(6) {
-                add(c.word, -2 * c.cost + logFreq(c.fe))
+                add(c.word, -2 * c.cost + logFreq(c.fe), far: c.cost > Self.farCost)
             }
             for c in engine.soundAlikes(for: word, limit: 8) {
-                add(c.word, -1.2 * c.cost + logFreq(c.fe) - 0.3)
+                add(c.word, -1.2 * c.cost + logFreq(c.fe) - 0.3, far: c.cost > Self.farCost)
             }
         }
+        var startsWords = false
         if atCaret {
             lock.lock()
             if prefixes == nil { prefixes = PrefixIndex(lexicon: engine.lexicon) }
             let index = prefixes!
             lock.unlock()
             for c in engine.completions(for: word, in: index, limit: 6) {
-                add(c.word, -2 * c.cost + logFreq(c.fe) - 0.3)
+                // a word that goes on past what was typed needs the rest typed too: a whole word spelled the
+                // same way by sound ("kwestion" -> question) comes before its longer forms
+                let unfinished = c.source == .phonetic ? 0 : Self.unfinished
+                add(c.word, -2 * c.cost + logFreq(c.fe) - 0.3 - unfinished)
+                if c.cost == 0 && c.source != .phonetic { startsWords = true }
             }
         }
+        // the letters typed are the start of real words ("bureauc"): it is most likely one of those, so spellings
+        // far from it ("break", "basic") would only be in the way
+        if startsWords { best = best.filter { !$0.value.far } }
         let options = best.sorted { $0.value.prior != $1.value.prior ? $0.value.prior > $1.value.prior : $0.value.order < $1.value.order }
             .prefix(Self.spellingReads)
             .map { (word: matchCase(word, $0.key), prior: $0.value.prior, sense: 0) }

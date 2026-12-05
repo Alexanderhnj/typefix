@@ -107,8 +107,9 @@ final class PrefixIndex: @unchecked Sendable {
         order = lexicon.words.indices.sorted { lexicon.words[$0] < lexicon.words[$1] }.map { Int32($0) }
     }
 
-    /// Words starting with `prefix`, most common first, each at least `minFreq` common.
-    func words(startingWith prefix: String, limit: Int, minFreq: Float = 100) -> [(word: String, freq: Double)] {
+    /// Words starting with `prefix`, most common first, each at least `minFreq` common. `prefix` itself is one of
+    /// them only when `whole` is set.
+    func words(startingWith prefix: String, limit: Int, minFreq: Float = 100, whole: Bool = false) -> [(word: String, freq: Double)] {
         var lo = 0, hi = order.count
         while lo < hi {
             let mid = (lo + hi) / 2
@@ -121,7 +122,7 @@ final class PrefixIndex: @unchecked Sendable {
             let k = Int(order[i])
             let w = words[k]
             guard w.hasPrefix(prefix) else { break }
-            if freq[k] >= minFreq, w != prefix { best.append((w, Double(freq[k]))) }
+            if freq[k] >= minFreq, whole || w != prefix { best.append((w, Double(freq[k]))) }
             i += 1
         }
         return best.sorted { $0.1 > $1.1 }.prefix(limit).map { (word: $0.0, freq: $0.1) }
@@ -141,7 +142,9 @@ extension SpellEngine {
     }
 
     /// Words that start like `prefix`: as typed, with one slip in it, or spelled another way by sound ("burocr"
-    /// -> bureaucracy). `cost` says how far the start had to be changed, 0 when it was typed right.
+    /// -> bureaucracy). `cost` says how far the start had to be changed, 0 when it was typed right. A start
+    /// respelled into a whole word ("kwestion" -> question) is found too, with source `.phonetic`; the words that
+    /// go on past their start have source `.symspell`.
     func completions(for prefix: String, in index: PrefixIndex, limit: Int = 8) -> [Candidate] {
         let lp = prefix.lowercased()
         guard lp.count >= 3, lp.allSatisfy({ $0.isLetter && $0.isASCII }) else { return [] }
@@ -168,13 +171,13 @@ extension SpellEngine {
         }
         var found: [String: (score: Double, candidate: Candidate)] = [:]
         for (start, cost) in starts where start.count >= 3 {
-            for (w, f) in index.words(startingWith: start, limit: 6) {
+            for (w, f) in index.words(startingWith: start, limit: 6, whole: start != lp) {
                 guard w != lp, validEN(w) || extra[w] != nil else { continue }
                 // a longer word is less likely the one meant than a short one, at the same frequency
                 let score = 2 * cost - 0.5 * log10(max(f, 1)) + 0.05 * Double(w.count - lp.count)
                 if let old = found[w], old.score <= score { continue }
                 found[w] = (score, Candidate(word: extra[w] ?? w, cost: cost, fe: f, ve: true, vd: false,
-                                             source: .symspell, phon: cost == 0))
+                                             source: w == start ? .phonetic : .symspell, phon: cost == 0))
             }
         }
         return found.values.sorted { $0.score < $1.score }.prefix(limit).map { $0.candidate }

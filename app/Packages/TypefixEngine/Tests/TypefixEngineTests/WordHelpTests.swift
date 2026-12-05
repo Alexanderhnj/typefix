@@ -93,6 +93,20 @@ final class WordHelpTests: XCTestCase {
         XCTAssertTrue(q.options.contains { $0.word.hasPrefix("accommodat") }, "\(q.options.map { $0.word })")
     }
 
+    func testAHalfTypedWordGetsNoFarSpellings() throws {
+        // "bureauc" starts real words, so words that only sound a bit like it stay out
+        let p = try plan("There is so much bureauc", "bureauc", atCaret: true)
+        XCTAssertFalse(p.options.contains { ["break", "basic", "bread"].contains($0.word) }, "\(p.options.map { $0.word })")
+        let q = try plan("It was absolut", "absolut", atCaret: true)
+        XCTAssertFalse(q.options.contains { ["about", "assault", "absent"].contains($0.word) }, "\(q.options.map { $0.word })")
+    }
+
+    func testAWholeWordSpelledByEarComesBeforeItsLongerForms() throws {
+        // right after typing it, "kwestion" could be the start of "questionnaire", but "question" is likelier
+        let p = try plan("I have a kwestion", "kwestion", atCaret: true)
+        XCTAssertEqual(p.options.first?.word, "question", "\(p.options.map { $0.word })")
+    }
+
     func testAWordAwayFromTheCaretIsNotCompleted() throws {
         let p = try plan("pure bureauc and more", "bureauc", atCaret: false)
         XCTAssertFalse(p.options.contains { $0.word == "bureaucracy" }, "\(p.options.map { $0.word })")

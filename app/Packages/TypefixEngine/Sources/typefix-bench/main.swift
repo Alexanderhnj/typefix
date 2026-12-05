@@ -510,7 +510,7 @@ case "help":
         finished.wait()
         return (out, now() - start)
     }
-    var n = 0, card1 = 0, card3 = 0, help1 = 0, help3 = 0, help5 = 0
+    var n = 0, card1 = 0, card3 = 0, help1 = 0, help3 = 0, help5 = 0, typed1 = 0, typed5 = 0
     var times: [Double] = []
     var misses: [String] = []
     for r in rows("hard_en") {
@@ -528,13 +528,20 @@ case "help":
         if options.first == gold { help1 += 1 }
         if options.prefix(3).contains(gold) { help3 += 1 }
         if options.prefix(5).contains(gold) { help5 += 1 }
-        if !options.prefix(5).contains(gold) || card.first != gold {
-            misses.append("\(r["typo"] ?? "") -> \(gold): card \(card.prefix(3).joined(separator: "/")), word card \(options.prefix(5).joined(separator: "/"))")
+        // the usual way: the word was just typed, the caret is right after it, so it may be only a start
+        let upTo = (text as NSString).substring(to: NSMaxRange(range))
+        let (atEnd, _) = ask(upTo, range, atCaret: true)
+        let typed = atEnd?.options.map { $0.lowercased() } ?? []
+        if typed.first == gold { typed1 += 1 }
+        if typed.prefix(5).contains(gold) { typed5 += 1 }
+        if !options.prefix(5).contains(gold) || card.first != gold || typed.first != gold {
+            misses.append("\(r["typo"] ?? "") -> \(gold): card \(card.prefix(3).joined(separator: "/")), word card \(options.prefix(5).joined(separator: "/")), at the caret \(typed.prefix(5).joined(separator: "/"))")
         }
     }
     print("hard_en \(n) words spelled by ear\(useLM ? " (with the model)" : "")")
     print("  underline card: right word first \(percent(card1, n)), in the 3 shown \(percent(card3, n))")
     print("  word card:      right word first \(percent(help1, n)), in the first 3 \(percent(help3, n)), in the 5 shown \(percent(help5, n))")
+    print("  word card at the caret, right after typing the word: first \(percent(typed1, n)), in the 5 shown \(percent(typed5, n))")
     print(String(format: "  word card time p50 %.0f ms, p95 %.0f ms", quantile(times, 0.5), quantile(times, 0.95)))
     misses.forEach { print("   ", $0) }
     // half-typed words, at the caret
