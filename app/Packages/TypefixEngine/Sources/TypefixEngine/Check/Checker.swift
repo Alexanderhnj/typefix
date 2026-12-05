@@ -360,6 +360,7 @@ public final class Checker: @unchecked Sendable {
                     if !settled { pendingLM.append((issue, key)) }
                 }
             }
+            if hasLM { quick = quick.map { self.knownBetterSpelling($0, snap, plan) } }
             Log.debug("partial \(quick.map { "\($0.word)->\($0.suggestions.first ?? "-")" }) pendingLM=\(pendingLM.count)")
             let contextChecker = self.withCaches { self.context }
             let danishPending = hasLM && others.contains { $0.danish }
@@ -425,19 +426,9 @@ public final class Checker: @unchecked Sendable {
     /// ear looks like: the words that sound like it join the dictionary's, and the model orders them for the
     /// sentence. Only the card's suggestions change; such a word is never fixed on its own.
     private func betterSpelling(_ f: Finding, _ job: ModelJob) -> Finding {
-        guard f.flag == .unknown, f.ranked, !f.autoFixable, !f.closeFix, !f.danish, !f.capital, f.title == nil,
-              !f.context, f.word.count >= 4, let helper = wordHelper, let scorer = job.corrector.scorer, isLatest(job.snap.generation) else { return f }
-        let ns = job.snap.text as NSString
-        let local = NSRange(location: f.range.location - job.snap.offset, length: f.range.length)
-        guard local.location >= 0, NSMaxRange(local) <= ns.length,
-              Self.language(at: local.location, job.plan) == .english else { return f }
-        // a capital in the middle of a sentence may be a name
-        let before = ns.substring(to: local.location).trimmingCharacters(in: .whitespacesAndNewlines)
-        if f.word.first?.isUppercase == true, let last = before.last, !".!?".contains(last) { return f }
-        // at a sentence start the suggestions carry its capital ("Nesesary" for "nesesary"), and so do these
-        let capital = f.word.first?.isLowercase == true && f.suggestions.first?.first?.isUppercase == true
-        let from = max(0, local.location - 80)
-        let key = f.word + "\u{1}" + ns.substring(with: NSRange(location: from, length: local.location - from))
+        guard let place = helpKey(f, job.snap, job.plan), let helper = wordHelper,
+              let scorer = job.corrector.scorer, isLatest(job.snap.generation) else { return f }
+        let key = place.key, local = place.local, capital = place.capital
         var options = withCaches { helpCache[key] }
         if options == nil {
             guard let plan = helper.plan(text: job.snap.text, range: local, atCaret: false, keep: f.suggestions),
@@ -454,6 +445,36 @@ public final class Checker: @unchecked Sendable {
         var g = f
         g.suggestions = options.map { capital ? Self.capitalised($0) : $0 }
         return g
+    }
+
+    /// The suggestions `betterSpelling` found for this word before, so the quick result shows them too and the
+    /// card does not switch back and forth while the sentence is read again.
+    private func knownBetterSpelling(_ f: Finding, _ snap: CheckInput, _ plan: [(range: NSRange, language: SentenceLanguage)]) -> Finding {
+        guard let place = helpKey(f, snap, plan), let options = withCaches({ helpCache[place.key] }), !options.isEmpty
+        else { return f }
+        var g = f
+        g.suggestions = options.map { place.capital ? Self.capitalised($0) : $0 }
+        return g
+    }
+
+    /// Which underlined words get spelling help, and the key their help is kept under: the word and what comes
+    /// before it. Also where the word is in the text, and whether its suggestions carry a sentence start's capital.
+    private func helpKey(_ f: Finding, _ snap: CheckInput, _ plan: [(range: NSRange, language: SentenceLanguage)])
+        -> (key: String, local: NSRange, capital: Bool)? {
+        guard f.flag == .unknown, f.ranked, !f.autoFixable, !f.closeFix, !f.danish, !f.capital, f.title == nil,
+              !f.context, f.word.count >= 4 else { return nil }
+        let ns = snap.text as NSString
+        let local = NSRange(location: f.range.location - snap.offset, length: f.range.length)
+        guard local.location >= 0, NSMaxRange(local) <= ns.length,
+              Self.language(at: local.location, plan) == .english else { return nil }
+        // a capital in the middle of a sentence may be a name
+        let before = ns.substring(to: local.location).trimmingCharacters(in: .whitespacesAndNewlines)
+        if f.word.first?.isUppercase == true, let last = before.last, !".!?".contains(last) { return nil }
+        // at a sentence start the suggestions carry its capital ("Nesesary" for "nesesary"), and so do these
+        let capital = f.word.first?.isLowercase == true && f.suggestions.first?.first?.isUppercase == true
+        let from = max(0, local.location - 80)
+        let key = f.word + "\u{1}" + ns.substring(with: NSRange(location: from, length: local.location - from))
+        return (key: key, local: local, capital: capital)
     }
 
     private static func language(at location: Int, _ plan: [(range: NSRange, language: SentenceLanguage)]) -> SentenceLanguage {
