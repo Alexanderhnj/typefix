@@ -1,6 +1,6 @@
 // Measures the real check pipeline against the test sets in phase0/testsets. Not part of the app.
 //
-//   swift run -c release typefix-bench appeval [--lm] [--sample N]    accuracy, per test set
+//   swift run -c release typefix-bench appeval [--lm] [--sample N] [--sets a,b]    accuracy, per test set
 //   swift run -c release typefix-bench missingspace [--sample N]      missing-space recall against wrong splits
 //   swift run -c release typefix-bench scenarios [--lm] [file]        what each line of a file gets, to read by eye
 //   swift run -c release typefix-bench speed [--lm]                   time per pause while typing
@@ -126,7 +126,9 @@ case "appeval":
     let developed = ["synth_en", "synth_da", "wiki_en"]  // only their held-out part counts
     var typoSets = ["en_user", "mine", "synth_en_holdout", "wiki_en", "mixed_typo", "da_common", "da_misspellings", "synth_da_holdout"]
     if useLM { typoSets.append("realword_en_holdout") }
-    for name in typoSets {
+    // --sets wiki_en,en_user: only these test sets
+    let only = option("--sets").map { Set($0.split(separator: ",").map(String.init)) }
+    for name in typoSets where only?.contains(name) ?? true {
         let all = rows(name).filter { !developed.contains(name) || ($0["split"] as? String) == "test" }
         let items = sample(all, sampleSize)
         var detected = 0, top1 = 0, top3 = 0, auto = 0, autoRight = 0, others = 0
@@ -158,7 +160,7 @@ case "appeval":
         if !wrongAuto.isEmpty { print("  wrong auto: " + wrongAuto.joined(separator: ", ")) }
         if !misses.isEmpty { print("  misses: " + misses.joined(separator: ", ")) }
     }
-    for name in ["correct_en_holdout", "correct_da_holdout", "correct_mixed"] {
+    for name in ["correct_en_holdout", "correct_da_holdout", "correct_mixed"] where only?.contains(name) ?? true {
         let items = sample(rows(name), sampleSize)
         var words = 0, flagged: [String: Int] = [:], autos: [String] = []
         let start = now()

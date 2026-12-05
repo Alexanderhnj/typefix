@@ -38,6 +38,9 @@ final class WordHelper: @unchecked Sendable {
     static let farCost = 1.5
     /// How much less likely a word is when only its start was typed, than a whole word typed in full.
     static let unfinished = 0.2
+    /// How much better (log-probability) a newly found spelling must read than the card's first suggestion to go
+    /// before it.
+    static let rescueMargin = 2.0
 
     init(engine: SpellEngine) { self.engine = engine }
 
@@ -126,6 +129,32 @@ final class WordHelper: @unchecked Sendable {
     /// The options in the dictionary's order, as many as the card shows.
     func unranked(_ plan: Plan) -> [String] {
         Array(plan.options.prefix(plan.kind == .spelling ? Self.spellingCount : Self.synonymCount).map { $0.word })
+    }
+
+    /// For an underlined word's card: its own suggestions, which the checker already ordered, stay in their order.
+    /// A spelling found here that is not among them goes first only when it reads clearly better in the sentence
+    /// than the card's first ("yatch": yacht before hatch), and otherwise fills the card up to `count` after them.
+    /// Nil when nothing changes.
+    func rescue(_ plan: Plan, kept: [String], text: String, scorer: LMScorer, count: Int = 3) -> [String]? {
+        let keptKeys = Set(kept.map { $0.lowercased() })
+        let fresh = plan.options.indices.filter { !keptKeys.contains(plan.options[$0].word.lowercased()) }
+        guard !fresh.isEmpty else { return nil }
+        let words = fresh.map { plan.options[$0].word }
+        let scores = scorer.score(LMContext.texts(text: text, range: plan.range, typed: plan.word,
+                                                  candidates: words + kept.prefix(1)))
+        guard scores.count == words.count + min(kept.count, 1) else { return nil }
+        let order = words.indices.sorted {
+            scores[$0] + 0.5 * plan.options[fresh[$0]].prior > scores[$1] + 0.5 * plan.options[fresh[$1]].prior
+        }
+        // a card with nothing on it ("fotograf") gets what was found
+        guard let top = kept.first else { return order.prefix(count).map { words[$0] } }
+        guard let best = order.first else { return nil }
+        let first = plan.options.first { $0.word.lowercased() == top.lowercased() }?.prior ?? 0
+        let topScore = scores[words.count] + 0.5 * first
+        let bestScore = scores[best] + 0.5 * plan.options[fresh[best]].prior
+        if bestScore > topScore + Self.rescueMargin { return [words[best]] + kept }
+        guard kept.count < count else { return nil }
+        return Array((kept + order.map { words[$0] }).prefix(count))
     }
 
     /// The model's part: the options ordered by how well they read where the word is. For other words, those

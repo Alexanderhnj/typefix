@@ -433,7 +433,9 @@ public final class Checker: @unchecked Sendable {
         if options == nil {
             guard let plan = helper.plan(text: job.snap.text, range: local, atCaret: false, keep: f.suggestions),
                   plan.kind == .spelling, plan.options.count > 1 else { return f }
-            let found = Array(helper.ranked(plan, text: job.snap.text, scorer: scorer).prefix(3))
+            // the card's own order stays (the checker's ranking is tuned for it); a spelling found by sound only
+            // goes first when the sentence clearly wants it
+            let found = helper.rescue(plan, kept: f.suggestions, text: job.snap.text, scorer: scorer) ?? []
             withCaches {
                 guard job.epoch == cacheEpoch else { return }
                 if helpCache.count > 400 { helpCache.removeAll() }
