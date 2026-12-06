@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:440px;font-family:Inter,sans-serif;background:
+ radial-gradient(900px 500px at 0% 100%,#c9ccff 0,transparent 60%),radial-gradient(800px 500px at 100% 90%,#ead2ff 0,transparent 60%),#f7f7fb;overflow:hidden}
+.win{position:absolute;left:90px;top:40px;width:1020px;height:360px;background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(60,50,120,.18),0 0 0 1px rgba(0,0,0,.06)}
+.bar{height:56px;border-bottom:1px solid #eee;display:flex;align-items:center;padding:0 22px;position:relative}
+.dot{width:14px;height:14px;border-radius:50%;margin-right:9px}
+.title{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:19px;color:#222;pointer-events:none}
+.badge{margin-left:auto;background:#eceeff;color:#5b5ff5;font-weight:600;font-size:16px;padding:6px 12px;border-radius:10px}
+.body{padding:52px 56px;font-size:36px;line-height:1.9;color:#1d1d1f;letter-spacing:-.2px;position:relative}
+.w{position:relative;display:inline-block}
+.fixed::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:4px;border-radius:2px;background:#5b5ff5}
+.typo::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:8px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M0 6 Q3 0 6 4 T12 4' fill='none' stroke='%23ff3b30' stroke-width='2'/></svg>") repeat-x}
+.tag{position:absolute;left:-6px;top:-30px;white-space:nowrap;font-size:17px;line-height:1;font-weight:500;color:#5b5ff5;background:#eef0ff;padding:7px 10px;border-radius:8px}
+.caret{display:inline-block;width:3px;height:42px;background:#5b5ff5;vertical-align:-8px;margin-left:1px}
+.card{position:absolute;width:auto;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-radius:22px;padding:14px 16px 11px;
+ box-shadow:0 14px 34px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.07);font-size:15px;transform-origin:top left}
+.hd{display:flex;gap:8px;color:#8a8a8e;font-weight:500;font-size:15px;align-items:center}
+.hd b{color:#5b5ff5;font-weight:700}
+.chips{display:flex;gap:8px;margin:12px 0}
+.chip{font-size:19px;padding:7px 15px;border-radius:999px;background:rgba(0,0,0,.05);color:#1d1d1f}
+.chip.sel{background:#5b5ff5;color:#fff;font-weight:600}
+.hints{display:flex;gap:16px;color:#b0b0b5;font-size:14px;border-top:1px solid rgba(0,0,0,.06);padding-top:9px}
+.k{font-weight:700;background:rgba(0,0,0,.06);border-radius:5px;padding:1px 6px;margin-right:5px;color:#9a9aa0}
+.keys{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);display:flex;gap:10px}
+.key{min-width:62px;height:62px;border-radius:14px;background:#1d1d1f;color:#fff;font-size:28px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 14px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+</style></head><body>
+<div class="win"><div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>
+<div class="title">Notes</div><div class="badge" id="badge">Aa&nbsp; Typefix</div></div>
+<div class="body" id="body"></div></div>
+<div id="card" class="card" style="display:none"><div class="hd"><b>Aa</b><span>Spelling</span><span style="margin-left:auto;padding-left:30px">nolege</span></div>
+<div class="chips"><span class="chip sel">knowledge</span><span class="chip">knowledgeable</span></div>
+<div class="hints"><span><span class="k">← →</span>choose</span><span><span class="k">↩</span>replace</span><span><span class="k">esc</span>close</span></div></div>
+<div class="keys" id="keys" style="display:none"><div class="key">⌃</div><div class="key">⌥</div><div class="key">W</div></div>
+<script>
+// Timeline in seconds.
+const part1="I hafe ", part2="a deep nolege", part3=" of history.";
+const CPS=11;
+const T1=part1.length/CPS;             // "I hafe " typed
+const TFIX=T1+0.35;                    // hafe -> have
+const T2=TFIX+0.5+part2.length/CPS;    // "nolege" typed
+const TKEY=T2+0.6, TCARD=TKEY+0.35, TPICK=TCARD+1.9, T3=TPICK+0.4+part3.length/CPS, TEND=T3+2.2;
+window.TEND=TEND;
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(t){
+  let html="", caret='<span class="caret"></span>';
+  const n1=Math.min(part1.length,Math.floor(t*CPS));
+  if(t<TFIX){ html=esc(part1.slice(0,n1)); }
+  else{
+    html='I <span class="w fixed">have'+(t<T2+3?'<span class="tag">fixed · was "hafe"</span>':'')+'</span> ';
+    const s2=TFIX+0.5, n2=Math.max(0,Math.min(part2.length,Math.floor((t-s2)*CPS)));
+    let typed=part2.slice(0,n2);
+    if(t<TPICK){
+      const i=typed.indexOf("nolege");
+      if(n2===part2.length) html+=esc("a deep ")+'<span class="w" id="tw">nolege</span>';
+      else html+=esc(typed);
+    }else{
+      html+='a deep <span class="w fixed" id="tw">knowledge</span>';
+      const n3=Math.max(0,Math.min(part3.length,Math.floor((t-TPICK-0.4)*CPS)));
+      html+=esc(part3.slice(0,n3));
+    }
+  }
+  document.getElementById("body").innerHTML=html+caret;
+  const keys=document.getElementById("keys");
+  keys.style.display=(t>=TKEY&&t<TKEY+0.9)?"flex":"none";
+  const card=document.getElementById("card");
+  if(t>=TCARD&&t<TPICK){
+    const r=document.getElementById("tw").getBoundingClientRect();
+    card.style.display="block"; card.style.left=(r.left-12)+"px"; card.style.top=(r.bottom+8)+"px";
+    const a=Math.min(1,(t-TCARD)/0.18); card.style.opacity=a; card.style.transform=`scale(${0.92+0.08*a}) translateY(${(1-a)*-4}px)`;
+  } else card.style.display="none";
+}
+</script></body></html>

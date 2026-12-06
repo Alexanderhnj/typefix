@@ -38,4 +38,4 @@ body:
     id: version
     attributes:
       label: Typefix version, and whether the AI model was installed
-      placeholder: 0.1.0, model installed
+      placeholder: 1.0.0, model installed
