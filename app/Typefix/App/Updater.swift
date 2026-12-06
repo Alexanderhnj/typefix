@@ -24,6 +24,7 @@ final class Updater: NSObject, ObservableObject {
     }
 
     private var controller: SPUStandardUpdaterController?
+    private var watchers = Set<AnyCancellable>()
 
     private override init() {
         let key = Bundle.main.object(forInfoDictionaryKey: "SUPublicEDKey") as? String ?? ""
@@ -34,6 +35,13 @@ final class Updater: NSObject, ObservableObject {
         controller = c
         automatic = c.updater.automaticallyChecksForUpdates
         c.updater.publisher(for: \.canCheckForUpdates).assign(to: &$canCheck)
+        // Sparkle changes this itself when the user answers its "check automatically?" prompt (second launch).
+        c.updater.publisher(for: \.automaticallyChecksForUpdates)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] on in
+                if self?.automatic != on { self?.automatic = on }
+            }
+            .store(in: &watchers)
     }
 
     /// Checks now and shows the result, even "You're up to date". Brings Typefix forward first, because a

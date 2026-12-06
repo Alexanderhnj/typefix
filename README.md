@@ -148,11 +148,13 @@ git clone https://github.com/Alexanderhnj/typefix.git
 cd typefix/app
 xcodebuild -project Typefix.xcodeproj -scheme Typefix -configuration Release \
   -derivedDataPath ~/Developer/typefix-build/app -skipPackagePluginValidation \
-  CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= build
+  CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= ENABLE_HARDENED_RUNTIME=NO build
 open ~/Developer/typefix-build/app/Build/Products/Release/Typefix.app
 ```
 
-The overrides on the last line sign the app locally (ad hoc) instead of with the maintainer's team. An ad-hoc
+The overrides on the last line sign the app locally (ad hoc) instead of with the maintainer's team, and leave
+out the hardened runtime, which would refuse to load the ad-hoc-signed Sparkle framework. Builds from source
+never update themselves. An ad-hoc
 build needs its own Accessibility grant, and a new one after every rebuild, so remove the old Typefix entry in
 System Settings if it stops working. Keep build folders out of `~/Desktop` and `~/Documents`: iCloud and
 file-provider syncing slow builds down and can break them, and out of `~/Library/Caches`, which macOS empties when
