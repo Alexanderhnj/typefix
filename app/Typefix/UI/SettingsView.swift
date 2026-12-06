@@ -563,6 +563,8 @@ struct AppIcon: View {
 }
 
 struct AboutSettings: View {
+    @ObservedObject private var updater = Updater.shared
+
     var body: some View {
         VStack(spacing: 14) {
             AppGlyph(size: 72)
@@ -573,11 +575,25 @@ struct AboutSettings: View {
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: 380)
-            Text("Hunspell (MPL 1.1) · SCOWL / en_US dictionary · Stavekontrolden da_DK · SymSpell frequency list (MIT) · Qwen3 (Apache 2.0) · MLX (MIT)")
+            Text("Hunspell (MPL 1.1) · SCOWL / en_US dictionary · Stavekontrolden da_DK · SymSpell frequency list (MIT) · Qwen3 (Apache 2.0) · MLX (MIT) · WordNet 3.1 (WordNet License) · Sparkle (MIT)")
                 .font(.system(size: 10.5))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.tertiary)
                 .frame(maxWidth: 400)
+            if updater.available {
+                HStack(spacing: 14) {
+                    Toggle("Check for updates automatically", isOn: $updater.automatic)
+                        .toggleStyle(.checkbox)
+                    Button("Check Now") { updater.checkNow() }
+                        .disabled(!updater.canCheck)
+                }
+                .padding(.top, 4)
+                Text("Updates come from Typefix\u{2019}s GitHub releases and are checked against its signature before they install. The check sends only the app\u{2019}s version.")
+                    .font(.system(size: 10.5))
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(.tertiary)
+                    .frame(maxWidth: 380)
+            }
         }
         .padding(30)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -1,1 +1,5 @@
 blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/Alexanderhnj/typefix/security/advisories/new
+    about: Report it privately, not in a public issue. See SECURITY.md.

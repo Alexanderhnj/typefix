@@ -23,6 +23,8 @@ Typefix is a free spell fixer for the Mac. It lives in the menu bar and checks e
 in whatever app you are typing in: Mail, Messages, Notes, Slack, your browser and more.
 Clear typos are fixed for you. Anything it is less sure about is underlined, so you stay in charge.
 
+<p align="center"><img src="docs/images/demo.gif" alt="Typing in a note: &quot;hafe&quot; is fixed to &quot;have&quot; the moment the word is finished, then Control-Option-W on &quot;nolege&quot; opens the word card with &quot;knowledge&quot;, which replaces it." width="100%"></p>
+
 <p align="center"><img src="docs/images/marks.png" alt="The four marks: a blue line under a word Typefix fixed, a red wavy line under a probable typo, amber dots under a real word in the wrong place, and a yellow line under a grammar slip." width="100%"></p>
 
 ## Why you might like it
@@ -33,23 +35,25 @@ Clear typos are fixed for you. Anything it is less sure about is underlined, so 
 - **English and Danish,** and sentences that mix the two. A Danish word in an English sentence is not called a typo.
 - **Leaves code alone.** Links, email addresses, `@handles`, `#tags`, file names, camelCase and code in backticks are skipped.
 - **Learns from you.** A fix you pick comes first next time. A fix you undo is never made automatically again. Words you keep using are learned.
+- **Help with hard words.** Press <kbd>⌃⌥W</kbd> in a word for spellings found by how it sounds ("nolege" finds
+  "knowledge"), completions for a half-typed word, and other words that mean the same and fit the sentence.
+  Or double-click a word and pick **Other words**. Nothing changes until you pick.
 - **Easy to undo.** Point at a fixed word to undo it, or press <kbd>⌃⌥Z</kbd>.
 - **Keyboard shortcuts.** <kbd>⌃⌥F</kbd> fixes the underlined word nearest the cursor, <kbd>⌃⌥S</kbd> fixes the whole sentence you just typed.
 - **Free and open source,** under the MIT license.
 
 ## Install
 
-1. Download `Typefix.zip` from the [latest release](https://github.com/Alexanderhnj/typefix/releases/latest),
-   unzip it and move **Typefix** to Applications.
-2. The builds are not signed with an Apple Developer ID yet, so the first time, **right-click Typefix and choose
-   Open**, then confirm. (Or run `xattr -dr com.apple.quarantine /Applications/Typefix.app`.)
-3. Typefix asks for **Accessibility** access, which is how it reads and fixes the text in other apps.
+1. Download `Typefix.dmg` from the [latest release](https://github.com/Alexanderhnj/typefix/releases/latest),
+   open it and drag **Typefix** to Applications. It is signed and notarized by Apple, so it opens like any app.
+2. Typefix asks for **Accessibility** access, which is how it reads and fixes the text in other apps.
    It opens the right pane in System Settings for you.
-4. For the best fixes, download the AI model in Settings (about 335 MB, from Hugging Face:
+3. For the best fixes, download the AI model in Settings (about 335 MB, from Hugging Face:
    [`mlx-community/Qwen3-0.6B-Base-4bit`](https://huggingface.co/mlx-community/Qwen3-0.6B-Base-4bit), pinned to
    one revision and checked file by file). Without it, Typefix works with its dictionaries alone.
 
-Requires macOS 14 Sonoma or later on a Mac with Apple silicon (M1 or newer).
+Requires macOS 14 Sonoma or later on a Mac with Apple silicon (M1 or newer). Typefix keeps itself up to date: it
+asks before installing a new version, and you can switch the check off in Settings > About.
 
 ## How it works
 
@@ -105,13 +109,21 @@ dictionary, unless it looks like a typo. Only the words are kept, never the text
 **Grammar.** Fixed rules, not the model, handle repeated words ("the the"), "a" or "an", missing apostrophes,
 pronoun and verb agreement ("I has"), missing capitals, spaces before stops and missing spaces after them.
 
+**Word help.** <kbd>⌃⌥W</kbd> opens a card under the word at the caret, and never fixes on its own. Spellings come
+from sound codes (Metaphone, plus common respellings such as "ph" for "f" and "c" for "ch") and from dictionary
+words the typed letters start; synonyms come from [WordNet](https://wordnet.princeton.edu) 3.1, shipped with the app
+and ordered by how often each word is used in that meaning. With the model installed, the words that fit the
+sentence best go first.
+
 </details>
 
 ## Privacy
 
 - Typefix reads only the text field you are typing in, and only to check it.
 - Checking happens on your Mac. Nothing is sent anywhere, and there are no analytics or crash reporters.
-- The only download is the optional AI model, from Hugging Face, checked against a fixed fingerprint.
+- The only downloads are the optional AI model, from Hugging Face, checked against a fixed fingerprint, and
+  updates, from this repository's releases, checked against Typefix's own signature. The update check sends
+  only the app's version, and you can turn it off.
 - What it learns (your picks and your own words) stays on your Mac, as words only, never the sentences around them.
 - You can turn Typefix off in any app, or pause it from the menu bar.
 
@@ -136,11 +148,13 @@ git clone https://github.com/Alexanderhnj/typefix.git
 cd typefix/app
 xcodebuild -project Typefix.xcodeproj -scheme Typefix -configuration Release \
   -derivedDataPath ~/Developer/typefix-build/app -skipPackagePluginValidation \
-  CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= build
+  CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= ENABLE_HARDENED_RUNTIME=NO build
 open ~/Developer/typefix-build/app/Build/Products/Release/Typefix.app
 ```
 
-The overrides on the last line sign the app locally (ad hoc) instead of with the maintainer's team. An ad-hoc
+The overrides on the last line sign the app locally (ad hoc) instead of with the maintainer's team, and leave
+out the hardened runtime, which would refuse to load the ad-hoc-signed Sparkle framework. Builds from source
+never update themselves. An ad-hoc
 build needs its own Accessibility grant, and a new one after every rebuild, so remove the old Typefix entry in
 System Settings if it stops working. Keep build folders out of `~/Desktop` and `~/Documents`: iCloud and
 file-provider syncing slow builds down and can break them, and out of `~/Library/Caches`, which macOS empties when
@@ -148,6 +162,9 @@ disk space runs low.
 
 The Xcode project is generated from `app/project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen)
 (`cd app && xcodegen`). Edit `project.yml`, not the project file.
+
+Releases are signed, notarized and published by `scripts/release.sh`, which CI runs for every `v*` tag. See
+[docs/releasing.md](docs/releasing.md).
 
 ### Tests
 
@@ -182,6 +199,7 @@ cd app/Packages/TypefixEngine && xcodebuild -scheme typefix-bench -configuration
 | `grammar [--sets a,b]` | Grammar alarms on correct text (each one is a false alarm) |
 | `missingspace` | Missing spaces between words |
 | `scenarios [--lm] [file]` | What happens to the sentences in `phase0/testsets/scenarios.txt` |
+| `help [--lm] [--synonyms]` | Word help: hard spellings found by sound (`hard_en`), and other words for a word |
 | `speed [--lm]` | Time per check while typing |
 | `paste [--lm]` | A long text pasted in at once, then typed on: how long the first check and the next ones take |
 | `load` | Start-up time and memory, without the model |
@@ -217,6 +235,8 @@ Typefix is [MIT licensed](LICENSE). It builds on:
   [LibreOffice British English dictionary](https://github.com/marcoagpinto/aoo-mozilla-en-dict) (en_GB),
   and the Danish dictionary from [Stavekontrolden](https://www.stavekontrolden.dk) (GPL 2.0 / LGPL 2.1 / MPL 1.1).
   Each keeps its license, next to it in `Resources/Dictionaries`.
+- [WordNet](https://wordnet.princeton.edu) 3.1 (WordNet License) for the synonyms in word help.
+- [Sparkle](https://sparkle-project.org) (MIT) for updates.
 - English word frequencies from [SymSpell](https://github.com/wolfgarbe/SymSpell)'s frequency dictionary (MIT).
 - [MLX Swift](https://github.com/ml-explore/mlx-swift) and [swift-transformers](https://github.com/huggingface/swift-transformers) (MIT, Apache 2.0).
 - The [Qwen3](https://huggingface.co/Qwen/Qwen3-0.6B-Base) 0.6B base model (Apache 2.0), in MLX's 4-bit version.
