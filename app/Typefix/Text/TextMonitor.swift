@@ -417,6 +417,8 @@ final class TextMonitor: @unchecked Sendable {
         let selection = AX.selection(el)
         lastSelection = selection
         let count = AX.characterCount(el) ?? -1
+        // emptied since the last look (a message sent in an app that does not report its changes)
+        if count == 0, let last = lastCount, last > 0 { DispatchQueue.main.async { self.onEmptied?(el) } }
         if count >= 0 { lastCount = count }
 
         // What to read: the visible text if the field says what that is, else a window around the caret.
