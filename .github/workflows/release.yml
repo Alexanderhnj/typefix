@@ -1,56 +1,76 @@
 name: Release
 
-# Push a tag like v0.2.0 to build the app and publish it as a GitHub Release.
-# The build is signed ad hoc (no Apple Developer ID yet), so users open it with right-click > Open the first time.
+# Push a tag like v1.0.0 to build a signed, notarized Typefix and put it in a draft GitHub Release with its
+# Sparkle feed. Review the draft and publish it: only then do the download link and updates point to it.
+# The steps are in scripts/release.sh, which also runs on a Mac without CI.
+#
+# Repository secrets it needs:
+#   DEVELOPER_ID_P12           the "Developer ID Application" certificate and key, exported as .p12, base64
+#   DEVELOPER_ID_P12_PASSWORD  the password of that .p12
+#   NOTARY_KEY_P8              an App Store Connect API key (.p8) with the Developer role, base64
+#   NOTARY_KEY_ID              that key's ID
+#   NOTARY_ISSUER_ID           the issuer ID shown above the keys in App Store Connect
+#   SPARKLE_PRIVATE_KEY        the update signing key, from Sparkle's `generate_keys -x`
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
     inputs:
       tag:
-        description: Tag to build and release, e.g. v0.2.0
+        description: Tag to build and release, e.g. v1.0.0
         required: true
 
 permissions:
   contents: write
 
 jobs:
-  build:
+  release:
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.inputs.tag || github.ref }}
-      - name: Build Typefix.app
-        working-directory: app
+          fetch-depth: 0 # the build number is the commit count
+
+      - name: Import the Developer ID certificate
+        env:
+          P12: ${{ secrets.DEVELOPER_ID_P12 }}
+          P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
         run: |
-          VERSION="${TAG#v}"
-          xcodebuild -project Typefix.xcodeproj -scheme Typefix -configuration Release \
-            -destination 'platform=macOS,arch=arm64' -derivedDataPath "$RUNNER_TEMP/build" \
-            -skipPackagePluginValidation -skipMacroValidation \
-            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
-            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
-            build
-      - name: Package
+          [ -n "$P12" ] || { echo "::error::The DEVELOPER_ID_P12 secret is not set"; exit 1; }
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(uuidgen)"
+          echo "$P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/cert.p12" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" >/dev/null
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/cert.p12"
+
+      - name: Build, sign and notarize
+        env:
+          NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8 }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
         run: |
-          APP="$RUNNER_TEMP/build/Build/Products/Release/Typefix.app"
-          codesign --verify --deep "$APP"
-          mkdir -p dist
-          ditto -c -k --keepParent "$APP" dist/Typefix.zip
-          hdiutil create -volname Typefix -srcfolder "$APP" -ov -format UDZO dist/Typefix.dmg
-          (cd dist && shasum -a 256 Typefix.zip Typefix.dmg > SHA256SUMS.txt)
-      - name: Publish the release
+          export NOTARY_KEY_PATH="$RUNNER_TEMP/notary.p8"
+          echo "$NOTARY_KEY_P8" | base64 --decode > "$NOTARY_KEY_PATH"
+          scripts/release.sh "$TAG"
+          rm -f "$NOTARY_KEY_PATH"
+
+      - name: Create the draft release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          NOTES=$(cat <<'MD'
-          **Install:** download `Typefix.zip`, unzip it and move Typefix to Applications. The build is not signed by
-          Apple yet, so the first time, right-click Typefix and choose **Open**. Then allow it under
-          System Settings > Privacy & Security > Accessibility. For the best fixes, download the AI model (about 335 MB) in Settings.
-          MD
-          )
-          gh release create "$TAG" dist/Typefix.zip dist/Typefix.dmg dist/SHA256SUMS.txt \
-            --title "Typefix ${TAG#v}" --notes "$NOTES" --generate-notes --verify-tag
+          gh release create "$TAG" dist/Typefix.zip dist/Typefix.dmg dist/appcast.xml dist/SHA256SUMS.txt \
+            --draft --title "Typefix ${TAG#v}" --notes-file "docs/releases/$TAG.md" --verify-tag
+
+      - name: Remove the signing keychain
+        if: always()
+        run: security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2>/dev/null || true

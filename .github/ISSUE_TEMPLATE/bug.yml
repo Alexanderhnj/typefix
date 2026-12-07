@@ -1,0 +1,34 @@
+name: Something else is broken
+description: A crash, a hang, a setting that does nothing, word help or updates misbehaving.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App you were typing in (if any)
+      placeholder: Notes
+  - type: input
+    id: version
+    attributes:
+      label: Typefix and macOS versions
+      description: Typefix's version is in Settings > About.
+      placeholder: Typefix 1.0.0, macOS 26.1
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Debug log (optional)
+      description: >
+        For bugs that only show in everyday use, run `defaults write dk.typefix.app debugLog -bool YES`, restart
+        Typefix, make it happen again, and paste the lines around it from `~/Library/Logs/Typefix/debug.log`.
+        The log holds what you typed, so remove anything private. Switch it off with
+        `defaults delete dk.typefix.app debugLog`.
+      render: text

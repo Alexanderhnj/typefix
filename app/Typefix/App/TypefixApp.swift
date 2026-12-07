@@ -44,6 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #if DEBUG
         if Gallery.open(model: model) { return }
         #endif
+        _ = Updater.shared  // starts the scheduled update checks
         let c = Coordinator(model: model)
         coordinator = c
         c.boot()

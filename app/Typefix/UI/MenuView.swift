@@ -8,6 +8,7 @@ struct MenuView: View {
     @EnvironmentObject var dictionary: PersonalDictionary
     @Environment(\.openSettings) private var openSettings
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var updater = Updater.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -25,6 +26,13 @@ struct MenuView: View {
                     open(settings: true)
                 }
                 MenuRow(title: "Settings…", symbol: "gearshape", detail: "⌘,") { open(settings: true) }
+                if updater.available {
+                    MenuRow(title: "Check for Updates…", symbol: "arrow.down.circle") {
+                        dismiss()
+                        updater.checkNow()
+                    }
+                    .disabled(!updater.canCheck)
+                }
                 MenuRow(title: "Quit Typefix", symbol: "power", detail: "⌘Q") { NSApp.terminate(nil) }
             }
             footer
