@@ -170,6 +170,7 @@ final class Coordinator {
             self.wordCard.hide()
             self.dropPill()
         }
+        monitor.onEmptied = { [weak self] element in self?.history.emptied(element) }
         monitor.onGeometryChange = { [weak self] in self?.reposition(typing: false) }
         monitor.onEdit = { [weak self] caret, delta in self?.edited(caret: caret, delta: delta) }
         let monitor = self.monitor, checker = self.checker, ignored = self.ignored
@@ -660,7 +661,13 @@ extension Coordinator {
         for f in list where f.autoFixable && f.ranked && (f.flag != .suspicious || f.context) && !f.suggestions.isEmpty {
             let end = f.range.location + f.range.length
             guard end < caret, caret - end <= 160 else { continue }
-            guard !model.dictionary.neverAuto.contains(f.word.lowercased()), mayTry(f) else { continue }
+            guard !model.dictionary.neverAuto.contains(f.word.lowercased()) else { continue }
+            // the user put back the word Typefix changed there: it stays as they typed it, here and from now on
+            if let r = history.reverted(f.word, at: f.range.location, in: snap.element) {
+                keepReverted(r)
+                continue
+            }
+            guard mayTry(f) else { continue }
             guard !pasted.intersects(f.range) else { continue }
             // never undo our own fix: a word Typefix just changed stays as it is
             guard !marks.contains(where: { NSIntersectionRange($0.range, f.range).length > 0 }) else { continue }
@@ -686,7 +693,12 @@ extension Coordinator {
         // only what is sure right now: a word waiting for the model again (the sentence grew) is not fixed on
         // the dictionary's guess, and stays queued until the model has answered
         let queued = findings.filter { autoQueue[$0.id] != nil && !$0.suggestions.isEmpty }
-        let due = queued.filter { $0.autoFixable && $0.ranked && !standsOnFixedSpot($0.range) && !pasted.intersects($0.range) }
+        let element = snapshot?.element
+        let due = queued.filter { f in
+            f.autoFixable && f.ranked && !standsOnFixedSpot(f.range) && !pasted.intersects(f.range)
+                && !model.dictionary.neverAuto.contains(f.word.lowercased())
+                && !(element.map { history.reverted(f.word, at: f.range.location, in: $0) != nil } ?? false)
+        }
         guard !due.isEmpty else {
             if queued.isEmpty { autoQueue.removeAll() }
             return
@@ -914,6 +926,16 @@ extension Coordinator {
         DispatchQueue.global(qos: .utility).async {
             TypoLog.append(sentence: s.text, start: s.start, end: s.end, typo: typo, gold: gold, outcome: outcome)
         }
+    }
+
+    /// The user changed a fix back by hand or with the app's own Undo: the same as taking it back from its blue
+    /// line, so the word is not changed on its own again.
+    fileprivate func keepReverted(_ r: FixRecord<AXUIElement>) {
+        Log.debug("changed back by the user: \(r.fixed) -> \(r.original), kept")
+        setHistoryState(.undone, of: r.id)
+        model.dictionary.neverFixAutomatically(r.original.lowercased())
+        learner.restored(r.original)
+        forgetPick(r.original, r.fixed)
     }
 
     /// The fix was taken back: it is not the one they want for that word.

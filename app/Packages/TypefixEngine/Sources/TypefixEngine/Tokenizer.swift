@@ -12,8 +12,22 @@ public struct Token: Equatable, Sendable {
 /// Finds checkable words and skips URLs, emails, numbers, code-like tokens and short acronyms.
 public enum WordTokenizer {
     private static let chunk = try! NSRegularExpression(pattern: "\\S+")
+    /// Web addresses, typed whole or in part: "https://...", "www.anything", "localhost:3000", and a name with a
+    /// dot before a domain ending ("github.com", "docs.google.com/x", "typefix.app?ref=1"). A domain ending is any
+    /// two lower-case letters (country domains) or a common longer one, written in lower case: "sentence.And" is
+    /// two sentences run together, and the run-together check needs "word.then" left as a word.
     private static let url = try! NSRegularExpression(
-        pattern: "(://|^www\\.|\\.(com|dk|org|net|io|se|no|de|uk|ai|app|dev)(/|$))", options: [.caseInsensitive])
+        pattern: "(://|^(?i:www)\\.|^(?i:localhost)([:/]|$)|^[\\p{L}\\p{N}_-]+(\\.[\\p{L}\\p{N}_-]+)*\\.(\(topLevelDomains)|[a-z]{2})(:[0-9]+)?([/?#].*)?$)")
+    /// Domain endings longer than two letters that people type. Endings that are also common English words
+    /// ("now", "you", "how", "new", "one") are left out: "done.now" is a missing space, not an address.
+    static let topLevelDomains = [
+        "com", "net", "org", "edu", "gov", "mil", "int", "info", "biz", "app", "dev", "xyz", "site", "online",
+        "tech", "store", "shop", "blog", "page", "link", "live", "news", "cloud", "website", "space", "design",
+        "club", "pro", "name", "mobi", "email", "tools", "agency", "studio", "media", "digital", "network",
+        "systems", "solutions", "works", "world", "today", "guru", "ninja", "wiki", "codes", "host", "lol",
+        "zone", "fun", "inc", "fyi", "cafe", "chat", "social", "games", "aero", "coop", "travel", "museum",
+        "local", "localhost", "onion", "eth",
+    ].joined(separator: "|")
     private static let camel = try! NSRegularExpression(pattern: "[a-zæøå][A-ZÆØÅ]")
     private static let letters = try! NSRegularExpression(pattern: "^[A-Za-zÀ-ÖØ-öø-ÿ'\\-.]+$")
     private static let edge: Set<unichar> = Set(".,;:!?\"()[]{}«»“”„‘’'…*/\\<>|".utf16)

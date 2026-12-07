@@ -46,6 +46,17 @@ public enum FieldKind: Sendable {
     private static let passwordWords = try! NSRegularExpression(
         pattern: "(^|[^\\p{L}])(password|passcode|passphrase|adgangskode|kodeord|pinkode|pin code|cvv|cvc|kortnummer|card number)([^\\p{L}]|$)")
 
+    private static let addressWords = try! NSRegularExpression(
+        pattern: "(^|[^\\p{L}])(address|adresse\\p{L}*|omnibox|url|location bar|web ?site name|webstedsnavn|search or (enter|type)|s\u{00F8}g eller (angiv|indtast|skriv))([^\\p{L}]|$)")
+
+    /// A browser's address bar ("Address and search bar", "Adresse- og søgelinje",
+    /// "WEB_BROWSER_ADDRESS_AND_SEARCH_FIELD", "Search or enter address"), or any field that says it holds a web
+    /// or email address. What is typed there is never touched.
+    public static func isAddress(labels: [String]) -> Bool {
+        let text = labels.joined(separator: " ").lowercased().replacingOccurrences(of: "_", with: " ")
+        return addressWords.firstMatch(in: text, range: NSRange(location: 0, length: (text as NSString).length)) != nil
+    }
+
     /// A field that says it holds a password or a card number, though it does not present itself as secure.
     public static func isPassword(labels: [String]) -> Bool {
         let text = labels.joined(separator: " ").lowercased().replacingOccurrences(of: "_", with: " ")
@@ -78,6 +89,23 @@ public struct CheckInput: Sendable {
         self.text = text
         self.selection = selection
         self.fieldKind = fieldKind
+    }
+
+    /// Marks that may be the middle of a web address, an email address or a path: ".", ":", "/", "@".
+    static let addressMarks: Set<unichar> = Set(".:/@".utf16)
+
+    /// "githb." with the caret right after the dot may be "githb.com" on its way, and "name@" an email address:
+    /// the word before such a mark counts as the word at the caret, and is only checked once something follows
+    /// the mark ("teh. " is a sentence, "githb.com" an address, which the tokenizer leaves alone).
+    /// The app applies this to what it reads while the user types.
+    public static func openWord(_ selection: NSRange, offset: Int, text: String) -> NSRange {
+        guard selection.length == 0 else { return selection }
+        let ns = text as NSString
+        let caret = selection.location - offset
+        guard caret >= 2, caret <= ns.length, addressMarks.contains(ns.character(at: caret - 1)),
+              let before = Unicode.Scalar(ns.character(at: caret - 2)),
+              CharacterSet.alphanumerics.contains(before) else { return selection }
+        return NSRange(location: selection.location - 1, length: 0)
     }
 }
 

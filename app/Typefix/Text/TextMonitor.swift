@@ -24,7 +24,8 @@ struct TextSnapshot {
     var edits = 0
 
     var input: CheckInput {
-        CheckInput(generation: generation, offset: offset, text: text, selection: selection, fieldKind: fieldKind)
+        CheckInput(generation: generation, offset: offset, text: text,
+                   selection: selection.map { CheckInput.openWord($0, offset: offset, text: text) }, fieldKind: fieldKind)
     }
 }
 
@@ -37,6 +38,8 @@ final class TextMonitor: @unchecked Sendable {
     var onReset: (() -> Void)?
     /// Called on the main thread when a window moved, resized or scrolled and positions must be refreshed.
     var onGeometryChange: (() -> Void)?
+    /// Called on the main thread when the focused field was emptied (a chat message was sent).
+    var onEmptied: ((AXUIElement) -> Void)?
     /// Called on the main thread right after the text changed: caret position and change in length.
     var onEdit: ((Int, Int) -> Void)?
 
@@ -204,7 +207,7 @@ final class TextMonitor: @unchecked Sendable {
             // which words were already fixed at which place, says nothing about the next one
             if count == 0, let last = lastCount, last > 0 {
                 generation += 1
-                DispatchQueue.main.async { self.onReset?() }
+                DispatchQueue.main.async { self.onEmptied?(el); self.onReset?() }
             }
             if let last = lastCount, last != count, let caret = AX.selection(el) {
                 let delta = count - last
@@ -298,7 +301,7 @@ final class TextMonitor: @unchecked Sendable {
         default: break
         }
         lastRawFocus = el
-        focused = el.flatMap { Self.isCheckable($0) ? $0 : nil }
+        focused = el.flatMap { Self.isCheckable($0) && !Self.isAddressBar($0, app: bundleID) ? $0 : nil }
         focusedKind = focused.map(Self.fieldKind) ?? .text
         observeFocusedElement()
         Log.debug("focus \(bundleID ?? "?") role=\(el.flatMap { AX.attribute($0, kAXRoleAttribute) as String? } ?? "none") checkable=\(focused != nil)")
@@ -333,6 +336,41 @@ final class TextMonitor: @unchecked Sendable {
         // Web content (contenteditable in Safari, Chrome, Electron)
         if AX.element(el, "AXEditableAncestor") != nil { return true }
         return AX.isSettable(el, kAXValueAttribute)
+    }
+
+    /// Web browsers. Their own text fields (the address bar, find on page) are part of the browser, not of a
+    /// web page.
+    static let browsers: Set<String> = [
+        "com.apple.Safari", "com.apple.SafariTechnologyPreview", "org.mozilla.firefox", "org.mozilla.firefoxdeveloperedition",
+        "org.mozilla.nightly", "app.zen-browser.zen", "com.kagi.kagimacOS", "net.waterfox.waterfox", "org.torproject.torbrowser",
+        "com.google.Chrome", "com.google.Chrome.beta", "com.google.Chrome.dev", "com.google.Chrome.canary",
+        "org.chromium.Chromium", "com.brave.Browser", "com.brave.Browser.beta", "com.microsoft.edgemac",
+        "company.thebrowser.Browser", "company.thebrowser.dia", "com.vivaldi.Vivaldi", "com.operasoftware.Opera",
+        "com.operasoftware.OperaGX", "ai.perplexity.comet", "com.sigmaos.sigmaos.macos", "com.openai.atlas",
+    ]
+
+    /// A web or email address is typed here, so nothing in it is ever checked: a field that says so ("Address and
+    /// search bar", "Search or enter website name"), and in a web browser every one-line field that is not part
+    /// of a web page, whatever language the browser speaks.
+    static func isAddressBar(_ el: AXUIElement, app bundleID: String?) -> Bool {
+        if FieldKind.isAddress(labels: labels(of: el)) { return true }
+        guard let bundleID, browsers.contains(bundleID) else { return false }
+        let role: String? = AX.attribute(el, kAXRoleAttribute)
+        guard role != kAXTextAreaRole else { return false }
+        return !isInWebPage(el)
+    }
+
+    /// True when the element sits inside a web page (a web area), however deep.
+    static func isInWebPage(_ el: AXUIElement) -> Bool {
+        var current: AXUIElement? = el
+        for _ in 0..<40 {
+            guard let e = current else { return false }
+            let role: String? = AX.attribute(e, kAXRoleAttribute)
+            if role == "AXWebArea" { return true }
+            if role == kAXWindowRole || role == kAXApplicationRole { return false }
+            current = AX.element(e, kAXParentAttribute)
+        }
+        return false
     }
 
     // MARK: reading
@@ -379,6 +417,8 @@ final class TextMonitor: @unchecked Sendable {
         let selection = AX.selection(el)
         lastSelection = selection
         let count = AX.characterCount(el) ?? -1
+        // emptied since the last look (a message sent in an app that does not report its changes)
+        if count == 0, let last = lastCount, last > 0 { DispatchQueue.main.async { self.onEmptied?(el) } }
         if count >= 0 { lastCount = count }
 
         // What to read: the visible text if the field says what that is, else a window around the caret.
