@@ -694,10 +694,10 @@ extension Coordinator {
         // the dictionary's guess, and stays queued until the model has answered
         let queued = findings.filter { autoQueue[$0.id] != nil && !$0.suggestions.isEmpty }
         let element = snapshot?.element
-        let due = queued.filter {
-            $0.autoFixable && $0.ranked && !standsOnFixedSpot($0.range) && !pasted.intersects($0.range)
-                && !model.dictionary.neverAuto.contains($0.word.lowercased())
-                && !(element.map { e in history.reverted($0.word, at: $0.range.location, in: e) != nil } ?? false)
+        let due = queued.filter { f in
+            f.autoFixable && f.ranked && !standsOnFixedSpot(f.range) && !pasted.intersects(f.range)
+                && !model.dictionary.neverAuto.contains(f.word.lowercased())
+                && !(element.map { history.reverted(f.word, at: f.range.location, in: $0) != nil } ?? false)
         }
         guard !due.isEmpty else {
             if queued.isEmpty { autoQueue.removeAll() }
