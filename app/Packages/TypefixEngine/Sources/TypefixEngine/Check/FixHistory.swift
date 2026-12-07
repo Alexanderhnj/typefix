@@ -14,6 +14,11 @@ public struct FixRecord<Field>: Identifiable {
     public fileprivate(set) var state: State = .applied
     /// The change in length this fix makes, until that change has been seen coming back as an edit.
     fileprivate var ownDelta: Int
+    /// The place of the fix, followed through every edit, also ones that change the word: where the user would put
+    /// the typed word back. Grows with what is typed into it and shrinks with what is deleted from it.
+    /// Nil once the field was emptied (a chat message was sent): a word typed there later is new text.
+    public fileprivate(set) var spot: NSRange?
+    public let made: Date
 
     /// How far from `location` the word may have moved and still count as the same word.
     private static var nearby: Int { 8 }
@@ -69,10 +74,11 @@ public struct FixHistory<Field: Equatable> {
     public init() {}
 
     public mutating func add(id: String = UUID().uuidString, original: String, fixed: String, automatic: Bool,
-                             field: Field, location: Int) {
+                             field: Field, location: Int, now: Date = Date()) {
         let delta = (fixed as NSString).length - (original as NSString).length
         records.insert(FixRecord(id: id, original: original, fixed: fixed, automatic: automatic, field: field,
-                                 location: location, ownDelta: delta), at: 0)
+                                 location: location, ownDelta: delta,
+                                 spot: NSRange(location: location, length: (fixed as NSString).length), made: now), at: 0)
         if records.count > Self.limit { records.removeLast(records.count - Self.limit) }
     }
 
@@ -90,12 +96,21 @@ public struct FixHistory<Field: Equatable> {
 
     public mutating func clear() { records.removeAll() }
 
+    /// The field was emptied: the places of its fixes are gone, and what is typed next is new text.
+    public mutating func emptied(_ field: Field) {
+        for i in records.indices where records[i].field == field {
+            records[i].spot = nil
+            records[i].location = nil
+        }
+    }
+
     /// The field's text changed by `delta` characters and the caret is now at `caret`: keeps each fix's place.
     public mutating func textChanged(in field: Field, caret: Int, delta: Int) {
         guard delta != 0 else { return }
         let start = delta > 0 ? caret - delta : caret
         let end = delta > 0 ? caret : caret - delta
         for i in records.indices where records[i].field == field {
+            records[i].spot = records[i].spot.map { Self.follow($0, start: start, end: end, delta: delta) }
             guard let location = records[i].location else { continue }
             let stop = location + (records[i].fixed as NSString).length
             if (delta > 0 ? start : end) <= location {
@@ -107,6 +122,42 @@ public struct FixHistory<Field: Equatable> {
             } else {
                 records[i].location = nil
             }
+        }
+    }
+
+    /// How far typing on at the end of a fix's place still counts as part of it.
+    static var spotGrowth: Int { 30 }
+
+    /// Moves a place along with an edit. Text taken out of it shrinks it; text typed into it, or right at its end
+    /// while it is short, grows it; text typed at its start moves it along unless the word there was deleted
+    /// whole, in which case the typing is the new word.
+    static func follow(_ r: NSRange, start: Int, end: Int, delta: Int) -> NSRange {
+        var r = r
+        if delta > 0 {
+            if start < r.location || (start == r.location && r.length > 0) { r.location += delta }
+            else if start < NSMaxRange(r) || (start == NSMaxRange(r) && r.length < spotGrowth) { r.length += delta }
+        } else {
+            if end <= r.location { r.location += delta }
+            else if start < NSMaxRange(r) {
+                let cut = min(end, NSMaxRange(r)) - max(start, r.location)
+                r = NSRange(location: min(start, r.location), length: r.length - cut)
+            }
+        }
+        return r
+    }
+
+    /// How long after a fix putting the typed word back at its place counts as taking the fix back.
+    public static var revertWindow: TimeInterval { 30 * 60 }
+
+    /// The fix that `word`, found at `location` in `field`, takes back: the user put the word they typed back at the
+    /// place Typefix changed it, by hand or with the app's own Undo. Nil when the word is new text. Works from the
+    /// place alone, so it holds when the app does not report its edits one by one, and when focus left the field
+    /// and came back.
+    public func reverted(_ word: String, at location: Int, in field: Field, now: Date = Date()) -> FixRecord<Field>? {
+        let lw = word.lowercased()
+        return records.first { r in
+            r.field == field && r.state != .undone && r.original.lowercased() == lw && word != r.fixed
+                && r.spot.map { abs($0.location - location) <= 1 } == true && now.timeIntervalSince(r.made) < Self.revertWindow
         }
     }
 }

@@ -119,3 +119,79 @@ final class FixHistoryTests: XCTestCase {
         XCTAssertNil([finding("ddd", 30, suggestions: [])].nearest(toCaret: 40))
     }
 }
+
+/// A fix the user changes back stays changed back.
+final class RevertTests: XCTestCase {
+    private func history(_ original: String, _ fixed: String, at location: Int, made: Date = Date()) -> FixHistory<String> {
+        var h = FixHistory<String>()
+        h.add(id: "1", original: original, fixed: fixed, automatic: true, field: "a", location: location, now: made)
+        return h
+    }
+
+    func testDeletingTheFixAndTypingTheWordBackIsARevert() {
+        // "I saw the cat" (was "teh"); the user deletes "the" with backspace and types "teh"
+        var h = history("teh", "the", at: 6)
+        for caret in [8, 7, 6] { h.textChanged(in: "a", caret: caret, delta: -1) }
+        for caret in [7, 8, 9] { h.textChanged(in: "a", caret: caret, delta: 1) }
+        XCTAssertEqual(h.reverted("teh", at: 6, in: "a")?.id, "1")
+    }
+
+    func testDeletingFromAfterTheNextSpaceAndTypingBackIsARevert() {
+        var h = history("teh", "the", at: 6)
+        for caret in [9, 8, 7, 6] { h.textChanged(in: "a", caret: caret, delta: -1) }   // " ", "e", "h", "t"
+        for caret in [7, 8, 9, 10] { h.textChanged(in: "a", caret: caret, delta: 1) }   // "teh "
+        XCTAssertEqual(h.reverted("teh", at: 6, in: "a")?.id, "1")
+    }
+
+    func testDeletingThePrecedingSpaceTooIsARevert() {
+        var h = history("teh", "the", at: 6)
+        for caret in [8, 7, 6, 5] { h.textChanged(in: "a", caret: caret, delta: -1) }   // "the" and the space before
+        for caret in [6, 7, 8, 9] { h.textChanged(in: "a", caret: caret, delta: 1) }    // " teh"
+        XCTAssertEqual(h.reverted("teh", at: 6, in: "a")?.id, "1")
+    }
+
+    func testARevertTheAppDidNotReportIsSeenByPlace() {
+        // Undo in an app that only shows the new text: no edit came in, the typed word is simply back
+        let h = history("wich", "which", at: 10)
+        XCTAssertEqual(h.reverted("wich", at: 10, in: "a")?.id, "1")
+        XCTAssertEqual(h.reverted("Wich", at: 10, in: "a")?.id, "1")
+    }
+
+    func testTheSameTypoElsewhereIsNewText() {
+        var h = history("teh", "the", at: 6)
+        XCTAssertNil(h.reverted("teh", at: 20, in: "a"))
+        XCTAssertNil(h.reverted("teh", at: 6, in: "b"))
+        XCTAssertNil(h.reverted("hte", at: 6, in: "a"))
+        // typed on after the fix: "the teh" puts the new word after it
+        h.textChanged(in: "a", caret: 13, delta: 4)
+        XCTAssertNil(h.reverted("teh", at: 10, in: "a"))
+    }
+
+    func testEditsBeforeTheFixMoveItsPlace() {
+        var h = history("teh", "the", at: 6)
+        h.textChanged(in: "a", caret: 3, delta: 3)
+        XCTAssertNil(h.reverted("teh", at: 6, in: "a"))
+        XCTAssertEqual(h.reverted("teh", at: 9, in: "a")?.id, "1")
+    }
+
+    func testAnEmptiedFieldStartsOver() {
+        // a chat message was sent: "i" at the start of the next one is new text
+        var h = history("i", "I", at: 0)
+        h.emptied("a")
+        XCTAssertNil(h.reverted("i", at: 0, in: "a"))
+    }
+
+    func testOnlyRecentFixesAndNotOnesAlreadyTakenBack() {
+        var h = history("teh", "the", at: 6, made: Date().addingTimeInterval(-FixHistory<String>.revertWindow - 1))
+        XCTAssertNil(h.reverted("teh", at: 6, in: "a"))
+        h = history("teh", "the", at: 6)
+        h.setState(.undone, of: "1")
+        XCTAssertNil(h.reverted("teh", at: 6, in: "a"))
+    }
+
+    func testACapitalTakenBackIsARevert() {
+        let h = history("i", "I", at: 0)
+        XCTAssertEqual(h.reverted("i", at: 0, in: "a")?.id, "1")
+        XCTAssertNil(h.reverted("I", at: 0, in: "a"))
+    }
+}
