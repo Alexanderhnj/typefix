@@ -172,6 +172,16 @@ struct GeneralSettings: View {
                     }
                 }
                 .disabled(!model.enabled)
+                Toggle(isOn: $model.wordHold) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Other words on press and hold")
+                        Text("Press a word in a text field and hold for half a second. The words that mean the same open under it, the ones that fit your sentence first.")
+                            .font(.system(size: 11))
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .disabled(!model.enabled || !model.wordHelp)
                 Toggle(isOn: $model.wordPill) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Other words on double-click")
@@ -464,7 +474,7 @@ struct DictionarySettings: View {
             Toggle(isOn: $model.learnWords) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Learn words I keep using")
-                    Text("A word you leave as typed in \(WordLearner.timesNeeded) different messages is added here, marked \u{201C}learned\u{201D}. Words that look like typos are not. Remove a word to unlearn it.")
+                    Text("A word you leave as typed in \(WordLearner.timesNeeded) different messages is added here, marked \u{201C}learned\u{201D}, and so is a word you change back after a fix. Words that look like typos are not. Remove a word to unlearn it.")
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -472,7 +482,7 @@ struct DictionarySettings: View {
             }
             if !dictionary.neverAuto.isEmpty {
                 HStack {
-                    Text("\(dictionary.neverAuto.count) \(dictionary.neverAuto.count == 1 ? "word" : "words") you told Typefix to leave \(dictionary.neverAuto.count == 1 ? "is" : "are") only underlined, never fixed automatically.")
+                    Text("\(dictionary.neverAuto.count) \(dictionary.neverAuto.count == 1 ? "fix" : "fixes") you changed back \(dictionary.neverAuto.count == 1 ? "is" : "are") only suggested now, never made automatically.")
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                         .help(dictionary.neverAuto.sorted().joined(separator: ", "))

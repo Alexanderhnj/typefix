@@ -161,20 +161,38 @@ case "realword":
     //   engine-cli realword --out FILE set ...
     guard let scorer = corrector.scorer else { print("needs the model"); exit(1) }
     let checker = ContextChecker(engine: engine, scorer: scorer)
+    // --slack N: how unlikely an alternative may be before it is scored; --every N: only every Nth row
+    if let slack = option("--slack").flatMap(Double.init) { checker.tuning.screenSlack = slack; checker.tuning.maxAlternatives = 30 }
+    let follow = option("--follow").flatMap(Int.init)
+    let every = option("--every").flatMap(Int.init) ?? 1
     var lines: [String] = []
     var ms: [Double] = []
     for name in args {
-        for r in rows(name) {
+        for (n, r) in rows(name).enumerated() where n % every == 0 && (r["split"] as? String ?? "dev") == "dev" {
             let text = r["text"] as! String
             let target = (r["start"] as? Int).map { utf16Range(text, $0, r["end"] as! Int) }
             let t = now()
+            if let follow {
+                // each word as it stands while the sentence is still being typed, `follow` words after it
+                for (_, words) in checker.sentences(in: text) {
+                    for (i, w) in words.enumerated() where (target == nil || target == w.range) && i + follow < words.count {
+                        let cut = (text as NSString).substring(to: NSMaxRange(words[i + follow].range)) + " "
+                        for s in checker.score(text: cut, sentence: NSRange(location: 0, length: (cut as NSString).length), words: [w]) where !s.alternatives.isEmpty {
+                            let alts = s.alternatives.map { a, g in ["w": a.word, "gain": (g * 1000).rounded() / 1000, "cost": a.cost, "kind": a.kind.rawValue] as [String: Any] }
+                            let row: [String: Any] = ["id": r["id"]!, "set": name, "word": w.text, "target": target == nil ? 0 : 1, "gold": r["gold"] ?? NSNull(), "cut": cut, "alts": alts]
+                            lines.append(String(data: try JSONSerialization.data(withJSONObject: row, options: [.sortedKeys]), encoding: .utf8)!)
+                        }
+                    }
+                }
+                continue
+            }
             for (sentence, words) in checker.sentences(in: text) {
                 for w in checker.score(text: text, sentence: sentence, words: words) {
                     let alts = w.alternatives.map { a, g in
-                        ["w": a.word, "gain": (g * 1000).rounded() / 1000, "cost": a.cost, "f": a.freq, "conf": a.confusion ? 1 : 0] as [String: Any]
+                        ["w": a.word, "gain": (g * 1000).rounded() / 1000, "cost": a.cost, "b": (a.bound * 100).rounded() / 100, "f": a.freq, "kind": a.kind.rawValue] as [String: Any]
                     }
                     let row: [String: Any] = ["id": r["id"]!, "set": name, "word": w.token.text, "loc": w.token.range.location,
-                                              "target": target == w.token.range ? 1 : 0, "gold": target == w.token.range ? r["gold"]! : NSNull(),
+                                              "target": target == w.token.range ? 1 : 0, "kind": r["kind"] ?? "", "gold": target == w.token.range ? r["gold"]! : NSNull(),
                                               "fw": w.ownFreq, "alts": alts]
                     lines.append(String(data: try JSONSerialization.data(withJSONObject: row, options: [.sortedKeys]), encoding: .utf8)!)
                 }
@@ -184,6 +202,21 @@ case "realword":
         print(name, "done", String(format: "sentence ms p50 %.0f p95 %.0f", percentile(ms, 0.5), percentile(ms, 0.95)))
     }
     try lines.joined(separator: "\n").write(toFile: outDir!.path, atomically: true, encoding: .utf8)
+
+case "scoretime":
+    // time of one model call, by how many rows it scores
+    guard let scorer = corrector.scorer else { print("needs the model"); exit(1) }
+    let left = "Yesterday we went to the new restaurant by the harbour and had a really good dinner with the whole team, and then we "
+    let words = ["walked", "drove", "went", "ran", "talked", "came", "left", "sat", "ate", "drank", "cooked", "slept", "rode", "flew"]
+    for n in [2, 4, 8, 14] {
+        var ms: [Double] = []
+        for k in 0..<30 {
+            let t = now()
+            _ = scorer.score(words.prefix(n).map { left + $0 + " home together after \(k % 7)" })
+            ms.append(now() - t)
+        }
+        print(String(format: "%d rows: p50 %.1f ms, p95 %.1f ms", n, percentile(ms, 0.5), percentile(ms, 0.95)))
+    }
 
 case "context":
     // engine-cli context "some text": what the context check would underline or fix
@@ -441,7 +474,7 @@ case "contextwhy":
     let tn = checker.tuning
     for (s, words) in checker.sentences(in: text) {
         for ws in checker.score(text: text, sentence: s, words: words) {
-            let top = ws.alternatives.map { a, g in (a, g, g - tn.costWeight * a.cost + (a.confusion ? tn.confusionBonus : 0)) }
+            let top = ws.alternatives.map { a, g in (a, g, g - tn.costWeight * a.cost + tn.bonus(a.kind)) }
                 .sorted { $0.2 > $1.2 }.prefix(3)
             print(ws.token.text + ": " + top.map { String(format: "%@ gain %.1f score %.1f", $0.0.word, $0.1, $0.2) }.joined(separator: " | "))
         }

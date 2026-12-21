@@ -259,7 +259,7 @@ private struct RecentFixes: View {
 
     private func row(_ fix: FixRecord<AXUIElement>) -> some View {
         let word = fix.original.lowercased()
-        let leftAlone = dictionary.neverAuto.contains(word)
+        let leftAlone = dictionary.leavesAlone(word, fix: fix.fixed)
         return HStack(spacing: 6) {
             Text(fix.original)
                 .strikethrough(fix.state == .applied, color: Mark.typo.opacity(0.7))
@@ -286,7 +286,7 @@ private struct RecentFixes: View {
                 .accessibilityLabel("Put \(fix.original) back")
             }
             Button {
-                if leftAlone { dictionary.allowAutoFix(word) } else { dictionary.neverFixAutomatically(word) }
+                if leftAlone { dictionary.allowAutoFix(word, fix: fix.fixed) } else { dictionary.neverFixAutomatically(word) }
             } label: {
                 Image(systemName: leftAlone ? "hand.raised.fill" : "hand.raised").contentShape(Rectangle())
             }

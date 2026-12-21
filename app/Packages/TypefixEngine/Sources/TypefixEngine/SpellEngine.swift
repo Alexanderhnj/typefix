@@ -84,6 +84,9 @@ public final class SpellEngine: @unchecked Sendable {
     let danishMisspellings: [String: String]
     /// Words the dictionaries miss (tech terms, products, modern English): lower case -> how it is written.
     let extra: [String: String]
+    /// Words used in each other's place ("bare" / "bear", "went" / "gone").
+    let mixups: Mixups
+    let alternativeCache = AlternativeCache()
     private let personalLock = NSLock()
     private var personal: Set<String> = []
     private var learnedFixes: [String: LearnedFix] = [:]
@@ -91,7 +94,10 @@ public final class SpellEngine: @unchecked Sendable {
     public static var bundledResources: URL { Bundle.module.resourceURL! }
 
     /// Lets go of what is only kept to answer faster.
-    public func releaseMemory() { [enUS, enGB, daDK].forEach { $0.forgetResults() } }
+    public func releaseMemory() {
+        [enUS, enGB, daDK].forEach { $0.forgetResults() }
+        alternativeCache.forget()
+    }
 
     /// What the dictionaries know about a word, for tools: valid in English, in Danish, and its frequency.
     public func dictionaryStatus(_ w: String) -> (en: Bool, da: Bool, freq: Double) { (validEN(w), validDA(w), freq(w)) }
@@ -131,6 +137,7 @@ public final class SpellEngine: @unchecked Sendable {
         }
         symspell = SymSpellIndex(words: lexicon.words, frequencies: lexicon.freq, postings: index.symspell)
         misspellings = Self.misspellingTable(at: resources.appendingPathComponent("misspellings_en.txt"))
+        mixups = Mixups(url: resources.appendingPathComponent("mixups_en.txt"))
         danishMisspellings = Self.misspellingTable(at: resources.appendingPathComponent("misspellings_da.txt"))
     }
 
@@ -213,6 +220,22 @@ public final class SpellEngine: @unchecked Sendable {
     func isPersonal(_ w: String) -> Bool {
         personalLock.lock(); defer { personalLock.unlock() }
         return personal.contains(w.lowercased())
+    }
+
+    /// What a word is that the user put back after a fix.
+    public enum KeptWord: Sendable {
+        case own    // no dictionary has it: a name, slang, a word of their trade ("incensio")
+        case real   // a word that was fixed for its sentence ("there")
+        case other  // a common misspelling ("teh"), a missing capital, or more than one word
+    }
+
+    public func kept(_ original: String, insteadOf fix: String) -> KeptWord {
+        let tokens = WordTokenizer.tokens(in: original)
+        guard original.count >= 2, tokens.count == 1, tokens[0].kind == .word, tokens[0].range.length == (original as NSString).length,
+              original.allSatisfy({ $0.isLetter || $0 == "-" || $0 == "'" || $0 == "\u{2019}" }),
+              original.lowercased() != fix.lowercased() else { return .other }
+        if misspellings[original.lowercased()] != nil || danishMisspellings[original.lowercased()] != nil { return .other }
+        return isValid(original, pDa: 0) == nil ? .own : .real
     }
 
     // MARK: dictionary check

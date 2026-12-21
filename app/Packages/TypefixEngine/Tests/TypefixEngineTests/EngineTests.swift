@@ -14,11 +14,65 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(EditCost.cost(typed: "hafe", candidate: "have"), 0.5, accuracy: 1e-9)
     }
 
+    static let engine = try! SpellEngine()
+
     func testAMixUpInAnotherFormOfTheWord() {
-        XCTAssertTrue(SpellEngine.confusedForms("righting").contains("writing"))
-        XCTAssertTrue(SpellEngine.confusedForms("writing").contains("righting"))
-        XCTAssertTrue(SpellEngine.confusedForms("brakes").contains("breaks"))
-        XCTAssertTrue(SpellEngine.confusedForms("things").contains("thinks"))
-        XCTAssertTrue(SpellEngine.confusedForms("right").isEmpty)
+        let e = Self.engine
+        XCTAssertTrue(e.confusedForms("righting").contains("writing"))
+        XCTAssertTrue(e.confusedForms("writing").contains("righting"))
+        XCTAssertTrue(e.confusedForms("brakes").contains("breaks"))
+        XCTAssertTrue(e.confusedForms("things").contains("thinks"))
+        XCTAssertTrue(e.confusedForms("right").isEmpty)
+    }
+
+    /// A wrong word is only found when the right one is offered in its place.
+    func testTheRightWordIsOffered() {
+        let expected: [(String, String, Alternative.Kind)] = [
+            ("bare", "bear", .mixup), ("loose", "lose", .mixup), ("effect", "affect", .mixup), ("weather", "whether", .mixup),
+            ("went", "gone", .form), ("ate", "eaten", .form), ("buy", "bought", .form), ("slow", "slowly", .form),
+            ("intend", "intended", .form), ("tired", "tire", .form), ("exciting", "excited", .form), ("has", "have", .form),
+            ("of", "on", .usage), ("wan", "want", .slip), ("well", "we'll", .slip),
+        ]
+        for (typed, meant, kind) in expected {
+            let found = Self.engine.alternatives(for: typed).first { $0.word == meant }
+            XCTAssertNotNil(found, "\(typed) -> \(meant)")
+            if let found, found.kind != kind { XCTFail("\(typed) -> \(meant) is \(found.kind)") }
+        }
+        XCTAssertFalse(Self.engine.alternatives(for: "harry").contains { $0.kind == .slip }, "a name without its capital")
+        let again = Self.engine.alternatives(for: "bare")
+        XCTAssertEqual(again, Self.engine.alternatives(for: "Bare"), "the same list from memory, whatever the case")
+        XCTAssertFalse(again.contains { $0.word == "bare" })
+    }
+
+    func testEveryWordOnTheMixupListIsAWord() {
+        let e = Self.engine
+        for (word, others) in e.mixups.mixed.merging(e.mixups.used, uniquingKeysWith: +) {
+            for w in [word] + others { XCTAssertNotNil(e.validSimple(w, pDa: 0), w) }
+        }
+    }
+
+    /// An alternative that reads better is flagged, but only the sure kinds are ever fixed unasked.
+    func testWhatIsFixedUnasked() {
+        let checker = ContextTuning()
+        func issue(_ typed: String, _ meant: String, _ kind: Alternative.Kind, gain: Double) -> ContextIssue? {
+            let token = Token(range: NSRange(location: 0, length: typed.count), text: typed, kind: .word)
+            let alternative = Alternative(word: meant, cost: 0.8, freq: 1e5, kind: kind)
+            return checker.decide(WordScores(token: token, alternatives: [(alternative, gain)], ownFreq: 1e5))
+        }
+        XCTAssertEqual(issue("loose", "lose", .mixup, gain: 8)?.autoFixable, true)
+        XCTAssertEqual(issue("of", "on", .usage, gain: 20)?.autoFixable, false, "a swap of small words is a suggestion")
+        XCTAssertEqual(issue("walk", "walks", .form, gain: 5)?.autoFixable, false, "flagged with the help of its bonus, not fixed with it")
+        XCTAssertEqual(issue("walk", "walks", .form, gain: 7)?.autoFixable, true)
+        XCTAssertNil(issue("loose", "lose", .mixup, gain: 2))
+    }
+
+    func testWhatAWordIsThatWasPutBack() {
+        let e = Self.engine
+        XCTAssertEqual(e.kept("vantrixo", insteadOf: "vantage"), .own)
+        XCTAssertEqual(e.kept("there", insteadOf: "their"), .real)
+        XCTAssertEqual(e.kept("teh", insteadOf: "the"), .other, "a known misspelling is never learned")
+        XCTAssertEqual(e.kept("vantrixo", insteadOf: "Vantrixo"), .other, "only the capital was put back")
+        XCTAssertEqual(e.kept("two words", insteadOf: "twowords"), .other)
+        XCTAssertEqual(e.kept("abc123", insteadOf: "abc"), .other)
     }
 }

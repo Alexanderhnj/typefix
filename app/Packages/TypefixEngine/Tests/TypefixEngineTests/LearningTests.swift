@@ -81,6 +81,29 @@ final class LearningTests: XCTestCase {
         XCTAssertTrue(dictionary().neverAuto.isEmpty)
     }
 
+    /// Put back after a fix: a word of their own is learned at once, and stays learned.
+    func testAWordPutBackIsLearnedAtOnce() {
+        let d = dictionary()
+        d.neverFixAutomatically("incensio")
+        XCTAssertTrue(d.learnNow("Incensio"))
+        XCTAssertFalse(d.learnNow("incensio"), "it was there already")
+        XCTAssertTrue(d.neverAuto.isEmpty)
+        let again = dictionary()
+        XCTAssertTrue(again.set.contains("incensio"))
+        XCTAssertTrue(again.learned.contains("incensio"), "marked as learned, so it can be taken out")
+    }
+
+    /// Put back after a fix: a real word keeps its other fixes.
+    func testARealWordPutBackOnlyBlocksThatFix() {
+        dictionary().neverFixAutomatically("There", to: "their")
+        let d = dictionary()
+        XCTAssertTrue(d.leavesAlone("there", fix: "Their"))
+        XCTAssertFalse(d.leavesAlone("there", fix: "they're"))
+        XCTAssertFalse(d.leavesAlone("there", fix: nil))
+        d.allowAutoFix("there", fix: "their")
+        XCTAssertFalse(d.leavesAlone("there", fix: "their"))
+    }
+
     func testPickedFixesAreRememberedAndCanBeTakenBack() {
         let d = dictionary()
         d.picked("wierd", "wired")

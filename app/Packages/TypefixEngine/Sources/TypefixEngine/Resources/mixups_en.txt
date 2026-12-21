@@ -1,0 +1,533 @@
+# Words that get used in each other's place, for the check that reads the sentence (ContextChecker).
+# Written for Typefix, no third-party list. One group per line; every word in a group may have been meant as any
+# other. Which one fits is for the model to say, so a group costs nothing where the sentence already reads well.
+#
+# [mixup]  words that sound or look alike. May be fixed on their own when the sentence is clear.
+# [verb]   the forms of an irregular verb: base, past, participle. Only suggested.
+# [usage]  words with a similar job or meaning ("depends of" / "on"). Only suggested, and only when clearly better.
+
+[mixup]
+accept except expect
+access excess assess
+ad add
+adapt adopt adept
+addition edition
+adverse averse
+advice advise
+affect effect
+aid aide
+air heir
+aisle isle
+allowed aloud
+allude elude
+allusion illusion delusion
+altar alter
+angel angle
+ant aunt
+appraise apprise
+are our
+ascent assent
+assistance assistants
+ate eight
+attendance attendants
+bail bale
+ball bawl
+band banned
+bare bear
+base bass
+bath bathe
+be bee
+beach beech
+beat beet
+been being bean
+berry bury
+berth birth
+beside besides
+bite byte bit
+blew blue
+board bored
+boarder border
+born borne
+bough bought
+bow bough
+brake break
+breach breech
+bread bred
+breath breathe breadth
+bridal bridle
+bright bring
+broach brooch
+buy by bye
+cache cash
+canvas canvass
+capital capitol
+carat carrot
+casual causal
+ceiling sealing
+cell sell
+censor sensor censure
+cereal serial
+chance change
+choose chose
+chord cord
+cite site sight
+clothes cloths close
+coarse course
+collage college
+coma comma
+command commend
+complement compliment
+complementary complimentary
+concert consort
+confidant confident
+conscience conscious
+cooperation corporation
+core corps
+council counsel
+councillor counsellor
+country county
+creak creek
+credible creditable
+crews cruise
+cue queue
+currant current
+custom costume
+costumer customer
+dairy diary daily
+days daze
+dear deer
+decent descent dissent
+defiantly definitely definitively
+definite definitive
+defuse diffuse
+deprecate depreciate
+desert dessert
+desperate disparate
+device devise
+dew due do
+die dye
+dinning dining
+discreet discrete
+disinterested uninterested
+dose does
+draft draught
+dual duel
+duck dock
+economic economical
+elicit illicit
+eligible illegible
+emigrate immigrate
+eminent imminent
+ensure insure assure
+envelop envelope
+ethics ethnics
+everyday every
+exalt exult
+exercise exorcise
+extend extent
+fair fare
+farther further father
+faint feint
+feat feet
+feel fell fill
+fell fall
+find fined
+fir fur
+flair flare
+flaunt flout
+flea flee
+flew flu flue
+floor flour flower flood
+for four fore
+foreword forward
+form from
+formally formerly
+forth fourth
+foul fowl
+gait gate
+genius genus
+gorilla guerrilla
+grate great
+groan grown
+guessed guest
+guise guys
+hair hare
+hall haul
+hang hung
+hart heart
+hangar hanger
+heal heel
+hear here
+heard herd
+hi high
+higher hire
+him hymn
+historic historical
+hoard horde
+hoarse horse
+hole whole
+hour our
+human humane
+idle idol
+imply infer
+in inn
+incidence incidents
+incite insight
+ingenious ingenuous
+instance instants
+intense intents
+interned interred
+its it's
+key quay
+knead need
+knew new
+knight night
+knot not
+know no now
+known none
+lack lake
+last least
+later latter
+lay lie lye
+lead led
+leased least
+lessen lesson
+lets let's
+liable libel
+lightening lightning
+live leave life
+loan lone
+loath loathe
+loose lose loss
+made maid
+mail male
+main mane
+manner manor
+marry merry
+massage message
+material materiel
+maybe may
+meat meet
+medal metal meddle
+miner minor
+minute minuet
+missed mist
+moan mown
+moral morale
+morning mourning
+muscle mussel
+must most
+naval navel
+no know
+of off
+of have
+one won
+oral aural
+ordinance ordnance
+pail pale
+pain pane
+pair pear
+palate palette pallet
+passed past
+patience patients
+pause paws
+peace piece
+peak peek pique
+peal peel
+pedal peddle
+peer pier
+perform preform
+personal personnel
+perspective prospective
+persecute prosecute
+phase faze
+place please
+plain plane
+plaintiff plaintive
+pole poll
+poor pour pore
+populace populous
+practice practise
+pray prey
+precede proceed
+precedence precedents
+presence presents
+prescribe proscribe
+principal principle
+prise prize price
+profit prophet
+prophecy prophesy
+quiet quite quit
+rain reign rein
+raise rise
+rap wrap
+rational rationale
+read red
+real reel
+reality realty
+reckon recon
+residence residents
+respectfully respectively
+rest wrest
+right write rite
+ring wring
+road rode rowed
+role roll
+root route
+rough ruff
+sail sale
+sauce source
+scene seen
+scent sent cent
+sea see
+seam seem
+search serge
+sense since
+sent send
+serve surf
+sew sow so
+shear sheer
+shoot chute
+shore sure
+sole soul
+some sum
+son sun
+soar sore
+stair stare
+stake steak
+statics statistics
+stationary stationery
+statue statute
+steal steel
+stile style
+storey story
+straight strait
+suit suite
+sweat sweet
+tail tale
+taught taut thought
+tea tee
+team teem
+than then
+thank think
+their there they're
+them then
+thing think
+thorough through threw
+though thought through
+throne thrown
+tide tied
+tired tried
+to too two
+toe tow
+tong tongue
+track tract
+trail trial
+vain vein vane
+vary very
+veil vale
+wage wager
+waist waste
+wait weight
+waiting wanting
+walk work
+wander wonder
+want won't
+ware wear where
+warn worn
+way weigh
+weak week
+weather whether
+we're were where
+weave we've
+which witch
+whine wine
+who's whose
+wood would
+woman women
+yoke yolk
+you're your
+
+[verb]
+arise arose arisen
+awake awoke awoken
+be was been
+bear bore borne
+beat beat beaten
+become became become
+begin began begun
+bend bent bent
+bite bit bitten
+bleed bled bled
+blow blew blown
+break broke broken
+bring brought brought
+build built built
+burn burnt burnt
+buy bought bought
+catch caught caught
+choose chose chosen
+come came come
+creep crept crept
+deal dealt dealt
+dig dug dug
+do did done
+draw drew drawn
+dream dreamt dreamt
+drink drank drunk
+drive drove driven
+eat ate eaten
+fall fell fallen
+feed fed fed
+feel felt felt
+fight fought fought
+find found found
+flee fled fled
+fly flew flown
+forbid forbade forbidden
+forget forgot forgotten
+forgive forgave forgiven
+freeze froze frozen
+get got gotten
+give gave given
+go went gone
+grow grew grown
+hang hung hung
+have had had
+hear heard heard
+hide hid hidden
+hold held held
+keep kept kept
+know knew known
+lay laid laid
+lead led led
+leave left left
+lend lent lent
+lie lay lain
+light lit lit
+lose lost lost
+make made made
+mean meant meant
+meet met met
+mistake mistook mistaken
+overcome overcame overcome
+pay paid paid
+prove proved proven
+ride rode ridden
+ring rang rung
+rise rose risen
+run ran run
+say said said
+see saw seen
+seek sought sought
+sell sold sold
+send sent sent
+shake shook shaken
+shine shone shone
+shoot shot shot
+show showed shown
+shrink shrank shrunk
+sing sang sung
+sink sank sunk
+sit sat sat
+sleep slept slept
+slide slid slid
+speak spoke spoken
+spend spent spent
+spin spun spun
+spring sprang sprung
+stand stood stood
+steal stole stolen
+stick stuck stuck
+sting stung stung
+strike struck struck
+swear swore sworn
+sweep swept swept
+swim swam swum
+swing swung swung
+take took taken
+teach taught taught
+tear tore torn
+tell told told
+think thought thought
+throw threw thrown
+understand understood understood
+undertake undertook undertaken
+wake woke woken
+wear wore worn
+weep wept wept
+win won won
+withdraw withdrew withdrawn
+write wrote written
+
+[usage]
+about at by for from in of on to with
+during since for
+under below beneath
+among between
+across over through
+until by
+he him his
+she her hers
+they them their
+we us our
+i me my
+who whom which that
+this these
+that those
+some any no
+something anything nothing
+someone anyone nobody
+somewhere anywhere nowhere
+many much more
+few little less fewer
+good well better best
+bad badly worse worst
+also too either
+already yet still
+another other others
+each every all
+be being been
+is are was were
+say tell talk speak
+says tells talks speaks
+said told talked spoke
+saying telling talking speaking
+make do
+makes does
+made did done
+making doing
+borrow lend
+borrowed lent
+teach learn
+taught learned
+teaching learning
+win beat
+won beat
+winning beating
+remember remind
+remembered reminded
+look see watch
+looked saw watched
+looking seeing watching
+listen hear
+listened heard
+come go
+bring take
+brought took
+rob steal
+robbed stole
+raise rise
+raised rose
+fun funny
+hard hardly
+late lately
+near nearly
+high highly
+like as
+job work
+home house
+travel trip
+everyone every
+if whether when
+such so

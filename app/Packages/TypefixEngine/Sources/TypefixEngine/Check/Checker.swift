@@ -128,6 +128,8 @@ public final class Checker: @unchecked Sendable {
     private var context: ContextChecker?
     /// The call on one word, by what the model read around it.
     private var contextCache: [String: ContextIssue?] = [:]
+    /// What may have been meant by a word, by the word and what comes before it.
+    private var screenCache: [String: [Alternative]] = [:]
     private var verdicts: [String: Verdict] = [:]
     /// Danish fixes per word in its sentence, with ("lm") and without the model.
     private var danishVerdicts: [String: DanishVerdict] = [:]
@@ -271,6 +273,14 @@ public final class Checker: @unchecked Sendable {
         queue.async { self.corrector?.engine.setPersonalWords(words); self.clearVerdicts() }
     }
 
+    /// What the word is that the user put back in place of `fix`, on the main thread.
+    public func kept(_ original: String, insteadOf fix: String, _ done: @escaping @MainActor @Sendable (SpellEngine.KeptWord) -> Void) {
+        queue.async {
+            let kept = self.corrector?.engine.kept(original, insteadOf: fix) ?? .other
+            DispatchQueue.main.async { done(kept) }
+        }
+    }
+
     /// The fixes the user picked before, so they come first (and, picked often enough, are made on their own).
     public func setLearnedFixes(_ fixes: [String: LearnedFix]) {
         queue.async {
@@ -291,7 +301,7 @@ public final class Checker: @unchecked Sendable {
     private func clearVerdicts() {
         withCaches {
             cacheEpoch += 1
-            verdicts.removeAll(); verdictOrder.removeAll(); contextCache.removeAll(); danishVerdicts.removeAll()
+            verdicts.removeAll(); verdictOrder.removeAll(); contextCache.removeAll(); screenCache.removeAll(); danishVerdicts.removeAll()
             helpCache.removeAll()
         }
     }
@@ -538,11 +548,16 @@ public final class Checker: @unchecked Sendable {
         let ns = snap.text.replacingOccurrences(of: "\u{2019}", with: "'") as NSString
         let caret = (snap.selection?.location ?? snap.offset + ns.length) - snap.offset
         var work: [(word: Token, sentence: NSRange)] = []
+        var early: [Int: Double] = [:]  // the last words of a sentence that goes on, and the score they need
         for (sentence, words) in context.sentences(in: snap.text) {
             let finished = ns.substring(with: sentence).trimmingCharacters(in: .whitespacesAndNewlines).last
                 .map { ".!?".contains($0) } ?? false
             for (i, t) in words.enumerated() where abs(t.range.location - caret) < 600 {
-                if !finished && words.count - i - 1 < 2 { continue }
+                let after = words.count - i - 1
+                if !finished && after < context.tuning.earlyScores.count {
+                    guard NSMaxRange(t.range) < ns.length else { continue }  // still being typed
+                    early[t.range.location] = context.tuning.earlyScores[after]
+                }
                 if skip.contains(t.range.location) || job.ignored.contains(t.text.lowercased()) { continue }
                 if let sel = snap.selection,
                    Self.touches(NSRange(location: snap.offset + t.range.location, length: t.range.length), sel) { continue }
@@ -551,26 +566,56 @@ public final class Checker: @unchecked Sendable {
         }
         work.sort { abs($0.word.range.location - caret) < abs($1.word.range.location - caret) }
 
+        // what may stand in each word's place only depends on what comes before it, so a word is looked at once, all
+        // the new ones in one reading, and kept while the sentence grows
+        var starts: Set<Int> = []
+        var kept: [Int: [Alternative]] = [:]
+        var windows: [Int: (left: String, right: String)] = [:]
+        var fresh: [Token] = []
+        for (t, sentence) in work {
+            let at = t.range.location
+            let window = context.window(of: t, in: snap.text, sentence: sentence)
+            windows[at] = window
+            // a sentence start typed without its capital is read with it (whether or not capitals are fixed)
+            if t.text.first?.isLowercase == true, context.engine.startsSentence(at, ns, snap.offset == 0) { starts.insert(at) }
+            if let known = withCaches({ screenCache[window.left + "\u{1}" + t.text] }) { kept[at] = known } else { fresh.append(t) }
+        }
+        if !fresh.isEmpty {
+            guard isLatest(snap.generation) else { return [] }
+            for (at, found) in context.screen(fresh, in: snap.text, capitalised: starts) {
+                kept[at] = found
+                guard let t = fresh.first(where: { $0.range.location == at }), let window = windows[at] else { continue }
+                withCaches {
+                    guard job.epoch == cacheEpoch else { return }
+                    if screenCache.count > 4000 { screenCache.removeAll() }
+                    screenCache[window.left + "\u{1}" + t.text] = found
+                }
+            }
+        }
+
         var issues: [ContextIssue] = []
         for (t, sentence) in work {
             guard isLatest(snap.generation) else { return [] }
-            let window = context.window(of: t, in: snap.text, sentence: sentence)
-            // a sentence start typed without its capital is read with it (whether or not capitals are fixed)
-            let capitalised = t.text.first?.isLowercase == true
-                && context.engine.startsSentence(t.range.location, ns, snap.offset == 0)
+            guard let window = windows[t.range.location], let options = kept[t.range.location], !options.isEmpty else { continue }
+            let capitalised = starts.contains(t.range.location)
             let key = window.left + "\u{1}" + t.text + "\u{1}" + window.right + (capitalised ? "\u{1}^" : "")
             let issue: ContextIssue?
             if let cached = withCaches({ contextCache[key] }) {
                 issue = cached?.shifted(by: t.range.location)
             } else {
-                issue = context.decide(context.score(t, in: snap.text, sentence: sentence, capitalised: capitalised))
+                issue = context.decide(context.score(t, options, in: snap.text, sentence: sentence, capitalised: capitalised))
                 withCaches {
                     guard job.epoch == cacheEpoch else { return }
                     if contextCache.count > 4000 { contextCache.removeAll() }
                     contextCache.updateValue(issue?.shifted(by: -t.range.location), forKey: key)
                 }
             }
-            if let issue, !issue.suggestions.isEmpty { issues.append(issue) }
+            guard var issue, !issue.suggestions.isEmpty else { continue }
+            if let needed = early[t.range.location] {
+                guard issue.score >= needed else { continue }
+                issue.autoFixable = false
+            }
+            issues.append(issue)
         }
 
         // ids go by position in the text, so they stay put while the caret moves
@@ -708,6 +753,7 @@ public final class Checker: @unchecked Sendable {
             case .article: f.title = "A or an"; f.symbol = "textformat"
             case .apostrophe: f.title = "Apostrophe"; f.symbol = "quote.closing"
             case .agreement: f.title = "Grammar"; f.symbol = "text.badge.checkmark"
+            case .mixup: f.title = "Mixed-up word"; f.symbol = "arrow.left.arrow.right"
             case .spacing: f.title = "Missing space"; f.symbol = "space"
             case .punctuation: f.title = "Punctuation"; f.symbol = "textformat.characters"
             }

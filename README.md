@@ -32,12 +32,14 @@ Clear typos are fixed for you. Anything it is less sure about is underlined, so 
 - **Works in every app.** It reads the text field you are in through macOS Accessibility, so it is not tied to one editor.
 - **Private by design.** Everything runs on your Mac. No account, no server, no analytics. Nothing you type leaves your computer.
 - **Smart, not just a dictionary.** A small AI model on your Mac reads the sentence, so "I hafe a car" becomes "I have", not "I hate".
+- **Finds the wrong word, not just the misspelled one.** "I can't bare it", "she has went home" and "depends of" are
+  all spelled right. Typefix reads the sentence and marks them, often before you have finished it.
 - **English and Danish,** and sentences that mix the two. A Danish word in an English sentence is not called a typo.
 - **Leaves code alone.** Links, email addresses, `@handles`, `#tags`, file names, camelCase and code in backticks are skipped.
-- **Learns from you.** A fix you pick comes first next time. A fix you undo is never made automatically again. Words you keep using are learned.
-- **Help with hard words.** Press <kbd>⌃⌥W</kbd> in a word for spellings found by how it sounds ("nolege" finds
-  "knowledge"), completions for a half-typed word, and other words that mean the same and fit the sentence.
-  Or double-click a word and pick **Other words**. Nothing changes until you pick.
+- **Learns from you.** A fix you pick comes first next time. Change a fix back and Typefix learns your word on the spot. Words you keep using are learned too.
+- **Other words, one press away.** Press and hold a word for half a second to see words that mean the same and fit
+  the sentence. Or press <kbd>⌃⌥W</kbd>, which also finds spellings by how they sound ("nolege" finds "knowledge")
+  and completes a half-typed word. Or double-click a word and pick **Other words**. Nothing changes until you pick.
 - **Easy to undo.** Point at a fixed word to undo it, or press <kbd>⌃⌥Z</kbd>.
 - **Keyboard shortcuts.** <kbd>⌃⌥F</kbd> fixes the underlined word nearest the cursor, <kbd>⌃⌥S</kbd> fixes the whole sentence you just typed.
 - **Free and open source,** under the MIT license.
@@ -102,14 +104,24 @@ that shares the sentence's KV cache. If the model's top two are close, it reads 
 over leaving the word as typed. Short words need a bigger lead, names and words the document uses twice are never
 changed, and nothing inside a Danish sentence is changed without the model. Everything else is underlined.
 
+**The wrong word, spelled right.** For each correctly spelled English word the engine lists what may have been meant:
+known mix-ups ("bare" and "bear", in `mixups_en.txt`), other forms of the word ("went" and "gone"), words that sound
+the same, words one slip away, and small words with a similar job ("of" and "on"). The model reads the sentence once
+and drops every alternative that cannot stand there, for all words together. Only the two or three that are left are
+read in full. A word is marked when another one fits clearly better. The last two words of an unfinished sentence need
+a bigger lead, and are never changed on their own. Only sure mix-ups, slips and word forms are fixed for you. Small words
+like "on" and "in" are only ever suggested.
+
 **Learning.** A fix you pick is shown first next time, and after two picks it is made on its own. A fix you take
-back is never made automatically again. A word you leave as typed in three different messages is added to your
-dictionary, unless it looks like a typo. Only the words are kept, never the text around them.
+back is never made automatically again. If no dictionary knows the word you put back, it joins your own dictionary
+at once. If it is a real word ("there"), only that one fix is left out from then on. A word you leave as typed in three
+different messages is added too, unless it looks like a typo. Only the words are kept, never the text around them.
 
 **Grammar.** Fixed rules, not the model, handle repeated words ("the the"), "a" or "an", missing apostrophes,
-pronoun and verb agreement ("I has"), missing capitals, spaces before stops and missing spaces after them.
+pronoun and verb agreement ("I has"), pairs that only go together when one word was mixed up ("your welcome",
+"should of", "better then me"), missing capitals, spaces before stops and missing spaces after them.
 
-**Word help.** <kbd>⌃⌥W</kbd> opens a card under the word at the caret, and never fixes on its own. Spellings come
+**Word help.** <kbd>⌃⌥W</kbd>, or press and hold, opens a card under the word, and never fixes on its own. Spellings come
 from sound codes (Metaphone, plus common respellings such as "ph" for "f" and "c" for "ch") and from dictionary
 words the typed letters start; synonyms come from [WordNet](https://wordnet.princeton.edu) 3.1, shipped with the app
 and ordered by how often each word is used in that meaning. With the model installed, the words that fit the
@@ -193,6 +205,7 @@ cd app/Packages/TypefixEngine && xcodebuild -scheme typefix-bench -configuration
 |---|---|
 | `appeval [--lm] [--sample N]` | Accuracy on every test set, and automatic changes to correct text |
 | `near [--lm] [--split dev\|test\|all] [--lang en\|da]` | Near-miss typos (`near_en`, `near_user_en`, or the Danish `near_da`, `near_user_da`) by kind of slip and word length |
+| `wrongword --lm [--split dev\|test]` | Real words that are wrong in their sentence, by kind of mistake, and false alarms on correct text |
 | `tune [--lm] [--shortlists 4,6] [--widen 0,1.0] [--far 4,8]` | Auto-fix thresholds, how many words the model reads, and the short-word lead, on the dev sets only |
 | `sure [--split dev\|test]` | Which fixes are safe to make without the model |
 | `candidates [--split dev\|test]` | How often the right word is among the candidates, and among those the model reads |

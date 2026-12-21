@@ -203,7 +203,8 @@ final class CheckerTests: XCTestCase {
 
     // MARK: the model, only where it is installed and asked for
 
-    func testTheModelFindsARealWordUsedWrongly() throws {
+    /// What the pipeline finds with the model, for a few texts.
+    private func withTheModel(_ texts: [String]) throws -> [[Finding]] {
         let model = FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent("Library/Application Support/Typefix/Models/qwen3-0.6b-base-4bit")
         try XCTSkipUnless(ProcessInfo.processInfo.environment["TYPEFIX_MODEL_TESTS"] != nil, "set TYPEFIX_MODEL_TESTS to run")
@@ -212,11 +213,31 @@ final class CheckerTests: XCTestCase {
         let ready = DispatchSemaphore(value: 0)
         checker.load(modelURL: model, personal: []) { state in if state == .ready { ready.signal() } }
         ready.wait()
-        let text = "I will loose my job and this will effect the outcome. "
-        let done = DispatchSemaphore(value: 0)
-        nonisolated(unsafe) var out: [Finding] = []
-        checker.check(CheckInput(generation: 1, text: text, selection: nil), ignored: [], partial: { _ in }, done: { out = $0; done.signal() })
-        done.wait()
-        XCTAssertEqual(out.first { $0.context }?.suggestions.first, "lose")
+        return texts.enumerated().map { i, text in
+            let done = DispatchSemaphore(value: 0)
+            nonisolated(unsafe) var out: [Finding] = []
+            checker.check(CheckInput(generation: i + 1, text: text, selection: nil), ignored: [], partial: { _ in }, done: { out = $0; done.signal() })
+            done.wait()
+            return out
+        }
+    }
+
+    func testTheModelFindsARealWordUsedWrongly() throws {
+        let out = try withTheModel(["I will loose my job and this will effect the outcome. ", "I can't bare to watch another episode. ",
+                                    "We must of course buy the hole cake. ", "It depends of the weather. "])
+        XCTAssertEqual(out.map { $0.first { $0.context }?.suggestions.first }, ["lose", "bear", "whole", "on"])
+        XCTAssertEqual(out[3].first { $0.context }?.autoFixable, false, "small words are only suggested")
+    }
+
+    func testTheModelLeavesRightWordsAlone() throws {
+        let out = try withTheModel(["Even though I entered the room, they didn't stop talking. ", "Maybe you disagree with what I'm saying. ",
+                                    "We walked with bare feet in the sand. "])
+        XCTAssertEqual(out.flatMap { $0.map(\.word) }, [])
+    }
+
+    /// The end of a sentence still being typed can change meaning, so it is underlined at most.
+    func testAnUnfinishedSentenceIsNeverChangedAtItsEnd() throws {
+        let out = try withTheModel(["I will loose my ", "I will loose "])
+        XCTAssertFalse(out.flatMap { $0 }.contains { $0.autoFixable })
     }
 }

@@ -24,6 +24,11 @@ final class Coordinator {
     /// Counts double-clicks: a key, click, scroll or settings change since a double-click moves it on, so the
     /// button for that double-click is not shown when its words arrive late.
     private var pillRequest = 0
+    /// Press and hold on a word: where the button went down, until it comes up, the pointer moves or a key is hit.
+    private var press: (point: CGPoint, work: DispatchWorkItem)?
+    /// The word card was opened by the press still going on: dragging on (to select or move text) closes it.
+    private var pressOpenedCard = false
+    private static let holdTime = 0.45, holdSlack: CGFloat = 4
     private var snapshot: TextSnapshot?
     private var findings: [Finding] = []
     private let ignored = LockedSet()
@@ -423,9 +428,7 @@ final class Coordinator {
             guard text.substring(with: local).trimmingCharacters(in: .whitespaces).lowercased() == spot.original.lowercased()
             else { continue }
             fixedSpots[i].restored = true
-            model.dictionary.neverFixAutomatically(spot.original.lowercased())
-            learner.restored(spot.original)
-            forgetPick(spot.original, spot.fixed)
+            keepAsTyped(spot.original, insteadOf: spot.fixed)
         }
     }
 
@@ -450,7 +453,7 @@ final class Coordinator {
         wordPill.onOpen = { [weak self] help, rect in self?.openPillCard(help, under: rect) }
     }
 
-    private func dismiss(word: String) {
+    fileprivate func dismiss(word: String) {
         panel.hide()
         overlay.remove(word: word)
         findings.removeAll { $0.word.lowercased() == word.lowercased() }
@@ -460,7 +463,7 @@ final class Coordinator {
     private func apply(_ suggestion: String, to f: Finding) {
         guard let snap = snapshot else { return }
         learner.corrected(f.word)
-        model.dictionary.allowAutoFix(f.word.lowercased())  // they want this one fixed after all
+        model.dictionary.allowAutoFix(f.word.lowercased(), fix: suggestion)  // they want this one fixed after all
         panel.hide()
         overlay.markFixed(f.id)
         findings.removeAll { $0.id == f.id }
@@ -528,10 +531,27 @@ final class Coordinator {
                 if finishesWord, self.model.enabled { self.monitor.wordFinished() }
             }
             clicked(e)
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.endPress()
+                if e.type == .leftMouseDown, e.clickCount == 1,
+                   e.modifierFlags.intersection([.command, .control, .option, .shift]).isEmpty { self.beginPress() }
+            }
         }
         if let m = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .keyDown], handler: pressed) {
             monitors.append(m)
         }
+        if let m = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseUp, .leftMouseDragged], handler: { [weak self] e in
+            MainActor.assumeIsolated {
+                guard let self, let press = self.press else { return }
+                if e.type == .leftMouseDragged {
+                    let p = NSEvent.mouseLocation
+                    guard hypot(p.x - press.point.x, p.y - press.point.y) > Self.holdSlack else { return }
+                    if self.pressOpenedCard { self.wordCard.hide() }
+                }
+                self.endPress()
+            }
+        }) { monitors.append(m) }
         // a double-click in a text field selects a word: offer other words for it
         if let m = NSEvent.addGlobalMonitorForEvents(matching: .leftMouseUp, handler: { [weak self] e in
             guard e.clickCount == 2 else { return }
@@ -661,7 +681,7 @@ extension Coordinator {
         for f in list where f.autoFixable && f.ranked && (f.flag != .suspicious || f.context) && !f.suggestions.isEmpty {
             let end = f.range.location + f.range.length
             guard end < caret, caret - end <= 160 else { continue }
-            guard !model.dictionary.neverAuto.contains(f.word.lowercased()) else { continue }
+            guard !model.dictionary.leavesAlone(f.word, fix: f.suggestions.first) else { continue }
             // the user put back the word Typefix changed there: it stays as they typed it, here and from now on
             if let r = history.reverted(f.word, at: f.range.location, in: snap.element) {
                 keepReverted(r)
@@ -696,7 +716,7 @@ extension Coordinator {
         let element = snapshot?.element
         let due = queued.filter { f in
             f.autoFixable && f.ranked && !standsOnFixedSpot(f.range) && !pasted.intersects(f.range)
-                && !model.dictionary.neverAuto.contains(f.word.lowercased())
+                && !model.dictionary.leavesAlone(f.word, fix: f.suggestions.first)
                 && !(element.map { history.reverted(f.word, at: f.range.location, in: $0) != nil } ?? false)
         }
         guard !due.isEmpty else {
@@ -857,9 +877,7 @@ extension Coordinator {
         panel.hide()
         marks.removeAll { $0.id == m.id }
         overlay.removeMark(m.id)
-        model.dictionary.neverFixAutomatically(m.original.lowercased())
-        learner.restored(m.original)
-        forgetPick(m.original, m.fixed)
+        keepAsTyped(m.original, insteadOf: m.fixed)
         if let snap = snapshot { keepTypo(m.fixed, gold: m.original, at: m.range, in: snap, outcome: .undone) }
         if keep {
             model.dictionary.add(m.original)
@@ -933,9 +951,27 @@ extension Coordinator {
     fileprivate func keepReverted(_ r: FixRecord<AXUIElement>) {
         Log.debug("changed back by the user: \(r.fixed) -> \(r.original), kept")
         setHistoryState(.undone, of: r.id)
-        model.dictionary.neverFixAutomatically(r.original.lowercased())
-        learner.restored(r.original)
-        forgetPick(r.original, r.fixed)
+        keepAsTyped(r.original, insteadOf: r.fixed)
+    }
+
+    /// The user wants the word they typed, not the fix. It is never changed that way on its own again, and a word no
+    /// dictionary knows is learned on the spot, so it is not underlined either.
+    fileprivate func keepAsTyped(_ original: String, insteadOf fix: String) {
+        model.dictionary.neverFixAutomatically(original.lowercased())
+        learner.restored(original)
+        forgetPick(original, fix)
+        checker.kept(original, insteadOf: fix) { [weak self] kept in
+            guard let self else { return }
+            switch kept {
+            case .own:
+                guard self.model.learnWords, self.model.dictionary.learnNow(original) else { return }
+                Log.debug("learned \(original): put back instead of \(fix)")
+                self.checker.setPersonal(self.model.dictionary.set)
+                self.dismiss(word: original)
+            case .real: self.model.dictionary.neverFixAutomatically(original, to: fix)
+            case .other: break
+            }
+        }
     }
 
     /// The fix was taken back: it is not the one they want for that word.
@@ -954,11 +990,7 @@ extension Coordinator {
             undo(mark, keep: false)
             return
         }
-        if r.automatic {
-            model.dictionary.neverFixAutomatically(r.original.lowercased())
-            learner.restored(r.original)
-        }
-        forgetPick(r.original, r.fixed)
+        if r.automatic { keepAsTyped(r.original, insteadOf: r.fixed) } else { forgetPick(r.original, r.fixed) }
         panel.hide()
         let keysHere = lastKeyReachedField()
         monitor.queue.async {
@@ -1102,6 +1134,50 @@ extension Coordinator {
                     if let card = self.pillCard, card.range == help.range, card.word == help.word {
                         self.wordCard.show(help, ticket: card.ticket)
                     }
+                }
+            })
+        }
+    }
+
+    /// The mouse button went down: if it stays down on a word without moving, the word card opens under the word.
+    private func beginPress() {
+        guard model.enabled, model.wordHelp, model.wordHold, !wordCard.isVisible else { return }
+        let point = NSEvent.mouseLocation
+        let work = DispatchWorkItem { [weak self] in MainActor.assumeIsolated { self?.holdFired(at: point) } }
+        press = (point, work)
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.holdTime, execute: work)
+    }
+
+    private func endPress() {
+        press?.work.cancel()
+        press = nil
+        pressOpenedCard = false
+    }
+
+    /// The press has put the caret in the word under the pointer, so that is the word read. Its box must be under
+    /// the pointer: a press on a button, a picture or the empty part of a field is not about a word. A word there
+    /// is nothing to offer for ("the") opens nothing.
+    private func holdFired(at point: CGPoint) {
+        guard let started = press?.work else { return }
+        monitor.caretWord { [weak self] found in
+            guard let self, self.press?.work === started, let found, let rect = found.rect,
+                  rect.insetBy(dx: -3, dy: -4).contains(point) else { return }
+            let local = NSRange(location: found.range.location - found.offset, length: found.range.length)
+            nonisolated(unsafe) var ticket: Int?
+            self.checker.help(text: found.text, offset: found.offset, range: local, atCaret: false, partial: { [weak self] help in
+                DispatchQueue.main.async {
+                    guard let self, self.press?.work === started, let help, !help.options.isEmpty else { return }
+                    self.panel.hide()
+                    self.dropPill()
+                    self.wordCardField = found.element
+                    let t = self.wordCard.open(word: help.word, under: rect)
+                    self.wordCard.show(help, ticket: t)
+                    self.pressOpenedCard = true
+                    ticket = t
+                }
+            }, done: { [weak self] help in
+                DispatchQueue.main.async {
+                    if let ticket { self?.wordCard.show(help, ticket: ticket) }
                 }
             })
         }
