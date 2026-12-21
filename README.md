@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Alexanderhnj/typefix/releases/latest"><img src="https://img.shields.io/badge/download-macOS%2014%2B-6661ff?logo=apple&logoColor=white" alt="Download for macOS 14 or later"></a>
+  <a href="https://github.com/Alexanderhnj/typefix/releases/latest"><img src="https://img.shields.io/badge/download-macOS%2014%2B-d63c1e?logo=apple&logoColor=white" alt="Download for macOS 14 or later"></a>
   <a href="https://github.com/Alexanderhnj/typefix/actions/workflows/test.yml"><img src="https://github.com/Alexanderhnj/typefix/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-34c759" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/Apple%20silicon-only-1d1d1f" alt="Apple silicon">
-  <img src="https://img.shields.io/badge/Swift-6.2-f05138?logo=swift&logoColor=white" alt="Swift 6.2">
+  <img src="https://img.shields.io/badge/Swift-6.2-1d1d1f?logo=swift&logoColor=white" alt="Swift 6.2">
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@ Clear typos are fixed for you. Anything it is less sure about is underlined, so 
 
 <p align="center"><img src="docs/images/demo.gif" alt="Typing in a note: &quot;hafe&quot; is fixed to &quot;have&quot; the moment the word is finished, then Control-Option-W on &quot;nolege&quot; opens the word card with &quot;knowledge&quot;, which replaces it." width="100%"></p>
 
-<p align="center"><img src="docs/images/marks.png" alt="The four marks: a blue line under a word Typefix fixed, a red wavy line under a probable typo, amber dots under a real word in the wrong place, and a yellow line under a grammar slip." width="100%"></p>
+<p align="center"><img src="docs/images/marks.png" alt="The four marks: a blue line under a word Typefix fixed, a red wavy line under a probable typo, amber dots under a real word in the wrong place, and a yellow wavy line under a grammar slip." width="100%"></p>
 
 ## Why you might like it
 

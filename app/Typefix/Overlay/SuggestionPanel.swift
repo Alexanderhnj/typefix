@@ -156,7 +156,7 @@ struct SuggestionCard: View {
     private func markCard(_ m: AutoMark) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 5) {
-                Image(systemName: "wand.and.sparkles").symbolRenderingMode(.hierarchical).foregroundStyle(Color.accentColor)
+                MarkSymbol(width: 14).foregroundStyle(Mark.fixed)
                 Text("Fixed automatically")
             }
             .font(.system(size: 11, weight: .medium))
@@ -164,7 +164,7 @@ struct SuggestionCard: View {
 
             HStack(spacing: 8) {
                 Text(m.original)
-                    .strikethrough(color: .red.opacity(0.7))
+                    .strikethrough(color: Mark.typo.opacity(0.7))
                     .foregroundStyle(.secondary)
                 Image(systemName: "arrow.right").font(.system(size: 10, weight: .semibold)).foregroundStyle(.tertiary)
                 Text(m.fixed).fontWeight(.semibold)
@@ -194,10 +194,10 @@ struct SuggestionCard: View {
                     .foregroundStyle(.secondary)
                     .overlay(alignment: .bottom) {
                         if f?.flag == .suspicious {
-                            DottedLine().stroke(Color.orange, style: StrokeStyle(lineWidth: 1.6, lineCap: .round, dash: [0.01, 3]))
+                            DottedLine().stroke(Mark.wrongWord, style: StrokeStyle(lineWidth: 1.6, lineCap: .round, dash: [0.01, 3]))
                                 .frame(height: 2).offset(y: 2)
                         } else {
-                            WaveLine().stroke((f?.flag == .grammar ? Color.yellow : Color.red).opacity(0.85),
+                            WaveLine().stroke((f?.flag == .grammar ? Mark.grammar : Mark.typo).opacity(0.85),
                                               style: StrokeStyle(lineWidth: 1.2, lineCap: .round))
                                 .frame(height: 2.5).offset(y: 2.5)
                         }
@@ -227,6 +227,7 @@ struct SuggestionCard: View {
     }
 }
 
+/// One fix on the card. The best one is filled with the blue of a fixed word, not the brand's coral.
 struct SuggestionChip: View {
     let text: String
     let primary: Bool
@@ -241,7 +242,7 @@ struct SuggestionChip: View {
                 .padding(.horizontal, 11)
                 .padding(.vertical, 5)
                 .background {
-                    Capsule().fill(primary ? AnyShapeStyle(Color.accentColor.gradient)
+                    Capsule().fill(primary ? AnyShapeStyle(Mark.fixedFill)
                                    : AnyShapeStyle(Color.primary.opacity(hover ? 0.12 : 0.06)))
                 }
                 .contentShape(Capsule())

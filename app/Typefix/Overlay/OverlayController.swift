@@ -79,7 +79,7 @@ final class OverlayController {
     // MARK: auto mode
 
     /// A typo was fixed automatically: its red line fades, a soft highlight morphs from the typo's width to
-    /// the fix's, the typo floats away above it, and a thin accent line stays under the fix until it is
+    /// the fix's, the typo floats away above it, and a thin blue line stays under the fix until it is
     /// hovered (to undo) or expires.
     func autoFixed(findingID: String, from old: CGRect, mark: AutoMark) {
         if let item = items.removeValue(forKey: findingID) { item.remove(animated: true) }
@@ -239,9 +239,9 @@ final class UnderlineItem {
 
     private var color: NSColor {
         switch flag {
-        case .unknown: .systemRed
-        case .suspicious: .systemOrange
-        case .grammar: .systemYellow
+        case .unknown: Mark.nsTypo
+        case .suspicious: Mark.nsWrongWord
+        case .grammar: Mark.nsGrammar
         }
     }
 
@@ -250,11 +250,11 @@ final class UnderlineItem {
         container.frame = r.insetBy(dx: -4, dy: -6)
         let inner = CGRect(x: 4, y: 6, width: r.width, height: r.height)
         highlight.frame = inner.insetBy(dx: -2.5, dy: -1)
-        highlight.backgroundColor = color.withAlphaComponent(0.14).cgColor
+        highlight.backgroundColor = color.layerColor(0.14, in: window)
         line.frame = container.bounds
         line.path = Self.wave(from: inner.minX + 0.5, to: inner.maxX - 0.5, y: inner.minY + 0.3, dotted: flag == .suspicious)
-        line.strokeColor = color.withAlphaComponent(0.95).cgColor
-        line.shadowColor = color.cgColor
+        line.strokeColor = color.layerColor(0.95, in: window)
+        line.shadowColor = color.layerColor(in: window)
         line.lineWidth = flag == .suspicious ? 1.9 : flag == .grammar ? 1.7 : 1.5
         line.lineDashPattern = flag == .suspicious ? [0.01, 3.4] : nil
     }
@@ -362,7 +362,8 @@ struct AutoMark: Identifiable, Equatable {
     static func == (a: AutoMark, b: AutoMark) -> Bool { a.id == b.id && a.range == b.range && a.rect == b.rect }
 }
 
-/// The thin accent line under an automatically fixed word.
+/// The thin blue line under an automatically fixed word. Its colour is Typefix's own, not the accent colour
+/// chosen in System Settings, so a fixed word looks the same on every Mac.
 @MainActor
 final class MarkItem {
     let window: OverlayWindow
@@ -375,17 +376,17 @@ final class MarkItem {
         self.window = window
         self.rect = rect
         let scale = window.scale
-        let accent = NSColor.controlAccentColor
+        let blue = Mark.nsFixed
         container.contentsScale = scale
         highlight.contentsScale = scale
         highlight.cornerRadius = 5
         highlight.cornerCurve = .continuous
-        highlight.backgroundColor = accent.withAlphaComponent(0.14).cgColor
+        highlight.backgroundColor = blue.layerColor(0.14, in: window)
         highlight.opacity = 0
         line.contentsScale = scale
         line.fillColor = nil
         line.lineCap = .round
-        line.strokeColor = accent.withAlphaComponent(0.8).cgColor
+        line.strokeColor = blue.layerColor(0.9, in: window)
         line.lineWidth = 1.6
         container.addSublayer(highlight)
         container.addSublayer(line)
@@ -475,12 +476,12 @@ enum MorphEffect {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
 
-        // 1. a soft accent highlight that springs from the typo's box to the fix's box, then fades
+        // 1. a soft blue highlight that springs from the typo's box to the fix's box, then fades
         let glow = CALayer()
         glow.contentsScale = scale
         glow.cornerRadius = 5
         glow.cornerCurve = .continuous
-        glow.backgroundColor = NSColor.controlAccentColor.withAlphaComponent(0.24).cgColor
+        glow.backgroundColor = Mark.nsFixed.layerColor(0.24, in: window)
         glow.frame = b
         glow.opacity = 0
         root.addSublayer(glow)
@@ -548,7 +549,7 @@ enum MorphEffect {
                 .font: NSFont.systemFont(ofSize: 11, weight: .medium),
                 .foregroundColor: NSColor.secondaryLabelColor,
                 .strikethroughStyle: NSUnderlineStyle.single.rawValue,
-                .strikethroughColor: NSColor.systemRed.withAlphaComponent(0.75),
+                .strikethroughColor: Mark.nsTypo.withAlphaComponent(0.75),
             ]
             let s = NSAttributedString(string: text, attributes: attrs)
             let t = s.size()

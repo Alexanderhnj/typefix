@@ -192,7 +192,7 @@ struct WordCardView: View {
         HStack(spacing: 5) {
             Image(systemName: state.kind == .synonyms ? "book.closed" : "textformat.abc")
                 .symbolRenderingMode(.hierarchical)
-                .foregroundStyle(Color.accentColor)
+                .foregroundStyle(Mark.fixed)
                 .contentTransition(.symbolEffect(.replace))
             Text(state.kind == .synonyms ? "Other words" : state.kind == .spelling ? "Spelling" : "Word help")
                 .contentTransition(.opacity)
@@ -245,7 +245,7 @@ private struct Hint: View {
     }
 }
 
-/// One word on the card. The chosen one is filled with the accent colour; the pointer lifts the others.
+/// One word on the card. The chosen one is filled with the blue of a fixed word; the pointer lifts the others.
 struct WordChip: View {
     let text: String
     let selected: Bool
@@ -260,7 +260,7 @@ struct WordChip: View {
                 .padding(.horizontal, 11)
                 .padding(.vertical, 5)
                 .background {
-                    Capsule().fill(selected ? AnyShapeStyle(Color.accentColor.gradient)
+                    Capsule().fill(selected ? AnyShapeStyle(Mark.fixedFill)
                                    : AnyShapeStyle(Color.primary.opacity(hover ? 0.12 : 0.06)))
                 }
                 .contentShape(Capsule())
@@ -417,7 +417,7 @@ struct WordPillView: View {
     var body: some View {
         Button { state.open() } label: {
             HStack(spacing: 5) {
-                Image(systemName: "book.closed").symbolRenderingMode(.hierarchical).foregroundStyle(Color.accentColor)
+                Image(systemName: "book.closed").symbolRenderingMode(.hierarchical).foregroundStyle(Mark.fixed)
                 Text("Other words")
             }
             .font(.system(size: 12, weight: .medium))

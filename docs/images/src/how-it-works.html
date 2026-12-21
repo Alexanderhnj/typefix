@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css"><style>
+body{width:1280px;height:530px}
+.head{position:absolute;left:50px;right:50px;top:42px;display:flex;justify-content:space-between;align-items:baseline}
+h2{font-size:42px}.head p{font-size:20px;color:var(--soft)}
+.row{position:absolute;left:50px;right:50px;top:124px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.box{position:relative;background:#fff;border-radius:20px;padding:20px 18px;height:290px;box-shadow:0 0 0 1px rgba(60,20,10,.09),0 6px 18px rgba(90,30,15,.07)}
+.n{width:38px;height:38px;border-radius:50%;background:#ffe6df;color:#b32c10;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center}
+h3{font-size:20px;letter-spacing:-.015em;margin:18px 0 8px;white-space:nowrap}
+.box p{font-size:16.5px;line-height:1.48;color:var(--soft)}
+small{position:absolute;left:18px;bottom:20px;font-size:14px;font-weight:600;color:#b32c10}
+.foot{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:center;gap:40px;font-size:18px;font-weight:600}
+</style></head><body><div class="sheet round">
+<div class="head"><h2>From keystroke to fix</h2><p>Every word is checked the moment you finish it.</p></div>
+<div class="row"><div class="box"><div class="n">1</div><h3>Read the field</h3><p>When you finish a word, it reads the text field you are in through macOS Accessibility. Any app.</p><small>30 ms after a space</small></div><div class="box"><div class="n">2</div><h3>Check each word</h3><p>English and Danish dictionaries. Code, links, names and @handles are left alone.</p><small>Hunspell</small></div><div class="box"><div class="n">3</div><h3>Find possible fixes</h3><p>Keyboard slips, swapped letters, sound-alikes, missing spaces and apostrophes.</p><small>SymSpell + keyboard</small></div><div class="box"><div class="n">4</div><h3>Pick the best fit</h3><p>A small AI model on your Mac reads the sentence and ranks the fixes by how well they fit.</p><small>Qwen3 0.6B · ~40 ms</small></div><div class="box"><div class="n">5</div><h3>Fix it, or ask you</h3><p>Sure? It fixes the word. Not sure? It underlines it and lets you choose. It learns from your picks.</p><small>Undo any time</small></div></div>
+<div class="foot"><span>Runs on your Mac</span><span>No account</span><span>No server, no tracking</span><span>Free and MIT licensed</span></div>
+</div></body></html>

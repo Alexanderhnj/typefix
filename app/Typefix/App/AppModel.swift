@@ -158,7 +158,22 @@ final class AppModel: ObservableObject {
 
     // MARK: Accessibility permission
 
-    func refreshTrust() { trusted = AXIsProcessTrusted() }
+    func refreshTrust() {
+        #if DEBUG
+        if let pretended { trusted = pretended; return }
+        #endif
+        trusted = AXIsProcessTrusted()
+    }
+
+    #if DEBUG
+    private var pretended: Bool?
+    /// For the gallery: shows the screens with or without the permission, with made-up counters.
+    func pretend(trusted on: Bool, checked: Int = 0, caught: Int = 0, fixed: Int = 0) {
+        pretended = on
+        trusted = on
+        stats = DayStats(day: DayStats.today, checked: checked, caught: caught, fixed: fixed)
+    }
+    #endif
 
     /// Asks macOS to show the Accessibility prompt and opens the right Settings pane.
     func requestTrust() {

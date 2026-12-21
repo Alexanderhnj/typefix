@@ -81,8 +81,12 @@ struct MenuView: View {
 
     private var permissionBanner: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label("Allow Accessibility access", systemImage: "hand.raised.fill")
-                .font(.system(size: 13, weight: .semibold))
+            Label {
+                Text("Allow Accessibility access")
+            } icon: {
+                Image(systemName: "hand.raised.fill").foregroundStyle(Brand.coral)
+            }
+            .font(.system(size: 13, weight: .semibold))
             Text("Typefix reads the text field you are typing in to find typos. Nothing leaves your Mac.")
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
@@ -97,7 +101,7 @@ struct MenuView: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(cornerRadius: 16, tint: .orange.opacity(0.18))
+        .glassSurface(cornerRadius: 16)
     }
 
     private var stats: some View {
@@ -105,8 +109,8 @@ struct MenuView: View {
             GlassGroup(spacing: 8) {
                 HStack(spacing: 8) {
                     StatTile(value: model.stats.checked, label: "Checked today", symbol: "text.word.spacing")
-                    StatTile(value: model.stats.caught, label: "Typos", symbol: "textformat.abc.dottedunderline", tint: .red)
-                    StatTile(value: model.stats.fixed, label: "Fixed", symbol: "checkmark", tint: .green)
+                    StatTile(value: model.stats.caught, label: "Typos", symbol: "textformat.abc.dottedunderline", tint: Mark.typo)
+                    StatTile(value: model.stats.fixed, label: "Fixed", symbol: "checkmark", tint: Mark.fixed)
                 }
             }
             if model.speed.enough {
@@ -125,10 +129,8 @@ struct MenuView: View {
 
     private var autoFixRow: some View {
         HStack(spacing: 10) {
-            Image(systemName: "wand.and.sparkles")
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(model.autoFix ? Color.accentColor : .secondary)
-                .symbolEffect(.bounce, value: model.autoFix)
+            MarkSymbol(width: 20)
+                .foregroundStyle(model.autoFix ? Brand.coral : .secondary)
                 .frame(width: 22)
             VStack(alignment: .leading, spacing: 0) {
                 Text("Auto-fix").font(.system(size: 13, weight: .medium))
@@ -144,7 +146,7 @@ struct MenuView: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 9)
-        .glassSurface(cornerRadius: 14, tint: model.autoFix ? Color.accentColor.opacity(0.12) : nil)
+        .glassSurface(cornerRadius: 14)
         .disabled(!model.enabled)
     }
 
@@ -152,32 +154,51 @@ struct MenuView: View {
     private var currentApp: some View {
         if let app = model.frontApp {
             let mode = model.mode(of: app.bundleID)
-            HStack(spacing: 10) {
-                if let icon = app.icon {
-                    Image(nsImage: icon).resizable().frame(width: 22, height: 22)
+            // the switch goes under the name when they do not fit side by side
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) {
+                    appName(app, mode)
+                    Spacer(minLength: 0)
+                    modePicker(app, mode)
                 }
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(app.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
-                    Text(mode == .fix ? (model.autoFix ? "Fixes and underlines here" : "Underlines here")
-                         : mode == .underline ? "Only underlines here" : "Off in this app")
-                        .font(.system(size: 11)).foregroundStyle(.secondary)
-                        .contentTransition(.opacity)
+                VStack(alignment: .leading, spacing: 8) {
+                    appName(app, mode)
+                    modePicker(app, mode)
                 }
-                Spacer()
-                Picker("", selection: Binding(get: { mode }, set: { m in withAnimation(.snappy) { model.setMode(m, of: app.bundleID) } })) {
-                    ForEach(AppModel.AppMode.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-                }
-                .pickerStyle(.segmented)
-                .controlSize(.small)
-                .labelsHidden()
-                .fixedSize()
-                .help("Fix: clear typos are fixed as you type. Underline: only underlined. Off: Typefix leaves this app alone.")
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 12)
             .padding(.vertical, 9)
             .glassSurface(cornerRadius: 14)
         }
         if !model.recentFixes.isEmpty { RecentFixes() }
+    }
+
+    private func appName(_ app: FrontApp, _ mode: AppModel.AppMode) -> some View {
+        HStack(spacing: 10) {
+            if let icon = app.icon {
+                Image(nsImage: icon).resizable().frame(width: 22, height: 22)
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                Text(app.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
+                Text(mode == .fix ? (model.autoFix ? "Fixes and underlines here" : "Underlines here")
+                     : mode == .underline ? "Only underlines here" : "Off in this app")
+                    .font(.system(size: 11)).foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .contentTransition(.opacity)
+            }
+        }
+    }
+
+    private func modePicker(_ app: FrontApp, _ mode: AppModel.AppMode) -> some View {
+        Picker("", selection: Binding(get: { mode }, set: { m in withAnimation(.snappy) { model.setMode(m, of: app.bundleID) } })) {
+            ForEach(AppModel.AppMode.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+        }
+        .pickerStyle(.segmented)
+        .controlSize(.small)
+        .labelsHidden()
+        .fixedSize()
+        .help("Fix: clear typos are fixed as you type. Underline: only underlined. Off: Typefix leaves this app alone.")
     }
 
     private var footer: some View {
@@ -241,7 +262,7 @@ private struct RecentFixes: View {
         let leftAlone = dictionary.neverAuto.contains(word)
         return HStack(spacing: 6) {
             Text(fix.original)
-                .strikethrough(fix.state == .applied, color: .red.opacity(0.7))
+                .strikethrough(fix.state == .applied, color: Mark.typo.opacity(0.7))
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
             Image(systemName: "arrow.right").font(.system(size: 9)).foregroundStyle(.tertiary)
@@ -270,7 +291,7 @@ private struct RecentFixes: View {
                 Image(systemName: leftAlone ? "hand.raised.fill" : "hand.raised").contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .foregroundStyle(leftAlone ? Color.accentColor : .secondary)
+            .foregroundStyle(leftAlone ? Brand.coral : .secondary)
             .help(leftAlone ? "Typefix will not change \u{201C}\(fix.original)\u{201D} on its own. Click to allow it again."
                             : "Never change \u{201C}\(fix.original)\u{201D} on its own")
             .accessibilityLabel(leftAlone ? "Allow changing \(fix.original) again" : "Never change \(fix.original)")
@@ -325,26 +346,5 @@ struct MenuRow: View {
         }
         .buttonStyle(.plain)
         .onHover { h in withAnimation(.easeOut(duration: 0.1)) { hover = h } }
-    }
-}
-
-/// The app's mark: "Aa" with the Typefix wave under it.
-struct AppGlyph: View {
-    var size: CGFloat = 34
-    var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
-                .fill(LinearGradient(colors: [Color(red: 0.36, green: 0.42, blue: 1.0), Color(red: 0.58, green: 0.33, blue: 0.98)],
-                                     startPoint: .topLeading, endPoint: .bottomTrailing))
-            VStack(spacing: size * 0.02) {
-                Text("Aa").font(.system(size: size * 0.42, weight: .bold, design: .rounded)).foregroundStyle(.white)
-                WaveLine()
-                    .stroke(Color(red: 1, green: 0.45, blue: 0.45), style: StrokeStyle(lineWidth: size * 0.05, lineCap: .round))
-                    .frame(width: size * 0.5, height: size * 0.06)
-            }
-            .offset(y: size * 0.02)
-        }
-        .frame(width: size, height: size)
-        .shadow(color: .purple.opacity(0.25), radius: size * 0.12, y: size * 0.05)
     }
 }

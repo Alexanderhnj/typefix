@@ -71,6 +71,9 @@ gh secret set SPARKLE_PRIVATE_KEY < sparkle-private-key.txt
 4. Publish the draft. Only then do the download link and the update feed point to it, so installed copies find
    the update at their next check (once a day).
 
+The DMG's window (background and icon places) comes from `scripts/dmg`. `docs/images/src/dmg.html` is the source of
+the background, and `scripts/dmg/layout.py` writes the layout.
+
 The version comes from the tag, and the build number Sparkle compares is the commit count of the tagged commit,
 so tag only commits on `main`.
 
