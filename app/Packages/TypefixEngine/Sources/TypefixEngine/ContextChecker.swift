@@ -4,8 +4,9 @@ import Foundation
 public struct Alternative: Sendable, Equatable {
     /// How the two words are related. slip: a key or two away. mixup: from the list of words people mix up ("bare" /
     /// "bear"). sound: sounds the same, not on the list. form: another form of the same word ("went" / "gone").
-    /// usage: does a similar job in a sentence ("depends of" / "on").
-    public enum Kind: String, Sendable { case slip, mixup, sound, form, usage }
+    /// tense: the same verb in the present or the past ("says" / "said"). usage: does a similar job in a sentence
+    /// ("depends of" / "on").
+    public enum Kind: String, Sendable { case slip, mixup, sound, form, tense, usage }
     public let word: String
     public let cost: Double      // how cheap the slip is (keyboard edit cost; fixed for the other kinds)
     public let freq: Double      // English frequency per billion words
@@ -39,7 +40,7 @@ public struct ContextTuning: Sendable, Codable, Equatable {
     public var freqWeight = 0.0
     /// What each kind of alternative gets on top (or, below zero, has to make up for): the known mix-ups are
     /// mistakes people really make, while "in" for "on" is often a matter of meaning.
-    public var mixupBonus = 3.0
+    public var mixupBonus = 2.5
     public var soundBonus = 0.0
     public var formBonus = 2.0
     public var usageBonus = 1.0
@@ -49,11 +50,11 @@ public struct ContextTuning: Sendable, Codable, Equatable {
         case .sound: return soundBonus
         case .form: return formBonus
         case .usage: return usageBonus
-        case .slip: return 0
+        case .slip, .tense: return 0
         }
     }
     /// The part of the mix-up bonus that only counts for flagging.
-    public var mixupFlagBonus = 1.0
+    public var mixupFlagBonus = 0.5
     public var flagScore = 3.5
     /// The last word and the last but one of a sentence that is still being typed need this much, as what comes next
     /// may change everything. They are only underlined, and judged again when the sentence goes on. Measured on
@@ -98,7 +99,7 @@ extension SpellEngine {
 
     /// Costs of the kinds that are not measured in keys.
     static let mixupCost = 0.5, soundCost = 0.8, formCost = 0.8, usageCost = 0.8
-    static let soundMinFreq = 5_000.0, twoSlipMinFreq = 20_000.0, nameMaxFreq = 70_000.0
+    static let soundMinFreq = 5_000.0, twoSlipMinFreq = 20_000.0
 
     /// Words this one could have been meant as: known mix-ups, other forms of the word, words with a similar job,
     /// one keyboard slip away (two in a long word), sounding the same, or a missing apostrophe. Most likely first.
@@ -114,7 +115,7 @@ extension SpellEngine {
             let f = c.contains("'") ? max(freq(c), Self.contractionFreq) : freq(c)
             guard f >= minFreq, validEN(c) || c == "i" else { return }
             seen.insert(c)
-            out.append(Alternative(word: c, cost: cost, freq: f, kind: kind))
+            out.append(Alternative(word: c, cost: cost, freq: f, kind: kind == .form && mixups.differInTense(lw, c) ? .tense : kind))
         }
         for c in mixups.mixed[lw] ?? [] { add(c, Self.mixupCost, .mixup, minFreq: 0) }
         // the same mix-up in another form of the word, when that form is a common word itself
@@ -124,10 +125,8 @@ extension SpellEngine {
         for a in apostropheCandidates(lw) { add(a.word.lowercased(), Self.apostropheCost, .slip) }
         for f in Self.forms(lw) { add(f, Self.formCost, .form) }
         for c in mixups.used[lw] ?? [] { add(c, Self.usageCost, .usage, minFreq: 0) }
-        // "harry" is more likely Harry without his capital than a slip for "hurry"
-        let name = names.contains(lw) && freq(lw) < Self.nameMaxFreq
-        if !name { for c in symspell.lookup(lw, maxEdit: 1, limit: 40) { add(c, EditCost.cost(typed: lw, candidate: c), .slip) } }
-        if lw.count >= 3, !lw.contains("'"), !name {
+        for c in symspell.lookup(lw, maxEdit: 1, limit: 40) { add(c, EditCost.cost(typed: lw, candidate: c), .slip) }
+        if lw.count >= 3, !lw.contains("'") {
             let code = Metaphone.encode(lw)
             for i in phoneticEN.values(for: StableHash.of(code)).prefix(200) {
                 let c = lexicon.words[Int(i)]
@@ -135,7 +134,7 @@ extension SpellEngine {
                 add(c, max(Self.soundCost, min(EditCost.cost(typed: lw, candidate: c), 1.4)), .sound, minFreq: Self.soundMinFreq)
             }
         }
-        if lw.count >= 7, !name {
+        if lw.count >= 7 {
             for c in symspell.lookup(lw, maxEdit: 2, limit: 20) {
                 add(c, EditCost.cost(typed: lw, candidate: c), .slip, minFreq: Self.twoSlipMinFreq)
             }
@@ -307,16 +306,18 @@ public final class ContextChecker: @unchecked Sendable {
             let (pEn, pDa) = LanguageDetector.probabilities(sentence, skipping: nil, onlyIn: engine.onlyIn)
             guard pDa <= SpellEngine.danishSkip, pEn >= 0.5 else { return nil }
             let opening = sentence.prefix { $0.isWhitespace }.utf16.count
-            let checkable = words.filter { t in
-                let w = t.text
+            // "op", "da": in the English dictionary, but hardly English
+            let foreign = words.map { engine.freq($0.text.lowercased()) == 0 && $0.text.count > 1 && engine.validDA($0.text) }
+            let checkable = words.indices.filter { i in
+                let t = words[i], w = t.text
+                // two in a row are a Danish phrase in an English sentence ("hold da op")
+                if foreign[i], (i > 0 && foreign[i - 1]) || (i + 1 < words.count && foreign[i + 1]) { return false }
                 let first = t.range.location == s.location + opening
                 let me = w == "I" || w.hasPrefix("I'")
                 if w.first?.isUppercase == true && !me && (!first || engine.names.contains(w.lowercased())) { return false }  // names
                 if w.count > 1 && isAllUpper(w) { return false }
-                // "op", "da": in the English dictionary, but hardly English when Danish has them too
-                if engine.freq(w.lowercased()) == 0, engine.validDA(w) { return false }
                 return engine.isValid(w, pDa: pDa) == .en  // English words only ("Fadil" is only valid in Danish)
-            }
+            }.map { words[$0] }
             return checkable.isEmpty ? nil : (s, checkable)
         }
     }
@@ -353,7 +354,11 @@ public final class ContextChecker: @unchecked Sendable {
         var out: [Int: [Alternative]] = [:]
         var groups: [Int: [(Token, [Alternative])]] = [:]
         for t in words {
-            let all = engine.alternatives(for: t.text).filter { !Self.settled(t, against: $0.word, in: ns) }
+            var all = engine.alternatives(for: t.text).filter { !Self.settled(t, against: $0.word, in: ns) }
+            // "was build", "didn't came": only one form can follow, so it is no matter of present or past
+            if all.contains(where: { $0.kind == .tense }), Self.leavesOneForm(before: t, in: ns) {
+                all = all.map { $0.kind == .tense ? Alternative(word: $0.word, cost: $0.cost, freq: $0.freq, kind: .form) : $0 }
+            }
             let start = windowStart(t.range.location, ns)
             if all.isEmpty { out[t.range.location] = [] }
             else if t.range.location == start || ns.character(at: t.range.location - 1) == 0x20 { groups[start, default: []].append((t, all)) }
@@ -393,6 +398,17 @@ public final class ContextChecker: @unchecked Sendable {
         default: return false
         }
     }
+
+    /// True after a word that a verb follows in one form only: "was", "have", "didn't", "can", "to", "as".
+    static func leavesOneForm(before t: Token, in ns: NSString) -> Bool {
+        let from = max(0, t.range.location - 16)
+        let before = ns.substring(with: NSRange(location: from, length: t.range.location - from)).lowercased()
+        guard before.hasSuffix(" "), let last = before.split(separator: " ").last else { return false }
+        return helpers.contains(String(last)) || last.hasSuffix("n't")
+    }
+    static let helpers: Set<String> = ["am", "is", "are", "was", "were", "be", "been", "being", "have", "has", "had", "do", "does", "did",
+                                       "can", "could", "will", "would", "shall", "should", "may", "might", "must", "to", "as", "not",
+                                       "get", "got", "i've", "you've", "we've", "they've", "i'll", "you'll", "we'll", "they'll"]
 
     static func cased(_ word: String, like typed: String) -> String { word == "i" ? "I" : matchCase(typed == "I" ? "i" : typed, word) }
 

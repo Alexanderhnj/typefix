@@ -29,8 +29,8 @@ final class EngineTests: XCTestCase {
     func testTheRightWordIsOffered() {
         let expected: [(String, String, Alternative.Kind)] = [
             ("bare", "bear", .mixup), ("loose", "lose", .mixup), ("effect", "affect", .mixup), ("weather", "whether", .mixup),
-            ("went", "gone", .form), ("ate", "eaten", .form), ("buy", "bought", .form), ("slow", "slowly", .form),
-            ("intend", "intended", .form), ("tired", "tire", .form), ("exciting", "excited", .form), ("has", "have", .form),
+            ("went", "gone", .form), ("ate", "eaten", .form), ("buy", "bought", .tense), ("slow", "slowly", .form),
+            ("intend", "intended", .tense), ("tired", "tire", .tense), ("says", "said", .tense), ("walk", "walked", .tense), ("exciting", "excited", .form), ("has", "have", .form),
             ("of", "on", .usage), ("wan", "want", .slip), ("well", "we'll", .slip),
         ]
         for (typed, meant, kind) in expected {
@@ -38,10 +38,18 @@ final class EngineTests: XCTestCase {
             XCTAssertNotNil(found, "\(typed) -> \(meant)")
             if let found, found.kind != kind { XCTFail("\(typed) -> \(meant) is \(found.kind)") }
         }
-        XCTAssertFalse(Self.engine.alternatives(for: "harry").contains { $0.kind == .slip }, "a name without its capital")
+        XCTAssertTrue(Self.engine.alternatives(for: "wan").contains { $0.word == "want" }, "short words that are also names keep their slips")
         let again = Self.engine.alternatives(for: "bare")
         XCTAssertEqual(again, Self.engine.alternatives(for: "Bare"), "the same list from memory, whatever the case")
         XCTAssertFalse(again.contains { $0.word == "bare" })
+    }
+
+    /// "Tom says" and "Tom said" are both fine, but only one form can follow "was".
+    func testWhereOnlyOneFormOfAVerbFits() {
+        for (text, one) in [("The house was build", true), ("He didn't came", true), ("It works as intend", true), ("Tom says", false), ("build", false)] {
+            let word = WordTokenizer.tokens(in: text).last!
+            XCTAssertEqual(ContextChecker.leavesOneForm(before: word, in: text as NSString), one, text)
+        }
     }
 
     func testEveryWordOnTheMixupListIsAWord() {

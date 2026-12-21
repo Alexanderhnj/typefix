@@ -37,6 +37,29 @@ struct Mixups: Sendable {
         return v[2]
     }
 
+    /// "says" and "said", "walk" and "walked": the same verb in the present and the past. Both are usually right.
+    func differInTense(_ a: String, _ b: String) -> Bool {
+        let x = tenses(a), y = tenses(b)
+        return !x.past.isDisjoint(with: y.present) || !x.present.isDisjoint(with: y.past)
+    }
+
+    /// The verbs `w` can be the present or the past of. Spellings only.
+    private func tenses(_ w: String) -> (present: Set<String>, past: Set<String>) {
+        var present: Set<String> = [w], past: Set<String> = []
+        if w == "has" { present.insert("have") }
+        if w.hasSuffix("s") { present.insert(String(w.dropLast())) }
+        if w.hasSuffix("es") { present.insert(String(w.dropLast(2))) }
+        if w.hasSuffix("ies") { present.insert(w.dropLast(3) + "y") }
+        if w.hasSuffix("ed") {
+            past.formUnion([String(w.dropLast(1)), String(w.dropLast(2))])
+            let stem = Array(w.dropLast(2))
+            if stem.count > 2, stem[stem.count - 1] == stem[stem.count - 2] { past.insert(String(stem.dropLast())) }
+            if w.hasSuffix("ied") { past.insert(w.dropLast(3) + "y") }
+        }
+        for v in verbs[w] ?? [] where v.count > 1 && v[1] == w { past.insert(v[0]) }
+        return (present, past)
+    }
+
     /// Every other form of an irregular verb: "went" -> go, gone, goes, going. Spellings only.
     func verbForms(_ w: String) -> [String] {
         var out: [String] = []
