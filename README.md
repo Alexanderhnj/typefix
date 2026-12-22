@@ -33,7 +33,7 @@ Clear typos are fixed for you. Anything it is less sure about is underlined, so 
 - **Private by design.** Everything runs on your Mac. No account, no server, no analytics. Nothing you type leaves your computer.
 - **Smart, not just a dictionary.** A small AI model on your Mac reads the sentence, so "I hafe a car" becomes "I have", not "I hate".
 - **Finds the wrong word, not just the misspelled one.** "I can't bare it", "she has went home" and "depends of" are
-  all spelled right. Typefix reads the sentence and marks them, often before you have finished it.
+  all spelled right. Typefix reads the sentence and marks most of them, often before you have finished it.
 - **English and Danish,** and sentences that mix the two. A Danish word in an English sentence is not called a typo.
 - **Leaves code alone.** Links, email addresses, `@handles`, `#tags`, file names, camelCase and code in backticks are skipped.
 - **Learns from you.** A fix you pick comes first next time. Change a fix back and Typefix learns your word on the spot. Words you keep using are learned too.
@@ -146,10 +146,12 @@ Measured with `typefix-bench` on test sets that were never used for tuning:
 | | Dictionaries only | With the AI model |
 |---|---|---|
 | Right fix suggested first (English, 1,541 typos) | 83% | **97%** |
-| Typos fixed automatically, and how often that fix is right | 30% at 99.8% | **88.5% at 99.0%** |
+| Typos fixed automatically, and how often that fix is right | 30% at 99.8% | **91% at 99.1%** |
 | Right fix suggested first (Danish, 1,497 typos) | | 65% |
+| Wrong word found when every word is spelled right (English, 144 sentences) | | **84%** |
 | Words wrongly changed in 1,500 correct English sentences | 0 | **0** |
-| Model time per word (p50 / p95, M-series Mac) | | 39 / 55 ms |
+| Right words underlined by mistake in those sentences (12,490 words) | | 35 |
+| Time to check the text after a word (p50 / p95, M-series Mac) | 2 / 3 ms | 49 / 118 ms |
 
 ## Build from source
 
