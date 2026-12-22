@@ -114,6 +114,7 @@ extension SpellEngine {
             guard !seen.contains(c) else { return }
             let f = c.contains("'") ? max(freq(c), Self.contractionFreq) : freq(c)
             guard f >= minFreq, validEN(c) || c == "i" else { return }
+            if kind != .mixup, isOtherSpelling(lw, c) { return }
             seen.insert(c)
             out.append(Alternative(word: c, cost: cost, freq: f, kind: kind == .form && mixups.differInTense(lw, c) ? .tense : kind))
         }
@@ -146,6 +147,16 @@ extension SpellEngine {
         }
         alternativeCache[lw] = ranked
         return Array(ranked.prefix(limit))
+    }
+
+    /// "colour" and "color", "yoghurt" and "yogurt": one word, spelled the British and the American way. One of the two
+    /// is missing from the British or the American dictionary, and they sound the same. Not for short words, where that
+    /// is mostly chance ("ther").
+    func isOtherSpelling(_ a: String, _ b: String) -> Bool {
+        guard min(a.count, b.count) >= 4, a.first == b.first, !a.contains("'"), !b.contains("'") else { return false }
+        guard enUS.spell(a) != enGB.spell(a) || enUS.spell(b) != enGB.spell(b) else { return false }
+        func sound(_ w: String) -> String { Metaphone.encode(w.replacingOccurrences(of: "gh", with: "g")) }
+        return sound(a) == sound(b)
     }
 
     /// Other forms of the same word: intend -> intended / intends / intending, stopped -> stop, try -> tries,

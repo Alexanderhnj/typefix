@@ -44,6 +44,15 @@ final class EngineTests: XCTestCase {
         XCTAssertFalse(again.contains { $0.word == "bare" })
     }
 
+    /// British and American spellings are one word, not a slip for each other.
+    func testTheOtherSpellingOfAWordIsNotOffered() {
+        for (a, b) in [("yoghurt", "yogurt"), ("colour", "color"), ("centre", "center"), ("grey", "gray"), ("realise", "realize"),
+                       ("travelled", "traveled"), ("licence", "license")] {
+            XCTAssertFalse(Self.engine.alternatives(for: a).contains { $0.word == b }, a)
+            XCTAssertFalse(Self.engine.alternatives(for: b).contains { $0.word == a }, b)
+        }
+    }
+
     /// "Tom says" and "Tom said" are both fine, but only one form can follow "was".
     func testWhereOnlyOneFormOfAVerbFits() {
         for (text, one) in [("The house was build", true), ("He didn't came", true), ("It works as intend", true), ("Tom says", false), ("build", false)] {
