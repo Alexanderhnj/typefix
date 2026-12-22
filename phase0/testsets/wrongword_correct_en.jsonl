@@ -1,0 +1,289 @@
+{"id": "wrongword_correct_en_0", "set": "wrongword_correct_en", "lang": "en", "text": "She gave me a nice compliment on my new jacket.", "split": "dev"}
+{"id": "wrongword_correct_en_1", "set": "wrongword_correct_en", "lang": "en", "text": "The wine is a perfect complement to the cheese.", "split": "test"}
+{"id": "wrongword_correct_en_2", "set": "wrongword_correct_en", "lang": "en", "text": "We had ice cream for dessert after dinner.", "split": "dev"}
+{"id": "wrongword_correct_en_3", "set": "wrongword_correct_en", "lang": "en", "text": "They drove through the desert for three days without water.", "split": "test"}
+{"id": "wrongword_correct_en_4", "set": "wrongword_correct_en", "lang": "en", "text": "I can't bear to watch another episode.", "split": "dev"}
+{"id": "wrongword_correct_en_5", "set": "wrongword_correct_en", "lang": "en", "text": "He walked across the hot sand with bare feet.", "split": "test"}
+{"id": "wrongword_correct_en_6", "set": "wrongword_correct_en", "lang": "en", "text": "The plane landed ten minutes early.", "split": "dev"}
+{"id": "wrongword_correct_en_7", "set": "wrongword_correct_en", "lang": "en", "text": "I prefer plain yoghurt without sugar.", "split": "test"}
+{"id": "wrongword_correct_en_8", "set": "wrongword_correct_en", "lang": "en", "text": "You have to wait three hours for a table.", "split": "dev"}
+{"id": "wrongword_correct_en_9", "set": "wrongword_correct_en", "lang": "en", "text": "Please put the wait time in the email so people know.", "split": "test"}
+{"id": "wrongword_correct_en_10", "set": "wrongword_correct_en", "lang": "en", "text": "My train is late, so please wait for me.", "split": "dev"}
+{"id": "wrongword_correct_en_11", "set": "wrongword_correct_en", "lang": "en", "text": "He has lost a lot of weight since the summer.", "split": "test"}
+{"id": "wrongword_correct_en_12", "set": "wrongword_correct_en", "lang": "en", "text": "The dog wagged its tail when I came home.", "split": "dev"}
+{"id": "wrongword_correct_en_13", "set": "wrongword_correct_en", "lang": "en", "text": "She told the children a tale about a dragon.", "split": "test"}
+{"id": "wrongword_correct_en_14", "set": "wrongword_correct_en", "lang": "en", "text": "The mail arrives before noon every day.", "split": "dev"}
+{"id": "wrongword_correct_en_15", "set": "wrongword_correct_en", "lang": "en", "text": "Only male birds have the bright feathers.", "split": "test"}
+{"id": "wrongword_correct_en_16", "set": "wrongword_correct_en", "lang": "en", "text": "I bought a pair of shoes yesterday.", "split": "dev"}
+{"id": "wrongword_correct_en_17", "set": "wrongword_correct_en", "lang": "en", "text": "Would you like a pear or an apple?", "split": "test"}
+{"id": "wrongword_correct_en_18", "set": "wrongword_correct_en", "lang": "en", "text": "The wind blew the papers off the table.", "split": "dev"}
+{"id": "wrongword_correct_en_19", "set": "wrongword_correct_en", "lang": "en", "text": "She painted the kitchen blue last weekend.", "split": "test"}
+{"id": "wrongword_correct_en_20", "set": "wrongword_correct_en", "lang": "en", "text": "We ate dinner at the new place on the corner.", "split": "dev"}
+{"id": "wrongword_correct_en_21", "set": "wrongword_correct_en", "lang": "en", "text": "There are eight people in the team.", "split": "test"}
+{"id": "wrongword_correct_en_22", "set": "wrongword_correct_en", "lang": "en", "text": "He knew the answer before anyone else.", "split": "dev"}
+{"id": "wrongword_correct_en_23", "set": "wrongword_correct_en", "lang": "en", "text": "We just moved into a new apartment.", "split": "test"}
+{"id": "wrongword_correct_en_24", "set": "wrongword_correct_en", "lang": "en", "text": "I read the whole book in one night.", "split": "dev"}
+{"id": "wrongword_correct_en_25", "set": "wrongword_correct_en", "lang": "en", "text": "The sun was so bright that I needed glasses.", "split": "test"}
+{"id": "wrongword_correct_en_26", "set": "wrongword_correct_en", "lang": "en", "text": "Their son just started school.", "split": "dev"}
+{"id": "wrongword_correct_en_27", "set": "wrongword_correct_en", "lang": "en", "text": "Could you hold this for an hour or so?", "split": "test"}
+{"id": "wrongword_correct_en_28", "set": "wrongword_correct_en", "lang": "en", "text": "That is our favourite place in the city.", "split": "dev"}
+{"id": "wrongword_correct_en_29", "set": "wrongword_correct_en", "lang": "en", "text": "The flour is in the cupboard next to the sugar.", "split": "test"}
+{"id": "wrongword_correct_en_30", "set": "wrongword_correct_en", "lang": "en", "text": "He brought her a flower from the garden.", "split": "dev"}
+{"id": "wrongword_correct_en_31", "set": "wrongword_correct_en", "lang": "en", "text": "I need to sow the seeds before the rain comes.", "split": "test"}
+{"id": "wrongword_correct_en_32", "set": "wrongword_correct_en", "lang": "en", "text": "She can sew a button on in two minutes.", "split": "dev"}
+{"id": "wrongword_correct_en_33", "set": "wrongword_correct_en", "lang": "en", "text": "The steel bridge was built in the fifties.", "split": "test"}
+{"id": "wrongword_correct_en_34", "set": "wrongword_correct_en", "lang": "en", "text": "Someone tried to steal my bike last night.", "split": "dev"}
+{"id": "wrongword_correct_en_35", "set": "wrongword_correct_en", "lang": "en", "text": "We should meet for coffee next week.", "split": "test"}
+{"id": "wrongword_correct_en_36", "set": "wrongword_correct_en", "lang": "en", "text": "I stopped eating meat two years ago.", "split": "dev"}
+{"id": "wrongword_correct_en_37", "set": "wrongword_correct_en", "lang": "en", "text": "The role of the manager is to support the team.", "split": "test"}
+{"id": "wrongword_correct_en_38", "set": "wrongword_correct_en", "lang": "en", "text": "She plays the lead role in the film.", "split": "dev"}
+{"id": "wrongword_correct_en_39", "set": "wrongword_correct_en", "lang": "en", "text": "The aisle seat is better on long flights.", "split": "test"}
+{"id": "wrongword_correct_en_40", "set": "wrongword_correct_en", "lang": "en", "text": "I need a new stationery set for writing letters.", "split": "dev"}
+{"id": "wrongword_correct_en_41", "set": "wrongword_correct_en", "lang": "en", "text": "The car was stationary when the bus hit it.", "split": "test"}
+{"id": "wrongword_correct_en_42", "set": "wrongword_correct_en", "lang": "en", "text": "He is the sole owner of the company.", "split": "dev"}
+{"id": "wrongword_correct_en_43", "set": "wrongword_correct_en", "lang": "en", "text": "There was not a soul in the street.", "split": "test"}
+{"id": "wrongword_correct_en_44", "set": "wrongword_correct_en", "lang": "en", "text": "The course starts on Monday morning.", "split": "dev"}
+{"id": "wrongword_correct_en_45", "set": "wrongword_correct_en", "lang": "en", "text": "The sand on this beach is quite coarse.", "split": "test"}
+{"id": "wrongword_correct_en_46", "set": "wrongword_correct_en", "lang": "en", "text": "Of course you can bring a friend.", "split": "dev"}
+{"id": "wrongword_correct_en_47", "set": "wrongword_correct_en", "lang": "en", "text": "The city council voted against the plan.", "split": "test"}
+{"id": "wrongword_correct_en_48", "set": "wrongword_correct_en", "lang": "en", "text": "She asked a lawyer for counsel before signing.", "split": "dev"}
+{"id": "wrongword_correct_en_49", "set": "wrongword_correct_en", "lang": "en", "text": "Please hire someone who knows the system.", "split": "test"}
+{"id": "wrongword_correct_en_50", "set": "wrongword_correct_en", "lang": "en", "text": "The prices are much higher than last year.", "split": "dev"}
+{"id": "wrongword_correct_en_51", "set": "wrongword_correct_en", "lang": "en", "text": "We drove along the road by the sea.", "split": "test"}
+{"id": "wrongword_correct_en_52", "set": "wrongword_correct_en", "lang": "en", "text": "He rode his bike to work every day.", "split": "dev"}
+{"id": "wrongword_correct_en_53", "set": "wrongword_correct_en", "lang": "en", "text": "I sent the invoice this morning.", "split": "test"}
+{"id": "wrongword_correct_en_54", "set": "wrongword_correct_en", "lang": "en", "text": "The scent of fresh bread filled the kitchen.", "split": "dev"}
+{"id": "wrongword_correct_en_55", "set": "wrongword_correct_en", "lang": "en", "text": "The team won the final by two goals.", "split": "test"}
+{"id": "wrongword_correct_en_56", "set": "wrongword_correct_en", "lang": "en", "text": "Only one of the keys fits the lock.", "split": "dev"}
+{"id": "wrongword_correct_en_57", "set": "wrongword_correct_en", "lang": "en", "text": "She will break the record this year.", "split": "test"}
+{"id": "wrongword_correct_en_58", "set": "wrongword_correct_en", "lang": "en", "text": "The breaks between the meetings are too short.", "split": "dev"}
+{"id": "wrongword_correct_en_59", "set": "wrongword_correct_en", "lang": "en", "text": "Hit the brakes when you see a red light.", "split": "test"}
+{"id": "wrongword_correct_en_60", "set": "wrongword_correct_en", "lang": "en", "text": "I am bored because there is nothing to do.", "split": "dev"}
+{"id": "wrongword_correct_en_61", "set": "wrongword_correct_en", "lang": "en", "text": "Everyone is on board with the new plan.", "split": "test"}
+{"id": "wrongword_correct_en_62", "set": "wrongword_correct_en", "lang": "en", "text": "It is not fair that she got twice as much.", "split": "dev"}
+{"id": "wrongword_correct_en_63", "set": "wrongword_correct_en", "lang": "en", "text": "The bus fare went up again.", "split": "test"}
+{"id": "wrongword_correct_en_64", "set": "wrongword_correct_en", "lang": "en", "text": "He could not hear what they said on the phone.", "split": "dev"}
+{"id": "wrongword_correct_en_65", "set": "wrongword_correct_en", "lang": "en", "text": "The weather is lovely this weekend.", "split": "test"}
+{"id": "wrongword_correct_en_66", "set": "wrongword_correct_en", "lang": "en", "text": "I bought a ticket for the show for my aunt.", "split": "dev"}
+{"id": "wrongword_correct_en_67", "set": "wrongword_correct_en", "lang": "en", "text": "There is an ant on the kitchen table.", "split": "test"}
+{"id": "wrongword_correct_en_68", "set": "wrongword_correct_en", "lang": "en", "text": "The cut on my hand will heal in a week.", "split": "dev"}
+{"id": "wrongword_correct_en_69", "set": "wrongword_correct_en", "lang": "en", "text": "Her shoe lost its heel on the stairs.", "split": "test"}
+{"id": "wrongword_correct_en_70", "set": "wrongword_correct_en", "lang": "en", "text": "The boat has a big white sail.", "split": "dev"}
+{"id": "wrongword_correct_en_71", "set": "wrongword_correct_en", "lang": "en", "text": "Is the house still for sale?", "split": "test"}
+{"id": "wrongword_correct_en_72", "set": "wrongword_correct_en", "lang": "en", "text": "We need to waste less food.", "split": "dev"}
+{"id": "wrongword_correct_en_73", "set": "wrongword_correct_en", "lang": "en", "text": "The belt goes around your waist.", "split": "test"}
+{"id": "wrongword_correct_en_74", "set": "wrongword_correct_en", "lang": "en", "text": "I guessed the answer and got it right.", "split": "dev"}
+{"id": "wrongword_correct_en_75", "set": "wrongword_correct_en", "lang": "en", "text": "We have a guest staying for the weekend.", "split": "test"}
+{"id": "wrongword_correct_en_76", "set": "wrongword_correct_en", "lang": "en", "text": "Are we allowed to park here?", "split": "dev"}
+{"id": "wrongword_correct_en_77", "set": "wrongword_correct_en", "lang": "en", "text": "She read the letter aloud to the class.", "split": "test"}
+{"id": "wrongword_correct_en_78", "set": "wrongword_correct_en", "lang": "en", "text": "He is too young to drive a car.", "split": "dev"}
+{"id": "wrongword_correct_en_79", "set": "wrongword_correct_en", "lang": "en", "text": "They have two children and a dog.", "split": "test"}
+{"id": "wrongword_correct_en_80", "set": "wrongword_correct_en", "lang": "en", "text": "I will be there in a minute.", "split": "dev"}
+{"id": "wrongword_correct_en_81", "set": "wrongword_correct_en", "lang": "en", "text": "The principal of the school called my parents.", "split": "test"}
+{"id": "wrongword_correct_en_82", "set": "wrongword_correct_en", "lang": "en", "text": "It is a matter of principle for me.", "split": "dev"}
+{"id": "wrongword_correct_en_83", "set": "wrongword_correct_en", "lang": "en", "text": "Do you see the red car over there?", "split": "test"}
+{"id": "wrongword_correct_en_84", "set": "wrongword_correct_en", "lang": "en", "text": "We swam in the sea every morning.", "split": "dev"}
+{"id": "wrongword_correct_en_85", "set": "wrongword_correct_en", "lang": "en", "text": "Watch out for the bee on the flower.", "split": "test"}
+{"id": "wrongword_correct_en_86", "set": "wrongword_correct_en", "lang": "en", "text": "The knight wore heavy armour.", "split": "dev"}
+{"id": "wrongword_correct_en_87", "set": "wrongword_correct_en", "lang": "en", "text": "Every night I read for half an hour.", "split": "test"}
+{"id": "wrongword_correct_en_88", "set": "wrongword_correct_en", "lang": "en", "text": "Can you write your name at the top?", "split": "dev"}
+{"id": "wrongword_correct_en_89", "set": "wrongword_correct_en", "lang": "en", "text": "You were right about the date.", "split": "test"}
+{"id": "wrongword_correct_en_90", "set": "wrongword_correct_en", "lang": "en", "text": "I think the company made a big profit this year.", "split": "dev"}
+{"id": "wrongword_correct_en_91", "set": "wrongword_correct_en", "lang": "en", "text": "He threw the ball through the window.", "split": "test"}
+{"id": "wrongword_correct_en_92", "set": "wrongword_correct_en", "lang": "en", "text": "She threw the keys across the room.", "split": "dev"}
+{"id": "wrongword_correct_en_93", "set": "wrongword_correct_en", "lang": "en", "text": "Turn left at the traffic lights and drive past the church.", "split": "test"}
+{"id": "wrongword_correct_en_94", "set": "wrongword_correct_en", "lang": "en", "text": "He passed the exam on the first try.", "split": "dev"}
+{"id": "wrongword_correct_en_95", "set": "wrongword_correct_en", "lang": "en", "text": "I definitely want to come on Saturday.", "split": "dev"}
+{"id": "wrongword_correct_en_96", "set": "wrongword_correct_en", "lang": "en", "text": "He was definitely at home last night.", "split": "test"}
+{"id": "wrongword_correct_en_97", "set": "wrongword_correct_en", "lang": "en", "text": "The new rules do not affect us at all.", "split": "dev"}
+{"id": "wrongword_correct_en_98", "set": "wrongword_correct_en", "lang": "en", "text": "What effect did the medicine have?", "split": "test"}
+{"id": "wrongword_correct_en_99", "set": "wrongword_correct_en", "lang": "en", "text": "I need to lose five kilos before summer.", "split": "dev"}
+{"id": "wrongword_correct_en_100", "set": "wrongword_correct_en", "lang": "en", "text": "This shirt is too loose around the neck.", "split": "test"}
+{"id": "wrongword_correct_en_101", "set": "wrongword_correct_en", "lang": "en", "text": "Everybody came except Peter.", "split": "dev"}
+{"id": "wrongword_correct_en_102", "set": "wrongword_correct_en", "lang": "en", "text": "I am happy to accept your offer.", "split": "test"}
+{"id": "wrongword_correct_en_103", "set": "wrongword_correct_en", "lang": "en", "text": "I expect an answer by Friday.", "split": "dev"}
+{"id": "wrongword_correct_en_104", "set": "wrongword_correct_en", "lang": "en", "text": "She can ensure that everyone gets the message.", "split": "test"}
+{"id": "wrongword_correct_en_105", "set": "wrongword_correct_en", "lang": "en", "text": "You should insure your bike in case it is stolen.", "split": "dev"}
+{"id": "wrongword_correct_en_106", "set": "wrongword_correct_en", "lang": "en", "text": "The new law will adapt to modern needs over time.", "split": "test"}
+{"id": "wrongword_correct_en_107", "set": "wrongword_correct_en", "lang": "en", "text": "They decided to adopt a child from another country.", "split": "dev"}
+{"id": "wrongword_correct_en_108", "set": "wrongword_correct_en", "lang": "en", "text": "He tried to allude to the problem without naming it.", "split": "test"}
+{"id": "wrongword_correct_en_109", "set": "wrongword_correct_en", "lang": "en", "text": "It was only an optical illusion.", "split": "dev"}
+{"id": "wrongword_correct_en_110", "set": "wrongword_correct_en", "lang": "en", "text": "You need to proceed to gate twelve.", "split": "test"}
+{"id": "wrongword_correct_en_111", "set": "wrongword_correct_en", "lang": "en", "text": "What is your personal opinion about this?", "split": "dev"}
+{"id": "wrongword_correct_en_112", "set": "wrongword_correct_en", "lang": "en", "text": "All personnel must wear a badge at work.", "split": "test"}
+{"id": "wrongword_correct_en_113", "set": "wrongword_correct_en", "lang": "en", "text": "I reckon we will be done by noon.", "split": "dev"}
+{"id": "wrongword_correct_en_114", "set": "wrongword_correct_en", "lang": "en", "text": "Can you advise me on which one to buy?", "split": "test"}
+{"id": "wrongword_correct_en_115", "set": "wrongword_correct_en", "lang": "en", "text": "Thanks for the good advice last week.", "split": "dev"}
+{"id": "wrongword_correct_en_116", "set": "wrongword_correct_en", "lang": "en", "text": "Let's alter the plan a little bit.", "split": "test"}
+{"id": "wrongword_correct_en_117", "set": "wrongword_correct_en", "lang": "en", "text": "We have already paid the bill.", "split": "dev"}
+{"id": "wrongword_correct_en_118", "set": "wrongword_correct_en", "lang": "en", "text": "The kitchen is quite small for a family.", "split": "test"}
+{"id": "wrongword_correct_en_119", "set": "wrongword_correct_en", "lang": "en", "text": "Please be quiet while the baby sleeps.", "split": "dev"}
+{"id": "wrongword_correct_en_120", "set": "wrongword_correct_en", "lang": "en", "text": "There is a custom of taking your shoes off inside.", "split": "test"}
+{"id": "wrongword_correct_en_121", "set": "wrongword_correct_en", "lang": "en", "text": "She wore a funny costume to the party.", "split": "dev"}
+{"id": "wrongword_correct_en_122", "set": "wrongword_correct_en", "lang": "en", "text": "We bought a new sofa last month.", "split": "test"}
+{"id": "wrongword_correct_en_123", "set": "wrongword_correct_en", "lang": "en", "text": "I thought you were coming tomorrow.", "split": "dev"}
+{"id": "wrongword_correct_en_124", "set": "wrongword_correct_en", "lang": "en", "text": "Even though it rained, we had fun.", "split": "test"}
+{"id": "wrongword_correct_en_125", "set": "wrongword_correct_en", "lang": "en", "text": "We went through the list twice.", "split": "dev"}
+{"id": "wrongword_correct_en_126", "set": "wrongword_correct_en", "lang": "en", "text": "She did a very thorough job on the report.", "split": "test"}
+{"id": "wrongword_correct_en_127", "set": "wrongword_correct_en", "lang": "en", "text": "The doctor told me to breathe slowly.", "split": "dev"}
+{"id": "wrongword_correct_en_128", "set": "wrongword_correct_en", "lang": "en", "text": "Take a deep breath before you start.", "split": "test"}
+{"id": "wrongword_correct_en_129", "set": "wrongword_correct_en", "lang": "en", "text": "I need clean clothes for the trip.", "split": "dev"}
+{"id": "wrongword_correct_en_130", "set": "wrongword_correct_en", "lang": "en", "text": "Our customers are very happy with the product.", "split": "test"}
+{"id": "wrongword_correct_en_131", "set": "wrongword_correct_en", "lang": "en", "text": "I would like to change my password.", "split": "dev"}
+{"id": "wrongword_correct_en_132", "set": "wrongword_correct_en", "lang": "en", "text": "There is a good chance of rain today.", "split": "test"}
+{"id": "wrongword_correct_en_133", "set": "wrongword_correct_en", "lang": "en", "text": "We are still waiting for the results.", "split": "dev"}
+{"id": "wrongword_correct_en_134", "set": "wrongword_correct_en", "lang": "en", "text": "He is a very experienced driver.", "split": "test"}
+{"id": "wrongword_correct_en_135", "set": "wrongword_correct_en", "lang": "en", "text": "The manager approved the budget.", "split": "dev"}
+{"id": "wrongword_correct_en_136", "set": "wrongword_correct_en", "lang": "en", "text": "I have trial access for two weeks.", "split": "test"}
+{"id": "wrongword_correct_en_137", "set": "wrongword_correct_en", "lang": "en", "text": "We walked along the forest trail for hours.", "split": "dev"}
+{"id": "wrongword_correct_en_138", "set": "wrongword_correct_en", "lang": "en", "text": "Please sign the contract and send it back.", "split": "test"}
+{"id": "wrongword_correct_en_139", "set": "wrongword_correct_en", "lang": "en", "text": "Can I pay with a credit card?", "split": "dev"}
+{"id": "wrongword_correct_en_140", "set": "wrongword_correct_en", "lang": "en", "text": "I think we're going to be late.", "split": "test"}
+{"id": "wrongword_correct_en_141", "set": "wrongword_correct_en", "lang": "en", "text": "He led the team for six years.", "split": "dev"}
+{"id": "wrongword_correct_en_142", "set": "wrongword_correct_en", "lang": "en", "text": "My phone fell on the floor and broke.", "split": "test"}
+{"id": "wrongword_correct_en_143", "set": "wrongword_correct_en", "lang": "en", "text": "The floor in the hall is wet.", "split": "dev"}
+{"id": "wrongword_correct_en_144", "set": "wrongword_correct_en", "lang": "en", "text": "I would rather stay at home tonight.", "split": "test"}
+{"id": "wrongword_correct_en_145", "set": "wrongword_correct_en", "lang": "en", "text": "Did you bring your laptop?", "split": "dev"}
+{"id": "wrongword_correct_en_146", "set": "wrongword_correct_en", "lang": "en", "text": "She works from home on Fridays.", "split": "test"}
+{"id": "wrongword_correct_en_147", "set": "wrongword_correct_en", "lang": "en", "text": "Please fill in the form and send it back.", "split": "dev"}
+{"id": "wrongword_correct_en_148", "set": "wrongword_correct_en", "lang": "en", "text": "We had a great time at the wedding.", "split": "test"}
+{"id": "wrongword_correct_en_149", "set": "wrongword_correct_en", "lang": "en", "text": "I feel much better today.", "split": "dev"}
+{"id": "wrongword_correct_en_150", "set": "wrongword_correct_en", "lang": "en", "text": "The still life painting is worth a fortune.", "split": "test"}
+{"id": "wrongword_correct_en_151", "set": "wrongword_correct_en", "lang": "en", "text": "He is still waiting for an answer.", "split": "dev"}
+{"id": "wrongword_correct_en_152", "set": "wrongword_correct_en", "lang": "en", "text": "There are many dairy products in the fridge.", "split": "test"}
+{"id": "wrongword_correct_en_153", "set": "wrongword_correct_en", "lang": "en", "text": "She writes in her diary every evening.", "split": "dev"}
+{"id": "wrongword_correct_en_154", "set": "wrongword_correct_en", "lang": "en", "text": "The meeting was cancelled because the boss was sick.", "split": "test"}
+{"id": "wrongword_correct_en_155", "set": "wrongword_correct_en", "lang": "en", "text": "They live in a quiet street near the park.", "split": "dev"}
+{"id": "wrongword_correct_en_156", "set": "wrongword_correct_en", "lang": "en", "text": "The players trained hard, and their morale was high.", "split": "test"}
+{"id": "wrongword_correct_en_157", "set": "wrongword_correct_en", "lang": "en", "text": "The morale of the team is very low after the layoffs.", "split": "dev"}
+{"id": "wrongword_correct_en_158", "set": "wrongword_correct_en", "lang": "en", "text": "The moral of the story is to never give up.", "split": "test"}
+{"id": "wrongword_correct_en_159", "set": "wrongword_correct_en", "lang": "en", "text": "He has a good sense of humour.", "split": "dev"}
+{"id": "wrongword_correct_en_160", "set": "wrongword_correct_en", "lang": "en", "text": "I have lived here since 2010.", "split": "test"}
+{"id": "wrongword_correct_en_161", "set": "wrongword_correct_en", "lang": "en", "text": "The soup was so hot that I burned my tongue.", "split": "dev"}
+{"id": "wrongword_correct_en_162", "set": "wrongword_correct_en", "lang": "en", "text": "We need more statistics before we decide.", "split": "test"}
+{"id": "wrongword_correct_en_163", "set": "wrongword_correct_en", "lang": "en", "text": "The edition of the book from 1950 is rare.", "split": "dev"}
+{"id": "wrongword_correct_en_164", "set": "wrongword_correct_en", "lang": "en", "text": "I would like addition time to finish the test.", "split": "test"}
+{"id": "wrongword_correct_en_165", "set": "wrongword_correct_en", "lang": "en", "text": "His handwriting is so bad that it is illegible.", "split": "dev"}
+{"id": "wrongword_correct_en_166", "set": "wrongword_correct_en", "lang": "en", "text": "The event will take place in the main hall.", "split": "test"}
+{"id": "wrongword_correct_en_167", "set": "wrongword_correct_en", "lang": "en", "text": "Could you please send me the file?", "split": "dev"}
+{"id": "wrongword_correct_en_168", "set": "wrongword_correct_en", "lang": "en", "text": "He asked me to bear with him for a second.", "split": "test"}
+{"id": "wrongword_correct_en_169", "set": "wrongword_correct_en", "lang": "en", "text": "I look forward to hearing from you.", "split": "dev"}
+{"id": "wrongword_correct_en_170", "set": "wrongword_correct_en", "lang": "en", "text": "The storm is imminent, so we should leave now.", "split": "test"}
+{"id": "wrongword_correct_en_171", "set": "wrongword_correct_en", "lang": "en", "text": "I have gone to that restaurant before.", "split": "dev"}
+{"id": "wrongword_correct_en_172", "set": "wrongword_correct_en", "lang": "en", "text": "She has eaten all the cookies.", "split": "test"}
+{"id": "wrongword_correct_en_173", "set": "wrongword_correct_en", "lang": "en", "text": "He has already done his homework.", "split": "dev"}
+{"id": "wrongword_correct_en_174", "set": "wrongword_correct_en", "lang": "en", "text": "They have seen the film twice.", "split": "test"}
+{"id": "wrongword_correct_en_175", "set": "wrongword_correct_en", "lang": "en", "text": "I saw him at the station yesterday.", "split": "dev"}
+{"id": "wrongword_correct_en_176", "set": "wrongword_correct_en", "lang": "en", "text": "We did it last week without any help.", "split": "test"}
+{"id": "wrongword_correct_en_177", "set": "wrongword_correct_en", "lang": "en", "text": "She has written three books so far.", "split": "dev"}
+{"id": "wrongword_correct_en_178", "set": "wrongword_correct_en", "lang": "en", "text": "He had drunk too much coffee.", "split": "test"}
+{"id": "wrongword_correct_en_179", "set": "wrongword_correct_en", "lang": "en", "text": "I should have taken the earlier train.", "split": "dev"}
+{"id": "wrongword_correct_en_180", "set": "wrongword_correct_en", "lang": "en", "text": "He began to laugh when he saw the picture.", "split": "test"}
+{"id": "wrongword_correct_en_181", "set": "wrongword_correct_en", "lang": "en", "text": "The phone has rung five times today.", "split": "dev"}
+{"id": "wrongword_correct_en_182", "set": "wrongword_correct_en", "lang": "en", "text": "Somebody has stolen my wallet.", "split": "test"}
+{"id": "wrongword_correct_en_183", "set": "wrongword_correct_en", "lang": "en", "text": "I have never driven such a fast car.", "split": "dev"}
+{"id": "wrongword_correct_en_184", "set": "wrongword_correct_en", "lang": "en", "text": "You should have spoken to me first.", "split": "test"}
+{"id": "wrongword_correct_en_185", "set": "wrongword_correct_en", "lang": "en", "text": "The glass was already broken when I got here.", "split": "dev"}
+{"id": "wrongword_correct_en_186", "set": "wrongword_correct_en", "lang": "en", "text": "He has chosen the blue one.", "split": "test"}
+{"id": "wrongword_correct_en_187", "set": "wrongword_correct_en", "lang": "en", "text": "We have known each other for years.", "split": "dev"}
+{"id": "wrongword_correct_en_188", "set": "wrongword_correct_en", "lang": "en", "text": "I have forgotten my password again.", "split": "test"}
+{"id": "wrongword_correct_en_189", "set": "wrongword_correct_en", "lang": "en", "text": "She has given me her old phone.", "split": "dev"}
+{"id": "wrongword_correct_en_190", "set": "wrongword_correct_en", "lang": "en", "text": "Has he come home yet?", "split": "test"}
+{"id": "wrongword_correct_en_191", "set": "wrongword_correct_en", "lang": "en", "text": "Did you go to the party on Friday?", "split": "dev"}
+{"id": "wrongword_correct_en_192", "set": "wrongword_correct_en", "lang": "en", "text": "Did she tell you about the new job?", "split": "test"}
+{"id": "wrongword_correct_en_193", "set": "wrongword_correct_en", "lang": "en", "text": "He didn't come to work today.", "split": "dev"}
+{"id": "wrongword_correct_en_194", "set": "wrongword_correct_en", "lang": "en", "text": "I didn't know that you were here.", "split": "test"}
+{"id": "wrongword_correct_en_195", "set": "wrongword_correct_en", "lang": "en", "text": "We didn't have time to finish it.", "split": "dev"}
+{"id": "wrongword_correct_en_196", "set": "wrongword_correct_en", "lang": "en", "text": "She can sing really well.", "split": "test"}
+{"id": "wrongword_correct_en_197", "set": "wrongword_correct_en", "lang": "en", "text": "He must go to the doctor today.", "split": "dev"}
+{"id": "wrongword_correct_en_198", "set": "wrongword_correct_en", "lang": "en", "text": "You should ask your boss about that.", "split": "test"}
+{"id": "wrongword_correct_en_199", "set": "wrongword_correct_en", "lang": "en", "text": "I will call you when I get home.", "split": "dev"}
+{"id": "wrongword_correct_en_200", "set": "wrongword_correct_en", "lang": "en", "text": "They could find the house without a map.", "split": "test"}
+{"id": "wrongword_correct_en_201", "set": "wrongword_correct_en", "lang": "en", "text": "She doesn't like spicy food.", "split": "dev"}
+{"id": "wrongword_correct_en_202", "set": "wrongword_correct_en", "lang": "en", "text": "He has two brothers and a sister.", "split": "test"}
+{"id": "wrongword_correct_en_203", "set": "wrongword_correct_en", "lang": "en", "text": "My parents live in a small town.", "split": "dev"}
+{"id": "wrongword_correct_en_204", "set": "wrongword_correct_en", "lang": "en", "text": "The results were better than expected.", "split": "test"}
+{"id": "wrongword_correct_en_205", "set": "wrongword_correct_en", "lang": "en", "text": "Everyone is happy with the new office.", "split": "dev"}
+{"id": "wrongword_correct_en_206", "set": "wrongword_correct_en", "lang": "en", "text": "There are three problems with this plan.", "split": "test"}
+{"id": "wrongword_correct_en_207", "set": "wrongword_correct_en", "lang": "en", "text": "The list of names is on the table.", "split": "dev"}
+{"id": "wrongword_correct_en_208", "set": "wrongword_correct_en", "lang": "en", "text": "My brother works at the hospital.", "split": "test"}
+{"id": "wrongword_correct_en_209", "set": "wrongword_correct_en", "lang": "en", "text": "This phone costs more than my car.", "split": "dev"}
+{"id": "wrongword_correct_en_210", "set": "wrongword_correct_en", "lang": "en", "text": "One of my friends is coming tonight.", "split": "test"}
+{"id": "wrongword_correct_en_211", "set": "wrongword_correct_en", "lang": "en", "text": "I am going to the gym after work.", "split": "dev"}
+{"id": "wrongword_correct_en_212", "set": "wrongword_correct_en", "lang": "en", "text": "They are waiting for the bus.", "split": "test"}
+{"id": "wrongword_correct_en_213", "set": "wrongword_correct_en", "lang": "en", "text": "She is making dinner right now.", "split": "dev"}
+{"id": "wrongword_correct_en_214", "set": "wrongword_correct_en", "lang": "en", "text": "I was walking home when it started to rain.", "split": "test"}
+{"id": "wrongword_correct_en_215", "set": "wrongword_correct_en", "lang": "en", "text": "He has been working here since May.", "split": "dev"}
+{"id": "wrongword_correct_en_216", "set": "wrongword_correct_en", "lang": "en", "text": "We have finished the first part.", "split": "test"}
+{"id": "wrongword_correct_en_217", "set": "wrongword_correct_en", "lang": "en", "text": "The house was built in 1920.", "split": "dev"}
+{"id": "wrongword_correct_en_218", "set": "wrongword_correct_en", "lang": "en", "text": "The email was sent this morning.", "split": "test"}
+{"id": "wrongword_correct_en_219", "set": "wrongword_correct_en", "lang": "en", "text": "The meeting has been moved to Tuesday.", "split": "dev"}
+{"id": "wrongword_correct_en_220", "set": "wrongword_correct_en", "lang": "en", "text": "I want to go home now.", "split": "test"}
+{"id": "wrongword_correct_en_221", "set": "wrongword_correct_en", "lang": "en", "text": "He wants to buy a new computer.", "split": "dev"}
+{"id": "wrongword_correct_en_222", "set": "wrongword_correct_en", "lang": "en", "text": "We need to find a better solution.", "split": "test"}
+{"id": "wrongword_correct_en_223", "set": "wrongword_correct_en", "lang": "en", "text": "She likes to read before bed.", "split": "dev"}
+{"id": "wrongword_correct_en_224", "set": "wrongword_correct_en", "lang": "en", "text": "I enjoy cooking for my friends.", "split": "test"}
+{"id": "wrongword_correct_en_225", "set": "wrongword_correct_en", "lang": "en", "text": "He stopped smoking last year.", "split": "dev"}
+{"id": "wrongword_correct_en_226", "set": "wrongword_correct_en", "lang": "en", "text": "Thank you for helping me with the move.", "split": "test"}
+{"id": "wrongword_correct_en_227", "set": "wrongword_correct_en", "lang": "en", "text": "I am used to getting up early.", "split": "dev"}
+{"id": "wrongword_correct_en_228", "set": "wrongword_correct_en", "lang": "en", "text": "Before leaving, please turn off the lights.", "split": "test"}
+{"id": "wrongword_correct_en_229", "set": "wrongword_correct_en", "lang": "en", "text": "It depends on the weather.", "split": "dev"}
+{"id": "wrongword_correct_en_230", "set": "wrongword_correct_en", "lang": "en", "text": "She is very good at maths.", "split": "test"}
+{"id": "wrongword_correct_en_231", "set": "wrongword_correct_en", "lang": "en", "text": "I am interested in old cars.", "split": "dev"}
+{"id": "wrongword_correct_en_232", "set": "wrongword_correct_en", "lang": "en", "text": "We arrived at the airport at six.", "split": "test"}
+{"id": "wrongword_correct_en_233", "set": "wrongword_correct_en", "lang": "en", "text": "He is married to my cousin.", "split": "dev"}
+{"id": "wrongword_correct_en_234", "set": "wrongword_correct_en", "lang": "en", "text": "I have been here for three hours.", "split": "test"}
+{"id": "wrongword_correct_en_235", "set": "wrongword_correct_en", "lang": "en", "text": "We have known him since 2015.", "split": "dev"}
+{"id": "wrongword_correct_en_236", "set": "wrongword_correct_en", "lang": "en", "text": "See you on Monday.", "split": "test"}
+{"id": "wrongword_correct_en_237", "set": "wrongword_correct_en", "lang": "en", "text": "My birthday is in June.", "split": "dev"}
+{"id": "wrongword_correct_en_238", "set": "wrongword_correct_en", "lang": "en", "text": "The meeting starts at nine o'clock.", "split": "test"}
+{"id": "wrongword_correct_en_239", "set": "wrongword_correct_en", "lang": "en", "text": "I listened to the radio all morning.", "split": "dev"}
+{"id": "wrongword_correct_en_240", "set": "wrongword_correct_en", "lang": "en", "text": "She is afraid of spiders.", "split": "test"}
+{"id": "wrongword_correct_en_241", "set": "wrongword_correct_en", "lang": "en", "text": "They are waiting for the bus at the corner.", "split": "dev"}
+{"id": "wrongword_correct_en_242", "set": "wrongword_correct_en", "lang": "en", "text": "I agree with you about that.", "split": "test"}
+{"id": "wrongword_correct_en_243", "set": "wrongword_correct_en", "lang": "en", "text": "He apologised for being late.", "split": "dev"}
+{"id": "wrongword_correct_en_244", "set": "wrongword_correct_en", "lang": "en", "text": "We talked about the holiday all evening.", "split": "test"}
+{"id": "wrongword_correct_en_245", "set": "wrongword_correct_en", "lang": "en", "text": "I am looking forward to the weekend.", "split": "dev"}
+{"id": "wrongword_correct_en_246", "set": "wrongword_correct_en", "lang": "en", "text": "Congratulations on your new job!", "split": "test"}
+{"id": "wrongword_correct_en_247", "set": "wrongword_correct_en", "lang": "en", "text": "What do you think of the new design?", "split": "dev"}
+{"id": "wrongword_correct_en_248", "set": "wrongword_correct_en", "lang": "en", "text": "I live in a small village near the coast.", "split": "test"}
+{"id": "wrongword_correct_en_249", "set": "wrongword_correct_en", "lang": "en", "text": "Thank you for your help yesterday.", "split": "dev"}
+{"id": "wrongword_correct_en_250", "set": "wrongword_correct_en", "lang": "en", "text": "He is responsible for the whole project.", "split": "test"}
+{"id": "wrongword_correct_en_251", "set": "wrongword_correct_en", "lang": "en", "text": "Can you lend me ten euros until Friday?", "split": "dev"}
+{"id": "wrongword_correct_en_252", "set": "wrongword_correct_en", "lang": "en", "text": "May I borrow your pen for a second?", "split": "test"}
+{"id": "wrongword_correct_en_253", "set": "wrongword_correct_en", "lang": "en", "text": "She taught me how to swim.", "split": "dev"}
+{"id": "wrongword_correct_en_254", "set": "wrongword_correct_en", "lang": "en", "text": "He told me that he was tired.", "split": "test"}
+{"id": "wrongword_correct_en_255", "set": "wrongword_correct_en", "lang": "en", "text": "She said that she would be late.", "split": "dev"}
+{"id": "wrongword_correct_en_256", "set": "wrongword_correct_en", "lang": "en", "text": "We made a big mistake with the order.", "split": "test"}
+{"id": "wrongword_correct_en_257", "set": "wrongword_correct_en", "lang": "en", "text": "I need to do my homework before dinner.", "split": "dev"}
+{"id": "wrongword_correct_en_258", "set": "wrongword_correct_en", "lang": "en", "text": "How much money do you have with you?", "split": "test"}
+{"id": "wrongword_correct_en_259", "set": "wrongword_correct_en", "lang": "en", "text": "How many people are coming to the party?", "split": "dev"}
+{"id": "wrongword_correct_en_260", "set": "wrongword_correct_en", "lang": "en", "text": "There are fewer cars on the road today.", "split": "test"}
+{"id": "wrongword_correct_en_261", "set": "wrongword_correct_en", "lang": "en", "text": "She speaks English very well.", "split": "dev"}
+{"id": "wrongword_correct_en_262", "set": "wrongword_correct_en", "lang": "en", "text": "He is a good friend of mine.", "split": "test"}
+{"id": "wrongword_correct_en_263", "set": "wrongword_correct_en", "lang": "en", "text": "I am really excited about the trip.", "split": "dev"}
+{"id": "wrongword_correct_en_264", "set": "wrongword_correct_en", "lang": "en", "text": "The film was very boring, so we left early.", "split": "test"}
+{"id": "wrongword_correct_en_265", "set": "wrongword_correct_en", "lang": "en", "text": "I was surprised by the news.", "split": "dev"}
+{"id": "wrongword_correct_en_266", "set": "wrongword_correct_en", "lang": "en", "text": "This book is very interesting.", "split": "test"}
+{"id": "wrongword_correct_en_267", "set": "wrongword_correct_en", "lang": "en", "text": "These shoes are too small for me.", "split": "dev"}
+{"id": "wrongword_correct_en_268", "set": "wrongword_correct_en", "lang": "en", "text": "This phone is brand new.", "split": "test"}
+{"id": "wrongword_correct_en_269", "set": "wrongword_correct_en", "lang": "en", "text": "I like those pictures on the wall.", "split": "dev"}
+{"id": "wrongword_correct_en_270", "set": "wrongword_correct_en", "lang": "en", "text": "My brother and he are still friends.", "split": "test"}
+{"id": "wrongword_correct_en_271", "set": "wrongword_correct_en", "lang": "en", "text": "Give the keys to her when you see her.", "split": "dev"}
+{"id": "wrongword_correct_en_272", "set": "wrongword_correct_en", "lang": "en", "text": "He is the best player on the team.", "split": "test"}
+{"id": "wrongword_correct_en_273", "set": "wrongword_correct_en", "lang": "en", "text": "Can you help us with the boxes?", "split": "dev"}
+{"id": "wrongword_correct_en_274", "set": "wrongword_correct_en", "lang": "en", "text": "I saw them at the supermarket.", "split": "test"}
+{"id": "wrongword_correct_en_275", "set": "wrongword_correct_en", "lang": "en", "text": "Do you know their phone number?", "split": "dev"}
+{"id": "wrongword_correct_en_276", "set": "wrongword_correct_en", "lang": "en", "text": "She is taller than her brother.", "split": "test"}
+{"id": "wrongword_correct_en_277", "set": "wrongword_correct_en", "lang": "en", "text": "He runs faster than anyone I know.", "split": "dev"}
+{"id": "wrongword_correct_en_278", "set": "wrongword_correct_en", "lang": "en", "text": "This is the best pizza I have ever had.", "split": "test"}
+{"id": "wrongword_correct_en_279", "set": "wrongword_correct_en", "lang": "en", "text": "It is much better than the old one.", "split": "dev"}
+{"id": "wrongword_correct_en_280", "set": "wrongword_correct_en", "lang": "en", "text": "I have no idea what you mean.", "split": "test"}
+{"id": "wrongword_correct_en_281", "set": "wrongword_correct_en", "lang": "en", "text": "There isn't any milk left in the fridge.", "split": "dev"}
+{"id": "wrongword_correct_en_282", "set": "wrongword_correct_en", "lang": "en", "text": "I don't want anything from the shop.", "split": "test"}
+{"id": "wrongword_correct_en_283", "set": "wrongword_correct_en", "lang": "en", "text": "He works hard every day to feed his family.", "split": "dev"}
+{"id": "wrongword_correct_en_284", "set": "wrongword_correct_en", "lang": "en", "text": "I haven't seen her lately.", "split": "test"}
+{"id": "wrongword_correct_en_285", "set": "wrongword_correct_en", "lang": "en", "text": "They won the match last night.", "split": "dev"}
+{"id": "wrongword_correct_en_286", "set": "wrongword_correct_en", "lang": "en", "text": "We beat them by three goals.", "split": "test"}
+{"id": "wrongword_correct_en_287", "set": "wrongword_correct_en", "lang": "en", "text": "Can I ask you a question?", "split": "dev"}
+{"id": "wrongword_correct_en_288", "set": "wrongword_correct_en", "lang": "en", "text": "Please remind me to call the bank.", "split": "test"}

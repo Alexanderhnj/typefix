@@ -44,7 +44,7 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack {
-            AuroraBackground()
+            BrandBackground()
             VStack(spacing: 0) {
                 Spacer(minLength: 36)
                 Group {
@@ -95,7 +95,7 @@ struct OnboardingView: View {
                 Circle().fill(.white.opacity(0.001)).frame(width: 96, height: 96).glassSurface(cornerRadius: 48)
                 Image(systemName: model.trusted ? "checkmark" : "hand.raised.fill")
                     .font(.system(size: 38, weight: .semibold))
-                    .foregroundStyle(model.trusted ? .green : .orange)
+                    .foregroundStyle(model.trusted ? Color.green : Brand.coral)
                     .contentTransition(.symbolEffect(.replace))
             }
             VStack(spacing: 8) {
@@ -165,7 +165,7 @@ struct TryItStep: View {
                 .glassSurface(cornerRadius: 18)
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
-                    Image(systemName: "sparkles").foregroundStyle(.purple)
+                    Image(systemName: "text.badge.checkmark").foregroundStyle(Brand.coral)
                     Text("Optional: smarter suggestions").font(.system(size: 12, weight: .semibold))
                 }
                 ModelStatusRow(compact: true)
@@ -222,7 +222,7 @@ struct StepDots: View {
     }
 }
 
-/// "teh" with a red wave, which then morphs into "the" and the wave wipes away. Loops.
+/// "teh" with a red wave, which then turns into "the" with the blue line of a fixed word. Loops.
 struct TypoDemo: View {
     @State private var fixed = false
     @State private var wave: CGFloat = 0
@@ -233,13 +233,18 @@ struct TypoDemo: View {
             Text("I'll send")
             Text(fixed ? "the" : "teh")
                 .contentTransition(.interpolate)
-                .foregroundStyle(fixed ? Color.green : Color.primary)
                 .overlay(alignment: .bottom) {
                     WaveLine(progress: wave)
-                        .stroke(Color.red, style: StrokeStyle(lineWidth: 1.8, lineCap: .round))
+                        .stroke(Mark.typo, style: StrokeStyle(lineWidth: 1.8, lineCap: .round))
                         .frame(height: 3)
                         .offset(y: 3)
                         .opacity(fixed ? 0 : 1)
+                }
+                .overlay(alignment: .bottom) {
+                    Capsule().fill(Mark.fixed)
+                        .frame(height: 2)
+                        .offset(y: 3)
+                        .opacity(fixed ? 1 : 0)
                 }
             Text("report today.")
         }
@@ -257,44 +262,6 @@ struct TypoDemo: View {
         withAnimation(.easeOut(duration: 0.45).delay(0.35)) { wave = 1 }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
             withAnimation(.spring(response: 0.42, dampingFraction: 0.72)) { fixed = true }
-        }
-    }
-}
-
-/// Slowly drifting soft colour field behind the glass.
-struct AuroraBackground: View {
-    @Environment(\.colorScheme) private var scheme
-
-    private var palette: [Color] {
-        scheme == .dark ? [
-            Color(red: 0.16, green: 0.18, blue: 0.52), Color(red: 0.30, green: 0.16, blue: 0.55), Color(red: 0.45, green: 0.16, blue: 0.42),
-            Color(red: 0.10, green: 0.26, blue: 0.55), Color(red: 0.26, green: 0.22, blue: 0.62), Color(red: 0.50, green: 0.22, blue: 0.40),
-            Color(red: 0.08, green: 0.34, blue: 0.50), Color(red: 0.22, green: 0.18, blue: 0.52), Color(red: 0.42, green: 0.18, blue: 0.48),
-        ] : [
-            Color(red: 0.42, green: 0.48, blue: 1.0), Color(red: 0.62, green: 0.42, blue: 0.98), Color(red: 0.98, green: 0.55, blue: 0.62),
-            Color(red: 0.36, green: 0.66, blue: 1.0), Color(red: 0.78, green: 0.70, blue: 1.0), Color(red: 1.0, green: 0.74, blue: 0.62),
-            Color(red: 0.55, green: 0.85, blue: 0.95), Color(red: 0.72, green: 0.62, blue: 1.0), Color(red: 0.95, green: 0.62, blue: 0.85),
-        ]
-    }
-
-    var body: some View {
-        if #available(macOS 15.0, *) {
-            TimelineView(.animation(minimumInterval: 1 / 24)) { context in
-                let s = Float(context.date.timeIntervalSinceReferenceDate)
-                MeshGradient(width: 3, height: 3, points: [
-                    [0, 0], [0.5, 0], [1, 0],
-                    [0, 0.5], [0.5 + 0.08 * sin(s * 0.4), 0.5 + 0.08 * cos(s * 0.33)], [1, 0.5],
-                    [0, 1], [0.5, 1], [1, 1],
-                ], colors: palette)
-                .opacity(scheme == .dark ? 0.9 : 0.55)
-            }
-            .background(Color(nsColor: .windowBackgroundColor))
-            .ignoresSafeArea()
-        } else {
-            LinearGradient(colors: [.indigo.opacity(0.4), .purple.opacity(0.3), .pink.opacity(0.25)],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
-                .background(Color(nsColor: .windowBackgroundColor))
-                .ignoresSafeArea()
         }
     }
 }

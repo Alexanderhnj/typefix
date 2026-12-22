@@ -107,8 +107,7 @@ private struct TabButton: View {
             .background {
                 if selected {
                     Capsule()
-                        .fill(Color.accentColor.gradient)
-                        .shadow(color: Color.accentColor.opacity(0.35), radius: 6, y: 2)
+                        .fill(Color.accentColor)  // flat, so the white text stays readable
                         .matchedGeometryEffect(id: "selected", in: namespace)
                 } else if hover {
                     Capsule().fill(Color.primary.opacity(0.07))
@@ -173,6 +172,16 @@ struct GeneralSettings: View {
                     }
                 }
                 .disabled(!model.enabled)
+                Toggle(isOn: $model.wordHold) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Other words on press and hold")
+                        Text("Press a word in a text field and hold for half a second. The words that mean the same open under it, the ones that fit your sentence first.")
+                            .font(.system(size: 11))
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .disabled(!model.enabled || !model.wordHelp)
                 Toggle(isOn: $model.wordPill) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Other words on double-click")
@@ -205,10 +214,10 @@ struct GeneralSettings: View {
                 Toggle("Capital letters", isOn: $model.capitals)
                 Toggle("Grammar", isOn: $model.grammar)
                 HStack(spacing: 18) {
-                    UnderlineSample(color: .red, label: "Spelling", dotted: false)
-                    UnderlineSample(color: .yellow, label: "Grammar", dotted: false)
-                    UnderlineSample(color: .orange, label: "Did you mean", dotted: true)
-                    UnderlineSample(color: .accentColor, label: "Fixed", dotted: false, straight: true)
+                    UnderlineSample(color: Mark.typo, label: "Spelling", dotted: false)
+                    UnderlineSample(color: Mark.grammar, label: "Grammar", dotted: false)
+                    UnderlineSample(color: Mark.wrongWord, label: "Did you mean", dotted: true)
+                    UnderlineSample(color: Mark.fixed, label: "Fixed", dotted: false, straight: true)
                 }
                 .padding(.vertical, 4)
             } footer: {
@@ -274,8 +283,8 @@ struct ModelSettings: View {
                 HStack(alignment: .top, spacing: 14) {
                     ZStack {
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(LinearGradient(colors: [.indigo, .purple], startPoint: .topLeading, endPoint: .bottomTrailing))
-                        Image(systemName: "sparkles").font(.system(size: 20, weight: .semibold)).foregroundStyle(.white)
+                            .fill(LinearGradient(colors: [Brand.top, Brand.bottom], startPoint: .top, endPoint: .bottom))
+                        Image(systemName: "text.badge.checkmark").font(.system(size: 20, weight: .semibold)).foregroundStyle(.white)
                     }
                     .frame(width: 44, height: 44)
                     VStack(alignment: .leading, spacing: 4) {
@@ -360,7 +369,7 @@ struct ModelStatusRow: View {
         switch models.state {
         case .installed: return .green
         case .failed: return .orange
-        default: return .accentColor
+        default: return Brand.coral
         }
     }
 
@@ -403,7 +412,7 @@ struct UnderlineSample: View {
                         .overlay(Line().stroke(color, style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [0.01, 4])))
                 } else if straight {
                     Rectangle().fill(.clear).frame(height: 3)
-                        .overlay(Line().stroke(color.opacity(0.8), style: StrokeStyle(lineWidth: 1.6, lineCap: .round)))
+                        .overlay(Line().stroke(color.opacity(0.9), style: StrokeStyle(lineWidth: 1.6, lineCap: .round)))
                 } else {
                     WaveLine().stroke(color, style: StrokeStyle(lineWidth: 1.6, lineCap: .round)).frame(height: 3)
                 }
@@ -465,7 +474,7 @@ struct DictionarySettings: View {
             Toggle(isOn: $model.learnWords) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Learn words I keep using")
-                    Text("A word you leave as typed in \(WordLearner.timesNeeded) different messages is added here, marked \u{201C}learned\u{201D}. Words that look like typos are not. Remove a word to unlearn it.")
+                    Text("A word you leave as typed in \(WordLearner.timesNeeded) different messages is added here, marked \u{201C}learned\u{201D}, and so is a word you change back after a fix. Words that look like typos are not. Remove a word to unlearn it.")
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -473,7 +482,7 @@ struct DictionarySettings: View {
             }
             if !dictionary.neverAuto.isEmpty {
                 HStack {
-                    Text("\(dictionary.neverAuto.count) \(dictionary.neverAuto.count == 1 ? "word" : "words") you told Typefix to leave \(dictionary.neverAuto.count == 1 ? "is" : "are") only underlined, never fixed automatically.")
+                    Text("\(dictionary.neverAuto.count) \(dictionary.neverAuto.count == 1 ? "fix" : "fixes") you changed back \(dictionary.neverAuto.count == 1 ? "is" : "are") only suggested now, never made automatically.")
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                         .help(dictionary.neverAuto.sorted().joined(separator: ", "))
@@ -625,7 +634,7 @@ private struct SearchField: View {
         .padding(.vertical, 4)
         .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color.primary.opacity(0.06)))
         .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous)
-            .strokeBorder(focused ? Color.accentColor.opacity(0.6) : Color.primary.opacity(0.1), lineWidth: 1))
+            .strokeBorder(focused ? Color.primary.opacity(0.45) : Color.primary.opacity(0.1), lineWidth: 1))
         .animation(.easeOut(duration: 0.12), value: focused)
     }
 }

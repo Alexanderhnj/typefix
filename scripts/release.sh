@@ -99,6 +99,10 @@ ditto -c -k --sequesterRsrc --keepParent "$APP" "$DIST/Typefix.zip"
 mkdir -p "$WORK/dmg"
 cp -R "$APP" "$WORK/dmg/"
 ln -s /Applications "$WORK/dmg/Applications"
+# The window people see: background, size and icon places (scripts/dmg/layout.py makes the DS_Store)
+mkdir "$WORK/dmg/.background"
+cp "$ROOT/scripts/dmg/background.tiff" "$WORK/dmg/.background/background.tiff"
+cp "$ROOT/scripts/dmg/DS_Store" "$WORK/dmg/.DS_Store"
 hdiutil create -volname Typefix -srcfolder "$WORK/dmg" -ov -format UDZO "$DIST/Typefix.dmg" >/dev/null
 codesign --sign "$IDENTITY" --timestamp "$DIST/Typefix.dmg"
 notarize "$DIST/Typefix.dmg"

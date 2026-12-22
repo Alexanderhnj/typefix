@@ -8,8 +8,11 @@
 
 /* Begin PBXBuildFile section */
 		0AAC174E9A5509738789653A /* Occlusion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E80FE2CE5152BDC8493E5D2 /* Occlusion.swift */; };
+		13254A96BDB1F570C6AF1262 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8EFC13A5AD96D1A6102602F /* Updater.swift */; };
 		21893D7C23D883DF69CF649D /* Gallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2920887795908B4B50A3B11 /* Gallery.swift */; };
 		21BBDE570E6030EFA65659BA /* Glass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 405146DC44AFCE574939CB95 /* Glass.swift */; };
+		24537A1075B062469C931002 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = DD61847695F031818BEBCAB8 /* Sparkle */; };
+		277220AFC9D1B918EBF78ACD /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CE1C4E809D9EDD6A71B1248 /* Brand.swift */; };
 		393740578D078EE03031417C /* TypefixApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA427AC7EB4C474744FA0990 /* TypefixApp.swift */; };
 		3F1E0EA7370A8B2B568ACB22 /* Coordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DCFE96CAE44854C5713251B /* Coordinator.swift */; };
 		6C52FD8E1E261651E18D2719 /* HotKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B1EC0E43C6E356BCEDE341D /* HotKeys.swift */; };
@@ -21,11 +24,9 @@
 		9B6BB9EF1EEB4F5CECB55467 /* TextMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A851B236C34B15ADB84B01 /* TextMonitor.swift */; };
 		A1F477D76A0EF0AEFFD8FE14 /* Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = F81AB2321F674C6A5943490A /* Onboarding.swift */; };
 		D130DEA5B26604C0FECCFBCA /* OverlayController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F64AE4774A261AEE42F4C905 /* OverlayController.swift */; };
+		D5F0EC51B082029911996041 /* WordCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B4C873C6A1AF738F5278EC8 /* WordCard.swift */; };
 		DAABCBE63736DCDD0E6022C3 /* SuggestionPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29CD41417CF53AE858A74B3D /* SuggestionPanel.swift */; };
-		7C1D2E3F4A5B6C7D8E9F0A1B /* WordCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D2E3F4A5B6C7D8E9F0A1B2C /* WordCard.swift */; };
 		E574960EC6545F50D3392205 /* ModelStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40F4C9C931088AFA1561F1D5 /* ModelStore.swift */; };
-		3A7B9C1D2E4F5061728394A5 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B8CAD2E3F5061728394A5B6 /* Updater.swift */; };
-		5C9DBE3F40617283940A1B2C /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 7EBFD05162839405B6C7D8E9 /* Sparkle */; };
 		E98F7AEA5CB0F6465E597936 /* TypefixEngine in Frameworks */ = {isa = PBXBuildFile; productRef = E7C072B44BB8CD246B42C2A5 /* TypefixEngine */; };
 		F77CF98932B548707C824BAB /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC2FB65D27CA2F50C03C404F /* MenuView.swift */; };
 		FCF7E442ADD622CA13F44F63 /* KeyHold.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E90A5383907C69C177C1E03 /* KeyHold.swift */; };
@@ -35,11 +36,11 @@
 /* Begin PBXFileReference section */
 		0AC1000A753D039C0E74FF4C /* TextEstimate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextEstimate.swift; sourceTree = "<group>"; };
 		0DCFE96CAE44854C5713251B /* Coordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coordinator.swift; sourceTree = "<group>"; };
+		1B4C873C6A1AF738F5278EC8 /* WordCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordCard.swift; sourceTree = "<group>"; };
 		1F5E394714BCBF9FF151355A /* Typefix.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Typefix.entitlements; sourceTree = "<group>"; };
 		29CD41417CF53AE858A74B3D /* SuggestionPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggestionPanel.swift; sourceTree = "<group>"; };
-		4B8CAD2E3F5061728394A5B6 /* Updater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updater.swift; sourceTree = "<group>"; };
-		8D2E3F4A5B6C7D8E9F0A1B2C /* WordCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordCard.swift; sourceTree = "<group>"; };
 		2C023D160CBCF6372ADE3F67 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		2CE1C4E809D9EDD6A71B1248 /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
 		405146DC44AFCE574939CB95 /* Glass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glass.swift; sourceTree = "<group>"; };
 		40F4C9C931088AFA1561F1D5 /* ModelStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelStore.swift; sourceTree = "<group>"; };
 		4E90A5383907C69C177C1E03 /* KeyHold.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyHold.swift; sourceTree = "<group>"; };
@@ -57,6 +58,7 @@
 		DFD60F7FA716D7EC3CC7CDE5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		F64AE4774A261AEE42F4C905 /* OverlayController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayController.swift; sourceTree = "<group>"; };
 		F81AB2321F674C6A5943490A /* Onboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding.swift; sourceTree = "<group>"; };
+		F8EFC13A5AD96D1A6102602F /* Updater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updater.swift; sourceTree = "<group>"; };
 		FD516939F96FCF91EDA520CB /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -66,7 +68,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E98F7AEA5CB0F6465E597936 /* TypefixEngine in Frameworks */,
-				5C9DBE3F40617283940A1B2C /* Sparkle in Frameworks */,
+				24537A1075B062469C931002 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -106,7 +108,7 @@
 				9E80FE2CE5152BDC8493E5D2 /* Occlusion.swift */,
 				F64AE4774A261AEE42F4C905 /* OverlayController.swift */,
 				29CD41417CF53AE858A74B3D /* SuggestionPanel.swift */,
-				8D2E3F4A5B6C7D8E9F0A1B2C /* WordCard.swift */,
+				1B4C873C6A1AF738F5278EC8 /* WordCard.swift */,
 			);
 			path = Overlay;
 			sourceTree = "<group>";
@@ -144,7 +146,7 @@
 				D2920887795908B4B50A3B11 /* Gallery.swift */,
 				40F4C9C931088AFA1561F1D5 /* ModelStore.swift */,
 				BA427AC7EB4C474744FA0990 /* TypefixApp.swift */,
-				4B8CAD2E3F5061728394A5B6 /* Updater.swift */,
+				F8EFC13A5AD96D1A6102602F /* Updater.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -152,6 +154,7 @@
 		E75B3BE4DF35C206061823EC /* UI */ = {
 			isa = PBXGroup;
 			children = (
+				2CE1C4E809D9EDD6A71B1248 /* Brand.swift */,
 				405146DC44AFCE574939CB95 /* Glass.swift */,
 				BC2FB65D27CA2F50C03C404F /* MenuView.swift */,
 				F81AB2321F674C6A5943490A /* Onboarding.swift */,
@@ -178,7 +181,7 @@
 			name = Typefix;
 			packageProductDependencies = (
 				E7C072B44BB8CD246B42C2A5 /* TypefixEngine */,
-				7EBFD05162839405B6C7D8E9 /* Sparkle */,
+				DD61847695F031818BEBCAB8 /* Sparkle */,
 			);
 			productName = Typefix;
 			productReference = 6A241C66F7B08A6591080F7B /* Typefix.app */;
@@ -209,8 +212,8 @@
 			mainGroup = 5E9204CD59CE549510786376;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				8ADFBC99B911BAA3D8BF3CED /* XCRemoteSwiftPackageReference "Sparkle" */,
 				2A626C8F7285F7DEA9998D12 /* XCLocalSwiftPackageReference "Packages/TypefixEngine" */,
-				6DAECF4051728394A5B6C7D8 /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = CD75D9C96DCF1EEE1741ACD5 /* Products */;
@@ -240,6 +243,7 @@
 			files = (
 				FFB493DCADF47CAD1BC68EF9 /* AX.swift in Sources */,
 				88B2A5FAB1BA97425D8ADBE4 /* AppModel.swift in Sources */,
+				277220AFC9D1B918EBF78ACD /* Brand.swift in Sources */,
 				3F1E0EA7370A8B2B568ACB22 /* Coordinator.swift in Sources */,
 				21893D7C23D883DF69CF649D /* Gallery.swift in Sources */,
 				21BBDE570E6030EFA65659BA /* Glass.swift in Sources */,
@@ -252,12 +256,12 @@
 				D130DEA5B26604C0FECCFBCA /* OverlayController.swift in Sources */,
 				7C63A8DBA0721BA180DE0D5D /* SettingsView.swift in Sources */,
 				DAABCBE63736DCDD0E6022C3 /* SuggestionPanel.swift in Sources */,
-				7C1D2E3F4A5B6C7D8E9F0A1B /* WordCard.swift in Sources */,
-				3A7B9C1D2E4F5061728394A5 /* Updater.swift in Sources */,
 				94AB19254609B5C49802D4C6 /* TextEstimate.swift in Sources */,
 				9B6BB9EF1EEB4F5CECB55467 /* TextMonitor.swift in Sources */,
 				806EC4007A9C129C48674EC3 /* TextReplacer.swift in Sources */,
 				393740578D078EE03031417C /* TypefixApp.swift in Sources */,
+				13254A96BDB1F570C6AF1262 /* Updater.swift in Sources */,
+				D5F0EC51B082029911996041 /* WordCard.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -273,6 +277,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 2M22F8FTD7;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -282,7 +287,6 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				CURRENT_PROJECT_VERSION = 1;
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dk.typefix.app;
 				PRODUCT_NAME = Typefix;
@@ -419,6 +423,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 2M22F8FTD7;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -428,7 +433,6 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				CURRENT_PROJECT_VERSION = 1;
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dk.typefix.app;
 				PRODUCT_NAME = Typefix;
@@ -468,7 +472,7 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		6DAECF4051728394A5B6C7D8 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+		8ADFBC99B911BAA3D8BF3CED /* XCRemoteSwiftPackageReference "Sparkle" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/sparkle-project/Sparkle";
 			requirement = {
@@ -479,9 +483,9 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		7EBFD05162839405B6C7D8E9 /* Sparkle */ = {
+		DD61847695F031818BEBCAB8 /* Sparkle */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 6DAECF4051728394A5B6C7D8 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			package = 8ADFBC99B911BAA3D8BF3CED /* XCRemoteSwiftPackageReference "Sparkle" */;
 			productName = Sparkle;
 		};
 		E7C072B44BB8CD246B42C2A5 /* TypefixEngine */ = {

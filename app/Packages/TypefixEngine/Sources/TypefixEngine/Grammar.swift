@@ -9,6 +9,7 @@ public struct GrammarIssue: Sendable, Equatable {
         case apostrophe  // "dont" -> "don't", "im" -> "I'm"
         case agreement   // "I has" -> "I have", "she don't" -> "she doesn't", "there is many" -> "are"
         case spacing     // "test,without" -> "test, without"
+        case mixup       // "its a" -> "it's", "your welcome" -> "you're", "should of" -> "have", "better then me" -> "than"
         case punctuation // "word ," -> "word,", "the  cat" -> "the cat", "yes,, but" -> "yes, but"
     }
     public let range: NSRange  // UTF-16, in the checked text; a repeated word covers both words
@@ -124,6 +125,108 @@ extension SpellEngine {
         "where", "think", "know", "guess", "hope", "believe", "said", "says", "sure", "bet", "thought",
         "knew", "hoped", "suppose", "probably", "really", "actually", "honestly", "basically",
     ]
+    /// After "its" these are never what something owns: "its a nice day", "its not here", "its been a while".
+    static let afterItIs: Set<String> = [
+        "a", "an", "the", "not", "been", "going", "gonna", "just", "really", "always", "never", "probably", "actually",
+        "called", "because", "about", "like", "all", "so", "too", "here", "there", "my", "your", "his", "her", "our", "their",
+        "me", "you", "him", "us", "them", "that", "this", "what", "why", "how", "where", "when", "still", "already", "also",
+    ]
+    /// These can come before something it owns ("its hard shell"), so what follows has to rule that out: "its hard to".
+    static let afterItIsAlone: Set<String> = [
+        "okay", "ok", "fine", "raining", "snowing", "nice", "great", "hard", "easy", "possible", "impossible", "important",
+        "obvious", "clear", "true", "amazing", "awesome", "crazy", "working", "getting", "coming", "done", "ready", "over",
+    ]
+    static let endsThePhrase: Set<String> = [
+        "to", "that", "when", "if", "but", "and", "because", "for", "now", "today", "again", "how", "what", "right", "with",
+        "isn't", "really", "too", "yet", "so", "from", "at", "in", "on",
+    ]
+    /// The ones that leave no doubt, so the fix is made unasked. The rest are suggested ("its hard shell").
+    static let afterItIsAuto: Set<String> = ["a", "an", "the", "not", "been", "going", "gonna", "because", "my", "your"]
+    /// After "your": "your not", "your going to". "your a" is a slip too, unless the letter is meant ("your A levels").
+    static let afterYouAre: Set<String> = ["not", "a", "an", "the", "going", "gonna", "so", "too", "always", "never", "probably", "really", "doing", "getting", "being", "supposed", "allowed", "sure", "kidding", "joking"]
+    static let afterYouAreAuto: Set<String> = ["not", "an", "the", "gonna", "supposed", "allowed", "kidding"]
+    static let beforeHave: Set<String> = [
+        "should", "could", "would", "must", "might", "shouldn't", "couldn't", "wouldn't", "mustn't", "shouldnt", "couldnt", "wouldnt",
+    ]
+    static let comparatives: Set<String> = [
+        "better", "worse", "more", "less", "fewer", "rather", "bigger", "smaller", "larger", "greater", "higher", "lower",
+        "faster", "slower", "quicker", "easier", "harder", "older", "younger", "newer", "longer", "shorter", "taller",
+        "stronger", "weaker", "cheaper", "nicer", "earlier", "later", "sooner", "closer", "further", "smarter", "happier",
+        "louder", "warmer", "colder", "hotter", "richer", "simpler", "safer", "cleaner", "heavier", "lighter", "wider",
+    ]
+    /// What follows "than" far more often than it opens a new clause after "then".
+    static let afterThan: Set<String> = [
+        "i", "me", "you", "he", "him", "she", "her", "we", "us", "they", "them", "it", "the", "a", "an", "my", "your", "his", "our",
+        "their", "this", "that", "these", "those", "expected", "ever", "before", "any", "anyone", "anything", "usual", "last",
+        "what", "most", "one", "two", "three", "ten", "just", "normal", "average", "others", "other", "nothing",
+    ]
+
+    /// Two words that only go together when one of them was mixed up, whatever the rest of the sentence says. The
+    /// model finds most of these too, but the rules are there at once and without it.
+    func mixedUpPair(_ lw: String, _ next: String, after: String?, before: String?, sentence: String) -> (onNext: Bool, fix: String, sure: Bool)? {
+        switch lw {
+        case "its":
+            // "its so-called", "its very own": something it owns after all
+            let alone = Self.afterItIsAlone.contains(next) && after.map { Self.endsThePhrase.contains($0) } != false
+            guard Self.afterItIs.contains(next) || alone, after != "own",
+                  !(["all", "so", "like", "still"].contains(next) && after == nil) else { return nil }
+            return (false, "it's", Self.afterItIsAuto.contains(next))
+        case "your":
+            if next == "welcome", after == nil || ["to", "and", "but", "in", "here", "anytime", "any", "mate", "buddy"].contains(after!) {
+                return (false, "you're", true)
+            }
+            guard Self.afterYouAre.contains(next), after != "own", !(next == "a" && after == nil) else { return nil }
+            return (false, "you're", Self.afterYouAreAuto.contains(next))
+        case _ where next == "of" && Self.beforeHave.contains(lw):
+            return after == "course" ? nil : (true, "have", after != nil)
+        case _ where next == "then" && Self.comparatives.contains(lw):
+            // "if you feel better then you should go" is right
+            guard let after, Self.afterThan.contains(after), before != "even" || lw != "more",
+                  !sentence.split(whereSeparator: { !$0.isLetter && $0 != "'" }).contains(where: { ["if", "when", "once", "until"].contains($0.lowercased()) })
+            else { return nil }
+            return (true, "than", false)
+        case "borrow" where Self.people.contains(next) && (after == nil || ["a", "an", "the", "some", "your", "my", "his", "one", "that", "this", "money"].contains(after!)):
+            return (false, "lend", false)
+        case "this" where after.map({ ["are", "were", "have", "aren't", "weren't", "don't"].contains($0) }) == true && isPlural(next):
+            return (false, "these", false)
+        case "these" where after.map({ ["is", "was", "has", "isn't", "wasn't", "doesn't"].contains($0) }) == true
+            && !next.hasSuffix("s") && validEN(next) && validEN(next + "s"):
+            return (false, "this", false)
+        case "everyone", "everybody", "someone", "somebody", "nobody", "anybody", "anyone":
+            // "Neither Tom nor anyone are" and "Tom and everyone are" have more than one subject
+            guard ["are", "were"].contains(next), before != "and", before != "nor", before != "or" else { return nil }
+            return (true, next == "are" ? "is" : "was", false)
+        case "to" where before == "forward":
+            return Self.lookedForwardTo[next].map { (true, $0, false) }
+        case "married" where next == "with":
+            guard let after, ["my", "his", "her", "your", "a", "an", "the", "him", "me", "someone", "their", "our"].contains(after) else { return nil }
+            return (true, "to", false)
+        // "has went", "have already drove"
+        case _ where Self.haves.contains(lw) || (Self.betweenHave.contains(lw) && before.map { Self.haves.contains($0) } == true):
+            return mixups.participle(ofPast: next).map { (true, $0, false) }
+        case "since" where after.map({ Self.spans.contains($0) }) == true && Self.counts.contains(next):
+            return (false, "for", false)
+        default: return nil
+        }
+    }
+
+    /// "I look forward to hear from you"
+    static let lookedForwardTo = ["hear": "hearing", "see": "seeing", "meet": "meeting", "get": "getting", "read": "reading",
+                                  "receive": "receiving", "be": "being", "have": "having", "go": "going", "try": "trying",
+                                  "speak": "speaking", "talk": "talking", "start": "starting", "join": "joining"]
+    static let haves: Set<String> = ["have", "has", "had", "haven't", "hasn't", "hadn't", "i've", "we've", "you've", "they've"]
+    static let betweenHave: Set<String> = ["already", "just", "never", "always", "also", "ever", "finally"]
+    static let people: Set<String> = ["me", "us", "him", "them", "you"]
+    static let counts: Set<String> = ["a", "an", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                                      "many", "several", "few", "couple"]
+    static let spans: Set<String> = ["minute", "minutes", "hour", "hours", "day", "days", "week", "weeks", "month", "months",
+                                     "year", "years", "decades", "ages"]
+
+    private func isPlural(_ w: String) -> Bool {
+        guard w.count >= 4, w.hasSuffix("s"), !w.hasSuffix("ss") else { return false }
+        return validEN(w) && (validEN(String(w.dropLast())) || w.hasSuffix("es") && validEN(String(w.dropLast(2))))
+    }
+
     static let quantities: Set<String> = [
         "many", "several", "both", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
         "numerous", "countless", "various", "dozens", "hundreds", "thousands", "millions",
@@ -271,6 +374,23 @@ extension SpellEngine {
                 out.append(GrammarIssue(range: t.range, word: t.text, fixed: matchCase(t.text, fix), kind: .article,
                                         autoFixable: true))
                 continue
+            }
+
+            // "its a", "your welcome", "should of", "better then me"
+            if let n = next, n.kind == .word, onlySpaces(t, n) {
+                let after = i + 2 < tokens.count && onlySpaces(n, tokens[i + 2]) ? tokens[i + 2].text.lowercased() : nil
+                let before = i > 0 && onlySpaces(tokens[i - 1], t) ? tokens[i - 1].text.lowercased() : nil
+                let later = i + 3 < tokens.count ? tokens[i + 3].text.lowercased() : nil
+                if !(lw == "since" && ["ago", "before", "back"].contains(later)),
+                   let m = mixedUpPair(lw, n.text.lowercased(), after: after, before: before, sentence: sentences.text(around: t.range)) {
+                    let wrong = m.onNext ? n : t
+                    if !isAllUpper(wrong.text), n.text == n.text.lowercased(), isEnglish(wrong.range, skipping: wrong.text, loose: true) {
+                        out.append(GrammarIssue(range: wrong.range, word: wrong.text, fixed: matchCase(wrong.text, m.fix), kind: .mixup,
+                                                autoFixable: m.sure))
+                        skipNext = m.onNext
+                        continue
+                    }
+                }
             }
 
             // a verb that does not agree with its pronoun: "I has", "she don't"; "there is many people"

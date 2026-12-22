@@ -142,9 +142,41 @@ final class RulesTests: XCTestCase {
         }
     }
 
+    /// Two words that only go together when one was mixed up.
+    func testMixedUpPairs() {
+        XCTAssertEqual(fixed("Its a nice day and its not over."), "It's a nice day and it's not over.")
+        XCTAssertEqual(fixed("Its hard to say, but its true."), "It's hard to say, but it's true.")
+        XCTAssertEqual(fixed("Your welcome."), "You're welcome.")
+        XCTAssertEqual(fixed("Your not serious."), "You're not serious.")
+        XCTAssertEqual(fixed("You should of told me."), "You should have told me.")
+        XCTAssertEqual(fixed("Can you borrow me a pen?"), "Can you lend me a pen?")
+        XCTAssertEqual(fixed("This shoes are too small."), "These shoes are too small.")
+        XCTAssertEqual(fixed("I have lived here since two years."), "I have lived here for two years.")
+        XCTAssertEqual(fixed("She has already went home."), "She has already gone home.")
+        XCTAssertEqual(fixed("The phone has rang twice."), "The phone has rung twice.")
+        XCTAssertEqual(fixed("Everyone are happy."), "Everyone is happy.")
+        XCTAssertEqual(fixed("I look forward to hear from you."), "I look forward to hearing from you.")
+        XCTAssertEqual(fixed("He is married with my cousin."), "He is married to my cousin.")
+        // may be meant: suggested, not fixed
+        let than = Self.engine.grammarIssues(in: "She is better then me.")
+        XCTAssertEqual(than.map(\.fixed), ["than"])
+        XCTAssertEqual(than.map(\.autoFixable), [false])
+    }
+
+    func testMixedUpPairsLeaveCorrectTextAlone() {
+        for text in ["The dog wagged its tail.", "The company has its own rules.", "I like your new car.", "It's better than nothing.",
+                     "You could of course ask.", "If you feel better then you should go.", "I felt better, then I left.",
+                     "Your so-called friend called.", "I feel better then.", "Its hard shell protects it.", "Its true meaning is lost.", "Your always-on phone rang.",
+                     "He gave your A levels a look.", "Read your welcome letter.", "Can I borrow your pen?",
+                     "I have lived here since two years ago.", "This is fine.", "These people are kind.", "This class has rules.",
+                     "Tom and everyone are here.", "I have made a cake.", "They have saw blades.", "We had come home.", "He has proved it.", "I look forward to work.", "She is married with two kids.", "Did everyone have fun?"] {
+            XCTAssertEqual(Self.engine.grammarIssues(in: text).filter { $0.kind == .mixup }.map(\.word), [], text)
+        }
+    }
+
     func testExtraWords() {
         let e = Self.engine
-        for w in ["config", "webhooks", "GitHub", "github", "macOS", "btw", "JSON"] {
+        for w in ["snuck", "barebones", "telenovelas", "config", "webhooks", "GitHub", "github", "macOS", "btw", "JSON"] {
             XCTAssertNotNil(e.validSimple(w, pDa: 0), w)
         }
         XCTAssertEqual(e.productCase("github"), "GitHub")

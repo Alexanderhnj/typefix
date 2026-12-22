@@ -131,12 +131,46 @@ public final class PersonalDictionary: ObservableObject {
         }
     }
 
+    /// The user put `word` back after Typefix changed it, and it is not a word Typefix knows: it is one of their
+    /// own, so it joins the dictionary now, marked as learned. Returns false when it was there already.
+    @discardableResult
+    public func learnNow(_ word: String) -> Bool {
+        let lw = word.lowercased()
+        sightings.removeValue(forKey: lw)
+        places.removeValue(forKey: lw)
+        corrections.remove(lw)
+        neverAuto.remove(lw)  // nothing left to leave alone: it is not a typo any more
+        guard !set.contains(lw) else { saveLearning(); return false }
+        learned.insert(lw)
+        add(word)
+        saveLearning()
+        return true
+    }
+
+    /// How a real word the user put back is kept: with the fix they did not want. "there" changed back from
+    /// "their" stays as typed, but "there" is still fixed to "they're" where that is meant.
+    private static func pair(_ word: String, _ fix: String) -> String { "\(word.lowercased()) \u{2192} \(fix.lowercased())" }
+
+    /// Only this fix for a real word is never made again on its own, not every fix for it.
+    public func neverFixAutomatically(_ word: String, to fix: String) {
+        let gone = neverAuto.remove(word.lowercased()) != nil
+        if neverAuto.insert(Self.pair(word, fix)).inserted || gone { saveLearning() }
+    }
+
+    /// True when the user has taken this fix back before, so it is only suggested.
+    public func leavesAlone(_ word: String, fix: String?) -> Bool {
+        neverAuto.contains(word.lowercased()) || fix.map { neverAuto.contains(Self.pair(word, $0)) } == true
+    }
+
     public func neverFixAutomatically(_ lw: String) {
         if neverAuto.insert(lw).inserted { saveLearning() }
     }
 
-    public func allowAutoFix(_ lw: String) {
-        if neverAuto.remove(lw) != nil { saveLearning() }
+    /// `fix`: the one they picked now, which may be made on its own again too.
+    public func allowAutoFix(_ lw: String, fix: String? = nil) {
+        let word = neverAuto.remove(lw) != nil
+        let pair = fix.map { neverAuto.remove(Self.pair(lw, $0)) != nil } ?? false
+        if word || pair { saveLearning() }
     }
 
     public func allowAllAutoFixes() {

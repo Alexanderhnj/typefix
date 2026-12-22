@@ -77,6 +77,8 @@ final class AppModel: ObservableObject {
     @Published var wordHelpTaken = false
     /// An "Other words" button under a word the user double-clicks.
     @Published var wordPill: Bool { didSet { defaults.set(wordPill, forKey: "wordPill"); onChange?() } }
+    /// The word card on a word the user presses and holds.
+    @Published var wordHold: Bool { didSet { defaults.set(wordHold, forKey: "wordHold"); onChange?() } }
     @Published var launchAtLogin: Bool = SMAppService.mainApp.status == .enabled {
         didSet {
             do {
@@ -96,7 +98,7 @@ final class AppModel: ObservableObject {
     init() {
         defaults.register(defaults: ["enabled": true, "showSuspicious": true, "autoFix": true, "capitals": true,
                                       "grammar": true, "learnWords": true, "wordHelp": true,
-                                      "wordPill": true])
+                                      "wordPill": true, "wordHold": true])
         enabled = defaults.bool(forKey: "enabled")
         showSuspicious = defaults.bool(forKey: "showSuspicious")
         autoFix = defaults.bool(forKey: "autoFix")
@@ -107,6 +109,7 @@ final class AppModel: ObservableObject {
         shortcuts = defaults.bool(forKey: "shortcuts")
         wordHelp = defaults.bool(forKey: "wordHelp")
         wordPill = defaults.bool(forKey: "wordPill")
+        wordHold = defaults.bool(forKey: "wordHold")
         mainLanguage = defaults.string(forKey: "mainLanguage") ?? "en"
         otherLanguages = defaults.stringArray(forKey: "otherLanguages") ?? ["da"]
         let apps = ExcludedApps.merged(stored: defaults.stringArray(forKey: "excluded"),
@@ -158,7 +161,22 @@ final class AppModel: ObservableObject {
 
     // MARK: Accessibility permission
 
-    func refreshTrust() { trusted = AXIsProcessTrusted() }
+    func refreshTrust() {
+        #if DEBUG
+        if let pretended { trusted = pretended; return }
+        #endif
+        trusted = AXIsProcessTrusted()
+    }
+
+    #if DEBUG
+    private var pretended: Bool?
+    /// For the gallery: shows the screens with or without the permission, with made-up counters.
+    func pretend(trusted on: Bool, checked: Int = 0, caught: Int = 0, fixed: Int = 0) {
+        pretended = on
+        trusted = on
+        stats = DayStats(day: DayStats.today, checked: checked, caught: caught, fixed: fixed)
+    }
+    #endif
 
     /// Asks macOS to show the Accessibility prompt and opens the right Settings pane.
     func requestTrust() {

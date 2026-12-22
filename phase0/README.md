@@ -18,6 +18,7 @@ Danish and mixed Danish/English text. Results: `reports/results.md` (tables) and
 | `baseline/apple_spell.swift` | Apple baseline CLI (JSONL in/out) |
 | `testsets/handwritten.py` | your words, common Danish misspellings, mixed sentences |
 | `bench/build_testsets.py` | builds all test sets into `testsets/*.jsonl` |
+| `bench/build_wrongword.py` | builds `testsets/wrongword_en.jsonl` (one wrong word in each sentence, all spelled right) and `wrongword_correct_en.jsonl` (the same sentences without the mistake) |
 | `bench/build_extra_sets.py` | builds `testsets/missing_space_en.jsonl` and `testsets/da_misspellings.jsonl` |
 | `bench/extract.py` | runs the engine over all sets and caches candidate features |
 | `bench/run_apple.py` | runs the Apple baseline |

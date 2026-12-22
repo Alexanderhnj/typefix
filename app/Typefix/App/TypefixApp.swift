@@ -27,8 +27,9 @@ struct TypefixApp: App {
 struct MenuBarIcon: View {
     @ObservedObject var model: AppModel
     var body: some View {
-        Image(systemName: model.enabled && model.trusted ? "textformat.abc.dottedunderline" : "textformat.abc")
-            .symbolRenderingMode(.hierarchical)
+        // while Typefix is paused or has no access, the squiggle loses its tick
+        Image(model.enabled && model.trusted ? "MenuBarIcon" : "MenuBarIconOff")
+            .renderingMode(.template)
             .opacity(model.isActiveHere && model.trusted ? 1 : 0.55)
             .accessibilityLabel("Typefix")
     }

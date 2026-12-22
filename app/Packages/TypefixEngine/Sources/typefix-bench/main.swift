@@ -1,6 +1,7 @@
 // Measures the real check pipeline against the test sets in phase0/testsets. Not part of the app.
 //
 //   swift run -c release typefix-bench appeval [--lm] [--sample N] [--sets a,b]    accuracy, per test set
+//   swift run -c release typefix-bench wrongword --lm [--split dev|test]           real words that are wrong in their sentence
 //   swift run -c release typefix-bench missingspace [--sample N]      missing-space recall against wrong splits
 //   swift run -c release typefix-bench scenarios [--lm] [file]        what each line of a file gets, to read by eye
 //   swift run -c release typefix-bench speed [--lm]                   time per pause while typing
@@ -220,6 +221,55 @@ case "near":
         }
         if !wrongAuto.isEmpty { print("  wrong auto: " + wrongAuto.joined(separator: ", ")) }
         if !misses.isEmpty { print("  misses: " + misses.joined(separator: ", ")) }
+    }
+case "wrongword":
+    // Words spelled right but wrong in their sentence, by kind, and the false alarms on text that is right.
+    let pipeline = Pipeline(model: useLM)
+    let part = option("--split") ?? "test"
+    let dev = part == "dev"
+    for (name, all) in [("wrongword_en", false), ("realword_user", true), (dev ? "realword_en" : "realword_en_holdout", true)] {
+        let items = sample(rows(name).filter { all || ($0["split"] as? String) == part }, sampleSize)
+        var groups: [String: (n: Int, found: Int, top1: Int, auto: Int, right: Int)] = [:]
+        var misses: [String] = [], wrongAuto: [String] = []
+        for r in items {
+            guard let text = r["text"] as? String, let gold = (r["gold"] as? String)?.lowercased(),
+                  let s = r["start"] as? Int, let e = r["end"] as? Int, let typo = r["typo"] as? String else { continue }
+            let target = utf16Range(text, s, e)
+            let hit = pipeline.run(text + " ").findings.first {
+                NSIntersectionRange($0.range, target).length > 0 && !$0.capital
+            }
+            let best = hit?.suggestions.first?.lowercased()
+            let auto = hit.map(wouldAuto) ?? false
+            for key in ["all", r["kind"] as? String ?? "?"] {
+                var g = groups[key, default: (0, 0, 0, 0, 0)]
+                g.n += 1
+                if hit != nil { g.found += 1 }
+                if best == gold { g.top1 += 1 }
+                if auto { g.auto += 1; if best == gold { g.right += 1 } }
+                groups[key] = g
+            }
+            if auto && best != gold { wrongAuto.append("\(typo) -> \(best ?? "-") (\(gold)) in: \(text)") }
+            if best != gold { misses.append("\(typo) -> \(best ?? "nothing") (\(gold)) in: \(text)") }
+        }
+        print("\(name)")
+        for (k, g) in groups.sorted(by: { $0.key == "all" ? true : $1.key == "all" ? false : $0.key < $1.key }) {
+            print("  \(k.padding(toLength: 10, withPad: " ", startingAt: 0)) n \(g.n) | flagged \(percent(g.found, g.n)) | right word first \(percent(g.top1, g.n)) | fixed \(percent(g.auto, g.n)), right \(percent(g.right, g.auto))")
+        }
+        for w in wrongAuto { print("   WRONG AUTO " + w) }
+        if name != "realword_en" && name != "realword_en_holdout" { for m in misses { print("   " + m) } }
+    }
+    for (name, all) in [("wrongword_correct_en", false), (dev ? "correct_en_dev" : "correct_en_holdout", true)] {
+        var words = 0, alarms: [String] = [], autos = 0
+        for r in sample(rows(name).filter { all || ($0["split"] as? String) == part }, sampleSize) {
+            guard let text = r["text"] as? String else { continue }
+            words += WordTokenizer.tokens(in: text).filter { $0.kind == .word }.count
+            for f in pipeline.run(text + " ").findings where f.context || f.flag != .unknown {
+                alarms.append(describe(f) + " in: " + text)
+                if wouldAuto(f) { autos += 1 }
+            }
+        }
+        print("\(name): \(words) words | false alarms \(alarms.count), changed on their own \(autos)")
+        for a in alarms { print("   " + a) }
     }
 case "tune":
     // How the auto-fix thresholds and the number of words the model reads trade off, on the dev sets only.
